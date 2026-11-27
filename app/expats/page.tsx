@@ -18,13 +18,13 @@ export default function ExpatsPage() {
       <main>
         <ExpatsHero />
         <ExpatProducts />
-        <MobileBank phoneImage="/images/expats/mobile-phone.png" />
-        <ExpatOffers />
         <Calculator
           loanOnly
           smallHeading
           note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
         />
+        <MobileBank phoneImage="/images/expats/mobile-phone.png" />
+        <ExpatOffers />
         <Locations title="ექსპატ სერვის ცენტრები" />
       </main>
       <Footer />
