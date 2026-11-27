@@ -1,0 +1,96 @@
+/* Floating header-version switcher, pinned to the bottom of the screen on every page.
+   Styled after the review toolbar the client shared: a white pill with numbered options. */
+.switch {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 999px;
+  background: var(--background-additional);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.25);
+  translate: -50% 0;
+}
+
+.label {
+  padding: 0 12px 0 16px;
+  color: var(--alpha-600);
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 20px 0 8px;
+  border-radius: 999px;
+  color: var(--alpha-700);
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.option:hover:not(.optionActive) {
+  background: var(--alpha-4);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--alpha-8);
+  color: var(--alpha-700);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.optionActive {
+  background: var(--secondary-500);
+  color: #fff;
+}
+
+.optionActive .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .switch {
+    bottom: 16px;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .label {
+    padding: 0 8px 0 10px;
+    font-size: 14px;
+  }
+
+  .option {
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px 0 6px;
+    font-size: 14px;
+  }
+
+  .badge {
+    width: 28px;
+    height: 28px;
+  }
+}

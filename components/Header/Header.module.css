@@ -3,6 +3,13 @@
 .header {
   position: relative;
   z-index: 30;
+  --header-height: 136px;
+}
+
+@media (max-width: 1279px) {
+  .header {
+    --header-height: 68px;
+  }
 }
 
 .top {
