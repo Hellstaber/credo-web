@@ -43,6 +43,7 @@
   /* Text alphas (Figma Alpha/*) */
   --alpha-900: rgba(0, 0, 0, 0.9);
   --alpha-700: rgba(0, 0, 0, 0.7);
+  --alpha-64: rgba(0, 0, 0, 0.64);
   --alpha-600: rgba(0, 0, 0, 0.6);
   --alpha-400: rgba(0, 0, 0, 0.4);
   --alpha-300: rgba(0, 0, 0, 0.3);
@@ -62,6 +63,7 @@
   --alpha-200: #ffffff29;
   --alpha-900: #ffffffe5;
   --alpha-700: #ffffffb2;
+  --alpha-64: #ffffffa3;
   --alpha-600: #ffffff99;
   --alpha-400: #ffffff66;
   --alpha-300: #ffffff4d;

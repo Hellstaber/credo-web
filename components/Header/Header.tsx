@@ -16,9 +16,19 @@ type NavItem = {
   menu?: string;
 };
 
+// Top row: customer segments (Figma 1244:3693). ბიზნესი has no page yet.
+const SEGMENTS = [
+  { id: "physical", label: "ფიზიკური", href: "/" },
+  { id: "business", label: "ბიზნესი", href: "#" },
+  { id: "emigrants", label: "ემიგრანტები", href: "/emigrants" },
+  { id: "expats", label: "ექსპატები", href: "/expats" },
+];
+
+// Second row: section navigation
 const NAV_ITEMS: NavItem[] = [
-  { id: "personal", label: "სამომხმარებლო", hasMenu: true, menu: "consumer" },
-  { id: "business", label: "ბიზნესი", hasMenu: true },
+  { id: "products", label: "პროდუქტები", hasMenu: true, menu: "consumer" },
+  { id: "services", label: "სერვისები", hasMenu: false },
+  { id: "offers", label: "შეთავაზებები", hasMenu: false },
   { id: "space", label: "სივრცე", hasMenu: true },
   { id: "about", label: "ჩვენ შესახებ", hasMenu: true },
   { id: "contact", label: "კონტაქტი", hasMenu: false },
@@ -26,9 +36,9 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [activeId, setActiveId] = useState(
-    SPACE_LINKS.some((link) => link.href === pathname) ? "space" : "personal",
-  );
+  const segmentId = SEGMENTS.find((segment) => segment.href !== "/" && segment.href === pathname)?.id ?? "physical";
+  // სივრცე stays marked on its own pages (რჩეული, emigrants, expats)
+  const onSpacePage = SPACE_LINKS.some((link) => link.href === pathname);
   const [lang, setLang] = useState<"EN" | "KA">("EN");
   // Tablet/mobile menu (≤1279px, where the desktop nav no longer fits); not in the Figma design, kept in the site's existing styles
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -37,25 +47,75 @@ export default function Header() {
 
   return (
     <header className={styles.header}>
-      <div className={styles.left}>
-        <a href="/" className={styles.logo} aria-label="კრედო ბანკი">
-          <img
-            className={styles.logoMark}
-            src="/icons/logo-mark.svg"
-            width={29.1228}
-            height={29.1778}
-            alt=""
-          />
-          <img
-            className={styles.logoText}
-            src="/icons/logo-text.svg"
-            width={152.607}
-            height={15.9661}
-            alt=""
-          />
-        </a>
+      <div className={styles.top}>
+        <div className={styles.left}>
+          <a href="/" className={styles.logo} aria-label="კრედო ბანკი">
+            <img
+              className={styles.logoMark}
+              src="/icons/logo-mark.svg"
+              width={29.1228}
+              height={29.1778}
+              alt=""
+            />
+            <img
+              className={styles.logoText}
+              src="/icons/logo-text.svg"
+              width={152.607}
+              height={15.9661}
+              alt=""
+            />
+          </a>
 
-        {/* Radix navigation + motion hook from Credo-web-variants; "სამომხმარებლო" opens the consumer menu */}
+          <nav className={styles.segments} aria-label="სეგმენტები">
+            {SEGMENTS.map((segment) => (
+              <a
+                key={segment.id}
+                href={segment.href}
+                className={`${styles.segment} ${segment.id === segmentId ? styles.segmentActive : ""}`}
+                aria-current={segment.id === segmentId ? "page" : undefined}
+              >
+                {segment.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className={styles.right}>
+          <div className={styles.actions}>
+            {/* CAPS style for Georgian is written in Mtavruli (see Button.module.css) */}
+            <Button variant="secondary" aria-label="ვიდეო ბანკი">
+              ᲕᲘᲓᲔᲝ ᲑᲐᲜᲙᲘ
+            </Button>
+            <Button variant="primary">MYCREDO</Button>
+          </div>
+
+          <div className={styles.utilities}>
+            <button className={styles.search} aria-label="ძიება">
+              <img src="/icons/search.svg" width={16} height={16} alt="" />
+            </button>
+            <button
+              className={styles.lang}
+              onClick={() => setLang(lang === "EN" ? "KA" : "EN")}
+              aria-label="ენის შეცვლა"
+            >
+              <img src="/icons/globe.svg" width={20} height={20} alt="" />
+              <span>{lang}</span>
+            </button>
+            <button
+              className={styles.burger}
+              aria-label={mobileOpen ? "მენიუს დახურვა" : "მენიუს გახსნა"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen((open) => !open)}
+            >
+              <span data-open={mobileOpen} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.bottom}>
+        {/* Radix navigation + motion hook from Credo-web-variants; "პროდუქტები" opens the consumer menu */}
         <NavigationMenu.Root
           ref={nav.frameRef}
           className={`site-nav-frame ${styles.nav}`}
@@ -73,7 +133,7 @@ export default function Header() {
         >
           <NavigationMenu.List className={styles.navList}>
             {NAV_ITEMS.map((item) => {
-              const isActive = item.id === activeId;
+              const isActive = item.id === "space" && onSpacePage;
               const className = `${styles.navItem} ${isActive ? styles.navItemActive : ""}`;
               const content = (
                 <>
@@ -93,11 +153,7 @@ export default function Header() {
               if (item.menu) {
                 return (
                   <NavigationMenu.Item key={item.id} value={item.menu} className={styles.navSlot}>
-                    <NavigationMenu.Trigger
-                      className={className}
-                      data-nav-trigger={item.menu}
-                      onClick={() => setActiveId(item.id)}
-                    >
+                    <NavigationMenu.Trigger className={className} data-nav-trigger={item.menu}>
                       {content}
                     </NavigationMenu.Trigger>
                     {nav.presented && (
@@ -128,13 +184,7 @@ export default function Header() {
 
               return (
                 <li key={item.id} className={styles.navSlot}>
-                  <button
-                    className={className}
-                    onClick={() => setActiveId(item.id)}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    {content}
-                  </button>
+                  <button className={className}>{content}</button>
                 </li>
               );
             })}
@@ -152,39 +202,20 @@ export default function Header() {
       </div>
       <div className="site-nav-backdrop" data-open={Boolean(value)} data-input={nav.input} aria-hidden="true" onPointerDown={close} />
 
-      <div className={styles.actions}>
-        {/* CAPS style for Georgian is written in Mtavruli (see Button.module.css) */}
-        <Button variant="secondary" aria-label="ვიდეო ბანკი">
-          ᲕᲘᲓᲔᲝ ᲑᲐᲜᲙᲘ
-        </Button>
-        <Button variant="primary">MYCREDO</Button>
-      </div>
-
-      <div className={styles.utilities}>
-        <button className={styles.search} aria-label="ძიება">
-          <img src="/icons/search.svg" width={16} height={16} alt="" />
-        </button>
-        <button
-          className={styles.lang}
-          onClick={() => setLang(lang === "EN" ? "KA" : "EN")}
-          aria-label="ენის შეცვლა"
-        >
-          <img src="/icons/globe.svg" width={20} height={20} alt="" />
-          <span>{lang}</span>
-        </button>
-        <button
-          className={styles.burger}
-          aria-label={mobileOpen ? "მენიუს დახურვა" : "მენიუს გახსნა"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMobileOpen((open) => !open)}
-        >
-          <span data-open={mobileOpen} />
-        </button>
-      </div>
-
       {mobileOpen && (
         <nav id="mobile-menu" className={styles.mobileMenu} aria-label="მობილური ნავიგაცია">
+          <div className={styles.mobileSegments}>
+            {SEGMENTS.map((segment) => (
+              <a
+                key={segment.id}
+                href={segment.href}
+                className={`${styles.segment} ${segment.id === segmentId ? styles.segmentActive : ""}`}
+                aria-current={segment.id === segmentId ? "page" : undefined}
+              >
+                {segment.label}
+              </a>
+            ))}
+          </div>
           <ul>
             <li>
               <a href="/loans">სესხები</a>
