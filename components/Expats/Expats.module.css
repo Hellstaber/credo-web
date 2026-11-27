@@ -1,75 +1,263 @@
-/* ---------- Hero (1030:3267) ---------- */
+/* ---------- Lens hero (from Credo-website app/expats/hero, variant D) ---------- */
 
-.hero {
-  min-height: 412px;
+.heroWrap {
+  --ink: #223946;
+  --sub: #697881;
+  --exp-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --shadow-border: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 var(--page-inline-padding);
 }
 
-/* 10% opacity ornament strip, 30px below the hero's top edge */
-.ornaments {
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  align-items: center;
+  width: var(--content-width);
+  min-height: 720px;
+  margin: 0 auto;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding-block: 56px;
+}
+
+.lockup {
+  display: block;
+  width: max-content;
+}
+
+.lockup svg {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.title {
+  margin: 30px 0 0;
+  color: var(--ink);
+  font-size: clamp(38px, 3.8vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 470px;
+  margin: 22px 0 0;
+  color: var(--sub);
+  font-size: 18px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--secondary-500);
+  font-size: 15px;
+}
+
+.ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 36px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-border);
+  transition: box-shadow 150ms ease-out;
+}
+
+.ticketBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: linear-gradient(rgb(217 72 40 / 0.78), rgb(217 72 40 / 0.78)), url("/images/expats/carpet.svg") center / 120px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 6px rgb(60 10 5 / 0.6);
+}
+
+.ticketText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ticketText b {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ticketText s {
+  color: #a3b1b9;
+}
+
+.ticketArrow {
+  flex: none;
+  color: var(--secondary-500);
+  transition: translate 250ms var(--exp-ease);
+}
+
+/* The lens sits at a fixed spot (72% across, mid-height); only the arrows ring turns */
+.lensField {
+  --r: 170px;
+  --x: 72%;
+  --y: 50%;
   position: absolute;
-  top: 30px;
-  left: -209px;
-  opacity: 0.1;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
 }
 
-/* One blue + orange pair is 330.5px wide (141.25 + 24 gap, twice), so shifting by it loops seamlessly */
-.ornamentsTrack {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: ornamentsDrift 25s linear infinite;
+.lensBase,
+.lensColor {
+  position: absolute;
+  inset: 0;
+  background: url("/images/expats/carpet.svg") center / 240px;
 }
 
-@keyframes ornamentsDrift {
+.lensBase {
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.1;
+}
+
+.lensWash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #fff calc(50% - 360px), rgb(255 255 255 / 0.75) calc(50% - 120px), transparent calc(50% + 80px)),
+    linear-gradient(0deg, #fff, transparent 18%);
+}
+
+.lensColor {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(var(--r) - 1.5px), transparent var(--r));
+}
+
+/* The arrows ring is 2.675 × the lens radius wide */
+.lensRing {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 2.675);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 12px 24px rgb(34 57 70 / 0.25));
+  animation: lensSpin 18s linear infinite;
+}
+
+@keyframes lensSpin {
   to {
-    transform: translateX(-330.5px);
+    rotate: 360deg;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ticket:hover {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
+  }
+
+  .ticket:hover .ticketArrow {
+    translate: 3px 0;
+  }
+
+  .textLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ornamentsTrack {
+  .lensRing {
     animation: none;
   }
 }
 
-.ornament {
-  position: relative;
-  flex: none;
-  width: 141.25px;
-  height: 372px;
-  overflow: clip;
+/* Below 960 the copy stacks and the lens moves under it, centred */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 0;
+    padding-bottom: 440px;
+  }
+
+  .copy {
+    padding-block: 40px 8px;
+  }
+
+  .lensField {
+    --r: 130px;
+    --x: 50%;
+    --y: calc(100% - var(--r) * 1.3375 - 28px);
+  }
+
+  .lensWash {
+    background: linear-gradient(180deg, #fff 48%, rgb(255 255 255 / 0.7) 58%, transparent 70%);
+  }
 }
 
-.ornament img {
-  position: absolute;
-  display: block;
-  max-width: none;
-}
+@media (max-width: 640px) {
+  .title {
+    font-size: 36px;
+  }
 
-/* Figma inset: 2.37% 5.32% 2.33% 6.11% */
-.ornamentBlue {
-  top: 2.37%;
-  left: 6.11%;
-  width: 88.57%;
-  height: 95.3%;
-}
+  .lede {
+    font-size: 16px;
+  }
 
-/* Figma inset: 2.28% 6.21% 2.4% 5.8% */
-.ornamentOrange {
-  top: 2.28%;
-  left: 5.8%;
-  width: 87.99%;
-  height: 95.32%;
-}
+  .lockup svg {
+    height: 28px;
+  }
 
-.heroMediaWrap {
-  position: relative;
-  flex: 0 0 430px;
-}
+  .ticket {
+    display: flex;
+  }
 
-.heroMediaWrap > div:first-child {
-  width: 100%;
+  .lensField {
+    --r: 100px;
+  }
+
+  .hero {
+    padding-bottom: 340px;
+  }
 }
 
 /* ---------- credo-transfer-logo ---------- */
@@ -118,14 +306,6 @@
   height: 100%;
 }
 
-/* 1021, 30 in the hero frame = 383, -18 from the photo */
-.heroLogo {
-  top: -18px;
-  left: 383px;
-  width: 69px;
-  height: 69px;
-}
-
 .logoMiddle,
 .logoBottom {
   opacity: 0.1;
@@ -153,30 +333,9 @@
 /* ---------- Tablet / mobile ---------- */
 
 @media (max-width: 1280px) {
-  .heroMediaWrap {
-    flex: 0 1 430px;
-    min-width: 0;
-  }
-
-  .heroLogo {
-    right: -22px;
-    left: auto;
-  }
-
   .logoMiddle,
   .logoBottom {
     display: none;
   }
 }
 
-@media (max-width: 1024px) {
-  .heroMediaWrap {
-    flex: none;
-    width: 100%;
-  }
-
-  .heroLogo {
-    top: -12px;
-    right: -12px;
-  }
-}

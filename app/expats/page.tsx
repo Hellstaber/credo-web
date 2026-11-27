@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero, ExpatProducts, ExpatOffers } from "@/components/Expats/Expats";
+import Calculator from "@/components/Calculator/Calculator";
 import MobileBank from "@/components/MobileBank/MobileBank";
 import Locations from "@/components/Locations/Locations";
 import Footer from "@/components/Footer/Footer";
@@ -19,6 +20,11 @@ export default function ExpatsPage() {
         <ExpatProducts />
         <MobileBank phoneImage="/images/expats/mobile-phone.png" />
         <ExpatOffers />
+        <Calculator
+          loanOnly
+          smallHeading
+          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
+        />
         <Locations title="ექსპატ სერვის ცენტრები" />
       </main>
       <Footer />

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Button from "@/components/Button/Button";
 import { SegmentOffers, SegmentProducts } from "@/components/Emigrants/Emigrants";
-import segment from "@/components/Emigrants/Emigrants.module.css";
+import { ARROW_BLUE, ARROW_CORAL, BLUE, CORAL, EXP, ICON_VIEWBOX, WORDMARK } from "./logo-parts.mjs";
 import styles from "./Expats.module.css";
 
 const IMG = "/images/expats";
@@ -47,16 +46,7 @@ const PRODUCTS = [
   product("გადარიცხვები", LIMITS_TEXT, "product-transfers"),
 ];
 
-/* Twelve frames in Figma; the first orange one is its own (near-identical) export */
-const ORNAMENTS = Array.from({ length: 12 }, (_, index) => {
-  const blue = index % 2 === 0;
-  return {
-    blue,
-    src: `${IMG}/${blue ? "ornament-blue" : index === 1 ? "ornament-orange-1" : "ornament-orange"}.svg`,
-  };
-});
-
-type LogoProps = { assets: "logo-small" | "logo" | "logo-large"; className: string };
+type LogoProps = { assets: "logo" | "logo-large"; className: string };
 
 /* credo-transfer-logo: two arrows around a carpet pattern; each Figma size has its own export */
 function TransferLogo({ assets, className }: LogoProps) {
@@ -71,40 +61,82 @@ function TransferLogo({ assets, className }: LogoProps) {
   );
 }
 
+/* The exchange arrows of the EXP logo; the SVG box is centred on the carpet, so it turns in place */
+function Arrows({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox={ICON_VIEWBOX} aria-hidden="true">
+      <path fill={CORAL} d={ARROW_CORAL} />
+      <path fill={BLUE} d={ARROW_BLUE} />
+    </svg>
+  );
+}
+
+/* "CREDO BANK exp" wordmark */
+function Lockup() {
+  return (
+    <span className={styles.lockup} role="img" aria-label="Credo Bank Exp">
+      <svg viewBox="540 476 1245 230" aria-hidden="true">
+        {WORDMARK.map((shape, i) =>
+          shape.tag === "polygon" ? (
+            <polygon key={i} fill={BLUE} points={shape.v} />
+          ) : (
+            <path key={i} fill={BLUE} d={shape.v} />
+          ),
+        )}
+        {EXP.map((d) => (
+          <path key={d.slice(0, 24)} fill={CORAL} d={d} />
+        ))}
+      </svg>
+    </span>
+  );
+}
+
+/* Lens hero, ported from Credo-website's expats hero (variant D): the whole hero is a faint
+   carpet and a lens framed by the logo's arrows shows it in colour. Here the lens stays put
+   and only the arrows turn. Copy is this page's Georgian text. */
 export function ExpatsHero() {
   return (
-    <section className={segment.heroWrap} aria-labelledby="expats-title">
-      <div className={`${segment.hero} ${styles.hero}`}>
-        <div className={styles.ornaments} aria-hidden="true">
-          <div className={styles.ornamentsTrack}>
-            {ORNAMENTS.map((ornament, index) => (
-              <div key={index} className={styles.ornament}>
-                <img className={ornament.blue ? styles.ornamentBlue : styles.ornamentOrange} src={ornament.src} alt="" />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className={segment.heroRow}>
-          <div className={segment.heroContent}>
-            <h1 id="expats-title" className={segment.heroTitle}>
-              კრედო ექსპატებისთვის
-            </h1>
-            <p className={segment.heroLead}>
-              კრედო ბანკმა საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის შექმნა სპეციალური სერვისები და ექსპატ სერვისცენტრები, რაც საშუალებას გაძლევს, ისარგებლო საბანკო პროდუქტებსა და მომსახურებაზე განსაკუთრებული პირობებითა და მაქსიმალური კომფორტით.
-            </p>
+    <section className={styles.heroWrap} aria-labelledby="expats-title">
+      <div className={styles.lensField} aria-hidden="true">
+        <span className={styles.lensBase} />
+        <span className={styles.lensWash} />
+        <span className={styles.lensColor} />
+        <span className={styles.lensRing}>
+          <Arrows className={styles.fill} />
+        </span>
+      </div>
+      <div className={styles.hero}>
+        <div className={styles.copy}>
+          <Lockup />
+          <h1 id="expats-title" className={styles.title}>
+            კრედო ექსპატებისთვის
+          </h1>
+          <p className={styles.lede}>
+            კრედო ბანკმა საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის შექმნა სპეციალური სერვისები და ექსპატ სერვისცენტრები, რაც საშუალებას გაძლევს, ისარგებლო საბანკო პროდუქტებსა და მომსახურებაზე განსაკუთრებული პირობებითა და მაქსიმალური კომფორტით.
+          </p>
+          <div className={styles.actions}>
             <Button href="#expat-products" size="medium">
               ᲞᲠᲝᲓᲣᲥᲢᲔᲑᲘ &amp; ᲡᲔᲠᲕᲘᲡᲔᲑᲘ
-              <span className={segment.buttonIcon}>
-                <img src="/icons/arrow-up-right-white.svg" width={11.538} height={11.538} alt="" />
-              </span>
             </Button>
+            <a className={styles.textLink} href="#">
+              ვიდეობანკი
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 16 16 8M9 8h7v7" />
+              </svg>
+            </a>
           </div>
-          <div className={styles.heroMediaWrap}>
-            <div className={segment.heroMedia}>
-              <Image src={`${IMG}/hero.png`} alt="" fill sizes="430px" className={segment.cover} priority />
-            </div>
-            <TransferLogo assets="logo-small" className={styles.heroLogo} />
-          </div>
+          <a className={styles.ticket} href="#">
+            <span className={styles.ticketBadge}>−50%</span>
+            <span className={styles.ticketText}>
+              <b>1 იანვრამდე</b>
+              <span>
+                ექსპატ პაკეტი 2.5 ₾/თვე <s>5</s> · კრედო რჩეული 15 ₾/თვე <s>30</s>
+              </span>
+            </span>
+            <svg className={styles.ticketArrow} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
