@@ -168,6 +168,19 @@
   font-weight: 700;
 }
 
+.buttonIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.buttonIcon img {
+  display: block;
+}
+
 .heroMedia {
   position: relative;
   flex-shrink: 0;
@@ -175,6 +188,96 @@
   height: 324px;
   overflow: hidden;
   border-radius: 37.33px;
+}
+
+/* ---------- Contact shortcuts (1291:2654) ---------- */
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  height: 128px;
+  padding: 32px var(--page-inline-padding) 0;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: start;
+  padding: 16px 24px;
+  border-radius: 16px;
+  transition: filter 0.15s ease;
+}
+
+.contact:hover {
+  filter: brightness(0.97);
+}
+
+.contact:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.contact > img {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.contact:hover > img {
+  transform: translateX(3px);
+}
+
+/* The icon square repeats the tint on top of the card's, as in Figma */
+.contactNotice,
+.contactNotice .contactIcon {
+  background: var(--background-notice);
+}
+
+.contactSecondary,
+.contactSecondary .contactIcon {
+  background: var(--background-secondary);
+}
+
+.contactPositive,
+.contactPositive .contactIcon {
+  background: var(--background-positive);
+}
+
+.contactIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.contactIcon img {
+  display: block;
+}
+
+.contactText {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 1px;
+  line-height: 20px;
+}
+
+.contactText strong {
+  color: #0e1b2c;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.contactText span {
+  color: #4a5868;
+  font-size: 14px;
+  letter-spacing: 0.28px;
 }
 
 /* ---------- Offers (1061:2549) ---------- */
@@ -231,6 +334,186 @@
   padding: 0 24px;
 }
 
+/* ---------- Onboarding without visiting Georgia (1291:2679) ---------- */
+
+.onboarding {
+  padding: 48px var(--page-inline-padding) 0;
+}
+
+.onboardingHead {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+/* Headline 2: Bold 36 / 42 */
+.onboardingTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 42px;
+}
+
+.onboardingBody {
+  display: flex;
+  gap: 24px;
+}
+
+.onboardingMedia {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.onboardingInfo {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 1px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 258px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.stepNumber {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 32px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.stepText {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 1px;
+  line-height: 20px;
+}
+
+.stepText strong {
+  color: var(--grayscale-900);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.stepText span {
+  color: var(--alpha-700);
+  font-size: 14px;
+  letter-spacing: 0.28px;
+}
+
+.onboardingBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--alpha-4);
+}
+
+.needs,
+.remote {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.needs {
+  flex-shrink: 0;
+}
+
+.remote {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+/* Subtitle 1: Medium 16 / 20 */
+.boxTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.needsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.needsList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--grayscale-900);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+.needsList img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.chips,
+.chipRow {
+  display: flex;
+  gap: 6px;
+}
+
+.chips {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 6px 8px;
+  border-radius: 32px;
+  background: var(--base-white);
+  color: var(--alpha-900);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
 /* ---------- Products (1061:2633) ---------- */
 
 .products {
@@ -239,29 +522,6 @@
   flex-direction: column;
   padding: 80px var(--page-inline-padding);
   overflow: clip;
-}
-
-/* Figma inset: 0.2% -14.68% -2.79% -9.86%; the letter grid is rotated -30° inside it */
-.productsLetters {
-  position: absolute;
-  top: 0.2%;
-  right: -14.68%;
-  bottom: -2.79%;
-  left: -9.86%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  container-type: size;
-  pointer-events: none;
-}
-
-.productsLetters img {
-  display: block;
-  flex: none;
-  width: hypot(76.0875cqw, 51.4713cqh);
-  height: hypot(23.9125cqw, 48.5287cqh);
-  max-width: none;
-  rotate: -30deg;
 }
 
 .productsTitle {
@@ -289,6 +549,53 @@
 
 .productText {
   min-height: 40px;
+}
+
+/* Compact cards (1291:2848): four per row, Noto Sans Georgian type and a faded initial letter */
+.productsGridCompact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.productCardCompact {
+  position: relative;
+  gap: 16px;
+  overflow: clip;
+  font-family: var(--font-georgian), var(--font-family);
+}
+
+.productCardCompact > * {
+  position: relative;
+}
+
+.productCardCompact .cardTitle {
+  font-size: 19px;
+}
+
+.productCardCompact .productText {
+  min-height: 60px;
+  font-size: 13px;
+  letter-spacing: 0.26px;
+}
+
+.productCardCompact .more {
+  font-size: 14px;
+}
+
+.productCardCompact .productMedia {
+  height: 160px;
+}
+
+/* Figma: right 84px + translate-x-full, i.e. the letter starts 84px from the card's right edge */
+.productCardCompact > .productInitial {
+  position: absolute;
+  top: -35px;
+  left: calc(100% - 84px);
+  color: rgba(252, 98, 80, 0.07);
+  font-size: 150px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .productMedia {
@@ -358,15 +665,49 @@
   }
 
   .offersRow,
-  .productsGrid {
+  .productsGrid,
+  .productsGridCompact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contacts {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding-top: 24px;
+  }
+
+  .onboardingTitle {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .onboardingBody {
+    flex-direction: column;
+  }
+
+  .onboardingMedia {
+    flex: none;
+    aspect-ratio: 584 / 420;
+  }
+
+  .onboardingInfo {
+    flex: none;
   }
 }
 
 @media (max-width: 768px) {
   .offersRow,
-  .productsGrid {
+  .productsGrid,
+  .productsGridCompact {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .onboardingBox {
+    flex-direction: column;
+  }
+
+  .onboardingTitle br {
+    display: none;
   }
 
   .sectionTitle {

@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
-import { EmigrantsHero, EmigrantOffers, EmigrantProducts } from "@/components/Emigrants/Emigrants";
+import {
+  EmigrantsHero,
+  EmigrantContacts,
+  EmigrantOffers,
+  EmigrantOnboarding,
+  EmigrantProducts,
+} from "@/components/Emigrants/Emigrants";
+import Calculator from "@/components/Calculator/Calculator";
 import MobileBank from "@/components/MobileBank/MobileBank";
+import Locations from "@/components/Locations/Locations";
 import Footer from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
@@ -15,9 +23,17 @@ export default function EmigrantsPage() {
       <Header />
       <main>
         <EmigrantsHero />
+        <EmigrantContacts />
         <EmigrantOffers />
+        <EmigrantOnboarding />
+        <Calculator
+          loanOnly
+          smallHeading
+          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
+        />
         <MobileBank phoneImage="/images/emigrants/mobile-phone.png" movingLetters />
         <EmigrantProducts />
+        <Locations />
       </main>
       <Footer />
     </>

@@ -94,7 +94,7 @@ export function ExpatsHero() {
             </p>
             <Button href="#expat-products" size="medium">
               ᲞᲠᲝᲓᲣᲥᲢᲔᲑᲘ &amp; ᲡᲔᲠᲕᲘᲡᲔᲑᲘ
-              <span className={styles.buttonIcon}>
+              <span className={segment.buttonIcon}>
                 <img src="/icons/arrow-up-right-white.svg" width={11.538} height={11.538} alt="" />
               </span>
             </Button>

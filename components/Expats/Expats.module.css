@@ -63,19 +63,6 @@
   height: 95.32%;
 }
 
-.buttonIcon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-}
-
-.buttonIcon img {
-  display: block;
-}
-
 .heroMediaWrap {
   position: relative;
   flex: 0 0 430px;

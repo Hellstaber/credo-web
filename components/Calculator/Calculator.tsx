@@ -53,11 +53,18 @@ type CalculatorProps = {
   /** Product page variant: values read "… - დან", no total row, 36px heading */
   startingFrom?: boolean;
   note?: string;
+  /** 36px heading (Headline 2) without the product-page values; defaults to on for startingFrom */
+  smallHeading?: boolean;
 };
 
 const DEFAULT_NOTE = "სესხის ზუსტი პირობები განისაზღვრება ჯამური შემოსავლებისა და ვალდებულებების ანალიზის შემდგომ";
 
-export default function Calculator({ loanOnly = false, startingFrom = false, note = DEFAULT_NOTE }: CalculatorProps) {
+export default function Calculator({
+  loanOnly = false,
+  startingFrom = false,
+  note = DEFAULT_NOTE,
+  smallHeading = startingFrom,
+}: CalculatorProps) {
   const from = startingFrom ? " - დან" : "";
   const [mode, setMode] = useState<Mode>("loan");
   const [productId, setProductId] = useState(PRODUCTS.loan[0].id);
@@ -85,7 +92,7 @@ export default function Calculator({ loanOnly = false, startingFrom = false, not
 
   return (
     <section className={styles.section} id="calculator" aria-labelledby={`${ids}-title`}>
-      <h2 id={`${ids}-title`} className={`${styles.heading} ${startingFrom ? styles.headingSmall : ""}`}>
+      <h2 id={`${ids}-title`} className={`${styles.heading} ${smallHeading ? styles.headingSmall : ""}`}>
         გამოთვალე მარტივად
       </h2>
 
