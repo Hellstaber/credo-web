@@ -46,7 +46,7 @@ function chooseVersion(version: Version) {
 }
 
 /** Renders the header version picked in the floating switcher:
-    1 = one-row original, 2 = two-row redesign, 3 = two rows with five segments and სივრცე. */
+    1 = one-row original, 2 = two-row redesign, 3 = two rows with five segments. */
 export default function Header() {
   const version = useSyncExternalStore(subscribe, readVersion, () => DEFAULT_VERSION);
 
@@ -54,7 +54,7 @@ export default function Header() {
     <>
       {version === "classic" && <HeaderClassic />}
       {version === "rows" && <HeaderRows />}
-      {version === "wide" && <HeaderRows segments={SEGMENTS_WIDE} withSpace compactSegments />}
+      {version === "wide" && <HeaderRows segments={SEGMENTS_WIDE} compactSegments />}
       <div className={styles.switch} role="group" aria-label="ჰედერის ვერსია">
         <span className={styles.label}>ჰედერი</span>
         {VERSIONS.map((option) => (

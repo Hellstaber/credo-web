@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import Button from "@/components/Button/Button";
 import { ConsumerPanel } from "./ConsumerMenu";
-import SpaceMenu, { SPACE_LINKS } from "./SpaceMenu";
 import { useDesktopNavigationMotion } from "./useDesktopNavigationMotion";
 import styles from "./Header.module.css";
 
@@ -35,31 +34,25 @@ export const SEGMENTS_WIDE: Segment[] = [
   { id: "expats", label: "ექსპატები", href: "/expats" },
 ];
 
-// Second row: section navigation; სივრცე only where the version shows it
+// Second row: section navigation
 const NAV_ITEMS: NavItem[] = [
   { id: "products", label: "პროდუქტები", hasMenu: true, menu: "consumer" },
   { id: "services", label: "სერვისები", hasMenu: false },
   { id: "offers", label: "შეთავაზებები", hasMenu: false },
-  { id: "space", label: "სივრცე", hasMenu: true },
   { id: "about", label: "ჩვენ შესახებ", hasMenu: true },
   { id: "contact", label: "კონტაქტი", hasMenu: false },
 ];
 
 type HeaderRowsProps = {
   segments?: Segment[];
-  /** Show the სივრცე dropdown in the nav row (version 3) */
-  withSpace?: boolean;
   /** Tighter segment padding: five segments overlap the buttons at Figma's spacing (version 3) */
   compactSegments?: boolean;
 };
 
-// Two-row header: version 2 (Figma 1244:3693) and, with props, version 3 (Figma 1367:2549)
-export default function HeaderRows({ segments = SEGMENTS, withSpace = false, compactSegments = false }: HeaderRowsProps) {
+// Two-row header: version 2 (Figma 1244:3693) and, with five segments, version 3 (Figma 1367:2549, without სივრცე)
+export default function HeaderRows({ segments = SEGMENTS, compactSegments = false }: HeaderRowsProps) {
   const pathname = usePathname();
   const segmentId = segments.find((segment) => segment.href !== "/" && segment.href === pathname)?.id ?? "physical";
-  const navItems = NAV_ITEMS.filter((item) => withSpace || item.id !== "space");
-  // სივრცე stays marked on its own pages (რჩეული, emigrants, expats)
-  const onSpacePage = SPACE_LINKS.some((link) => link.href === pathname);
   const [lang, setLang] = useState<"EN" | "KA">("EN");
   // Tablet/mobile menu (≤1279px, where the desktop nav no longer fits); not in the Figma design, kept in the site's existing styles
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -153,9 +146,8 @@ export default function HeaderRows({ segments = SEGMENTS, withSpace = false, com
           onPointerMoveCapture={nav.onPointerMoveCapture}
         >
           <NavigationMenu.List className={styles.navList}>
-            {navItems.map((item) => {
-              const isActive = item.id === "space" && onSpacePage;
-              const className = `${styles.navItem} ${isActive ? styles.navItemActive : ""}`;
+            {NAV_ITEMS.map((item) => {
+              const className = styles.navItem;
               const content = (
                 <>
                   <span className={styles.navLabel}>{item.label}</span>
@@ -192,14 +184,6 @@ export default function HeaderRows({ segments = SEGMENTS, withSpace = false, com
                       </NavigationMenu.Content>
                     )}
                   </NavigationMenu.Item>
-                );
-              }
-
-              if (item.id === "space") {
-                return (
-                  <SpaceMenu key={item.id} className={className}>
-                    {content}
-                  </SpaceMenu>
                 );
               }
 
@@ -241,18 +225,9 @@ export default function HeaderRows({ segments = SEGMENTS, withSpace = false, com
             <li>
               <a href="/loans">სესხები</a>
             </li>
-            {navItems.slice(1).map((item) => (
+            {NAV_ITEMS.slice(1).map((item) => (
               <li key={item.id}>
                 <a href="#">{item.label}</a>
-                {item.id === "space" && (
-                  <ul className={styles.mobileSubmenu}>
-                    {SPACE_LINKS.map((link) => (
-                      <li key={link.label}>
-                        <a href={link.href}>{link.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
           </ul>
