@@ -57,6 +57,15 @@
   transition: color 0.15s ease;
 }
 
+/* Version 3: Figma's five segments run 58px into the buttons, so tighten both sides */
+.headerCompact .segment {
+  padding-inline: 6px;
+}
+
+.headerCompact .right {
+  gap: 16px;
+}
+
 .segment:hover {
   color: var(--grayscale-900);
 }

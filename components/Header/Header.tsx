@@ -2,14 +2,15 @@
 
 import { useSyncExternalStore } from "react";
 import HeaderClassic from "./HeaderClassic";
-import HeaderRows from "./HeaderRows";
+import HeaderRows, { SEGMENTS_WIDE } from "./HeaderRows";
 import styles from "./HeaderSwitch.module.css";
 
-type Version = "classic" | "rows";
+type Version = "classic" | "rows" | "wide";
 
 const VERSIONS: { id: Version; number: number; label: string }[] = [
   { id: "classic", number: 1, label: "ძველი" },
   { id: "rows", number: 2, label: "ახალი" },
+  { id: "wide", number: 3, label: "ახალი 2" },
 ];
 
 const STORAGE_KEY = "credo-header-version";
@@ -44,13 +45,16 @@ function chooseVersion(version: Version) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-/** Renders the header version picked in the floating switcher (1 = one-row original, 2 = two-row redesign). */
+/** Renders the header version picked in the floating switcher:
+    1 = one-row original, 2 = two-row redesign, 3 = two rows with five segments and სივრცე. */
 export default function Header() {
   const version = useSyncExternalStore(subscribe, readVersion, () => DEFAULT_VERSION);
 
   return (
     <>
-      {version === "classic" ? <HeaderClassic /> : <HeaderRows />}
+      {version === "classic" && <HeaderClassic />}
+      {version === "rows" && <HeaderRows />}
+      {version === "wide" && <HeaderRows segments={SEGMENTS_WIDE} withSpace compactSegments />}
       <div className={styles.switch} role="group" aria-label="ჰედერის ვერსია">
         <span className={styles.label}>ჰედერი</span>
         {VERSIONS.map((option) => (
