@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import Button from "@/components/Button/Button";
 import { ConsumerPanel } from "./ConsumerMenu";
-import SpaceMenu, { SPACE_LINKS } from "./SpaceMenu";
 import { useDesktopNavigationMotion } from "./useDesktopNavigationMotion";
 import styles from "./Header.module.css";
 
@@ -29,7 +28,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: "products", label: "პროდუქტები", hasMenu: true, menu: "consumer" },
   { id: "services", label: "სერვისები", hasMenu: false },
   { id: "offers", label: "შეთავაზებები", hasMenu: false },
-  { id: "space", label: "სივრცე", hasMenu: true },
   { id: "about", label: "ჩვენ შესახებ", hasMenu: true },
   { id: "contact", label: "კონტაქტი", hasMenu: false },
 ];
@@ -38,8 +36,6 @@ const NAV_ITEMS: NavItem[] = [
 export default function HeaderRows() {
   const pathname = usePathname();
   const segmentId = SEGMENTS.find((segment) => segment.href !== "/" && segment.href === pathname)?.id ?? "physical";
-  // სივრცე stays marked on its own pages (რჩეული, emigrants, expats)
-  const onSpacePage = SPACE_LINKS.some((link) => link.href === pathname);
   const [lang, setLang] = useState<"EN" | "KA">("EN");
   // Tablet/mobile menu (≤1279px, where the desktop nav no longer fits); not in the Figma design, kept in the site's existing styles
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -134,8 +130,7 @@ export default function HeaderRows() {
         >
           <NavigationMenu.List className={styles.navList}>
             {NAV_ITEMS.map((item) => {
-              const isActive = item.id === "space" && onSpacePage;
-              const className = `${styles.navItem} ${isActive ? styles.navItemActive : ""}`;
+              const className = styles.navItem;
               const content = (
                 <>
                   <span className={styles.navLabel}>{item.label}</span>
@@ -172,14 +167,6 @@ export default function HeaderRows() {
                       </NavigationMenu.Content>
                     )}
                   </NavigationMenu.Item>
-                );
-              }
-
-              if (item.id === "space") {
-                return (
-                  <SpaceMenu key={item.id} className={className}>
-                    {content}
-                  </SpaceMenu>
                 );
               }
 
@@ -224,15 +211,6 @@ export default function HeaderRows() {
             {NAV_ITEMS.slice(1).map((item) => (
               <li key={item.id}>
                 <a href="#">{item.label}</a>
-                {item.id === "space" && (
-                  <ul className={styles.mobileSubmenu}>
-                    {SPACE_LINKS.map((link) => (
-                      <li key={link.label}>
-                        <a href={link.href}>{link.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
           </ul>
