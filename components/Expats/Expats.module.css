@@ -3,8 +3,6 @@
 .heroWrap {
   --ink: #223946;
   --sub: #697881;
-  --exp-ease: cubic-bezier(0.19, 1, 0.22, 1);
-  --shadow-border: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -80,60 +78,6 @@
   font-size: 15px;
 }
 
-.ticket {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 100%;
-  margin-top: 36px;
-  padding: 10px 18px 10px 10px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-border);
-  transition: box-shadow 150ms ease-out;
-}
-
-.ticketBadge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  background: linear-gradient(rgb(217 72 40 / 0.78), rgb(217 72 40 / 0.78)), url("/images/expats/carpet.svg") center / 120px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 6px rgb(60 10 5 / 0.6);
-}
-
-.ticketText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  color: var(--sub);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.ticketText b {
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.ticketText s {
-  color: #a3b1b9;
-}
-
-.ticketArrow {
-  flex: none;
-  color: var(--secondary-500);
-  transition: translate 250ms var(--exp-ease);
-}
-
 /* The lens sits at a fixed spot (72% across, mid-height); only the arrows ring turns */
 .lensField {
   --r: 170px;
@@ -190,14 +134,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ticket:hover {
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
-  }
-
-  .ticket:hover .ticketArrow {
-    translate: 3px 0;
-  }
-
   .textLink:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -245,10 +181,6 @@
 
   .lockup svg {
     height: 28px;
-  }
-
-  .ticket {
-    display: flex;
   }
 
   .lensField {

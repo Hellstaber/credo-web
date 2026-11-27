@@ -93,7 +93,7 @@ function Lockup() {
 
 /* Lens hero, ported from Credo-website's expats hero (variant D): the whole hero is a faint
    carpet and a lens framed by the logo's arrows shows it in colour. Here the lens stays put
-   and only the arrows turn. Copy is this page's Georgian text. */
+   and only the arrows turn. Copy is this page's Georgian text; the offer ticket is left out. */
 export function ExpatsHero() {
   return (
     <section className={styles.heroWrap} aria-labelledby="expats-title">
@@ -125,18 +125,6 @@ export function ExpatsHero() {
               </svg>
             </a>
           </div>
-          <a className={styles.ticket} href="#">
-            <span className={styles.ticketBadge}>−50%</span>
-            <span className={styles.ticketText}>
-              <b>1 იანვრამდე</b>
-              <span>
-                ექსპატ პაკეტი 2.5 ₾/თვე <s>5</s> · კრედო რჩეული 15 ₾/თვე <s>30</s>
-              </span>
-            </span>
-            <svg className={styles.ticketArrow} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
         </div>
       </div>
     </section>

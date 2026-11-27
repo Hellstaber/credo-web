@@ -25,12 +25,12 @@ export default function EmigrantsPage() {
         <EmigrantsHero />
         <EmigrantContacts />
         <EmigrantOffers />
-        <EmigrantOnboarding />
         <Calculator
           loanOnly
           smallHeading
           note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
         />
+        <EmigrantOnboarding />
         <MobileBank phoneImage="/images/emigrants/mobile-phone.png" movingLetters />
         <EmigrantProducts />
         <Locations />
