@@ -1,0 +1,980 @@
+/* Sections of the /emigrants landing that are new in the "სეგმენტების ჯორნი" wireframe.
+   Type and colour follow the page's existing tokens (Emigrants.module.css). */
+
+.section {
+  padding: 72px var(--page-inline-padding) 0;
+  scroll-margin-top: 24px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+.headCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Body 1 */
+.lead {
+  max-width: 640px;
+  margin: 0;
+  color: var(--grayscale-600);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.32px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--primary-500);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.anchor {
+  scroll-margin-top: 24px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grid2,
+.grid3 {
+  display: grid;
+  gap: 16px;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--alpha-4);
+}
+
+.callout {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--background-positive);
+  color: var(--grayscale-900);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+.inlineLink {
+  color: var(--secondary-500);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Badges ---------- */
+
+.badge,
+.status {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 4px 10px;
+  border-radius: 32px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--base-white);
+}
+
+.statusCurrent {
+  color: var(--positive-700);
+}
+
+.statusEnding {
+  color: #b07d00;
+}
+
+.badgePromo {
+  background: var(--background-primary);
+  color: var(--primary-500);
+}
+
+.badgePositive {
+  background: var(--background-positive);
+  color: var(--positive-700);
+}
+
+/* ---------- Lists ---------- */
+
+.checks,
+.checksGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.checks li,
+.checksGrid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--grayscale-900);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+.checks img,
+.checksGrid img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.chipWrap {
+  flex-wrap: wrap;
+}
+
+.chipMuted {
+  background: var(--alpha-4);
+}
+
+/* ---------- Segmented switch (remote service, remittances) ---------- */
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border-radius: 32px;
+  background: var(--alpha-4);
+}
+
+.segment {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 32px;
+  color: var(--alpha-700);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segment:hover:not(.segmentActive) {
+  color: var(--grayscale-900);
+}
+
+.segmentActive {
+  background: var(--secondary-500);
+  color: #fff;
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+/* ---------- 2 · Remote service ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.splitMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 32px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 28px;
+}
+
+.splitMain > ol {
+  min-height: 0;
+}
+
+.splitSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.videos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--base-white);
+  color: var(--grayscale-900);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.video:hover {
+  filter: brightness(0.97);
+}
+
+.play {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--background-primary);
+}
+
+.play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -35% -50%;
+  border-block: 7px solid transparent;
+  border-left: 11px solid var(--primary-500);
+}
+
+.videoTitle {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.videoLength {
+  color: var(--alpha-600);
+  font-size: 12px;
+}
+
+/* ---------- Form controls (remittances, banker form) ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  padding: 0;
+  color: var(--grayscale-900);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  outline: none;
+  background: var(--alpha-4);
+  color: var(--alpha-900);
+  font: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  appearance: none;
+  transition: box-shadow 0.15s ease;
+}
+
+select.input {
+  padding-right: 48px;
+  cursor: pointer;
+}
+
+.input:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--secondary-500);
+}
+
+.input:user-invalid {
+  box-shadow: inset 0 0 0 1px var(--primary-500);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--alpha-600);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- 4 · Remittances ---------- */
+
+.remitBox {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 28px;
+}
+
+.remitBox > .field {
+  max-width: 360px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--alpha-8);
+  vertical-align: middle;
+}
+
+.table thead th {
+  color: var(--alpha-600);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.table tbody th {
+  color: var(--grayscale-900);
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--secondary-50);
+  color: var(--secondary-500);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- 5 · Exchange rates ---------- */
+
+.rateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--alpha-200);
+  border-radius: 28px;
+}
+
+.currency {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.currency img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.currency h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.currency p {
+  margin: 0;
+  color: var(--alpha-600);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.official {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--alpha-4);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.official span {
+  color: var(--alpha-700);
+}
+
+.rateTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rateTable th,
+.rateTable td {
+  padding: 8px 0;
+  text-align: right;
+}
+
+.rateTable thead th {
+  color: var(--alpha-600);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rateTable tbody th {
+  color: var(--alpha-700);
+  font-weight: 400;
+  text-align: left;
+}
+
+.rateTable tbody tr + tr > * {
+  border-top: 1px solid var(--alpha-8);
+}
+
+/* ---------- 6 / 7 · Loan and deposit cards ---------- */
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--alpha-200);
+  border-radius: 28px;
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rate {
+  margin: 0;
+  color: var(--primary-500);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--alpha-4);
+}
+
+.terms div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.termsWide {
+  grid-column: 1 / -1;
+}
+
+.terms dt {
+  color: var(--alpha-600);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.terms dd {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: auto;
+}
+
+/* ---------- 9 · Products and services ---------- */
+
+.groupTitle {
+  position: relative;
+  margin: 0 0 16px;
+  color: var(--grayscale-900);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.groupHead {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* ---------- 10 · Debit card ---------- */
+
+.cardBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--secondary-50);
+}
+
+.cardVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.plastic {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 85.6 / 54;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1e6e91 0%, #0d3a4f 60%, #fc6250 140%);
+  box-shadow: 0 24px 48px rgba(13, 58, 79, 0.25);
+  rotate: -4deg;
+}
+
+.plasticChip {
+  position: absolute;
+  top: 22%;
+  left: 8%;
+  width: 14%;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+.plasticName {
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.plasticBrand {
+  position: absolute;
+  right: 7%;
+  bottom: 10%;
+  display: flex;
+}
+
+.plasticBrand span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eb001b;
+}
+
+.plasticBrand span + span {
+  margin-left: -16px;
+  background: #f79e1b;
+  mix-blend-mode: hard-light;
+}
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.detailList div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--alpha-8);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.detailList dt {
+  color: var(--alpha-700);
+}
+
+.detailList dd {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ---------- 12 · Credo Rcheuli (dark tokens via data-theme) ---------- */
+
+.rcheuli {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 48px;
+  border-radius: 28px;
+}
+
+.rcheuliCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rcheuli .lead {
+  color: var(--alpha-700);
+}
+
+/* Secondary button on the dark block: outline instead of the light tint */
+.rcheuli .onDark {
+  border: 1px solid var(--alpha-300);
+  background: transparent;
+  color: var(--text-96);
+}
+
+.rcheuli .onDark:hover {
+  background: var(--alpha-8);
+}
+
+.rcheuliMedia {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* ---------- 13 · Banker ---------- */
+
+.banker {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.bankerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.formCard {
+  padding: 32px;
+  border: 1px solid var(--alpha-200);
+  border-radius: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--alpha-16);
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.radio input {
+  margin: 0;
+  accent-color: var(--secondary-500);
+}
+
+.radioActive {
+  border-color: var(--secondary-500);
+  background: var(--background-secondary);
+  color: var(--secondary-500);
+}
+
+.radio:has(input:focus-visible) {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.phone {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.dial .input {
+  padding-right: 36px;
+  padding-left: 14px;
+}
+
+.dial .chevron {
+  right: 12px;
+}
+
+.submit {
+  align-self: flex-start;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 0;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--background-positive);
+}
+
+/* ---------- 14 · Contacts ---------- */
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hours {
+  color: var(--alpha-600);
+  font-size: 12px;
+}
+
+/* ---------- 15 · Community ---------- */
+
+.communityCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--alpha-200);
+  border-radius: 28px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.communityCard:hover {
+  border-color: var(--secondary-500);
+}
+
+.communityCard > img {
+  flex-shrink: 0;
+}
+
+.communityIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--secondary-50);
+}
+
+.communityText {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 1px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.communityText strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.communityText span {
+  color: var(--alpha-700);
+}
+
+/* ---------- 16 · FAQ links ---------- */
+
+.faqLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  width: var(--content-width);
+  margin-top: 24px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+
+@media (max-width: 1024px) {
+  .section {
+    padding-top: 48px;
+  }
+
+  .grid3,
+  .contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split,
+  .cardBlock,
+  .rcheuli,
+  .banker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardBlock,
+  .rcheuli {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid2,
+  .grid3,
+  .contacts,
+  .checksGrid,
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .splitMain,
+  .remitBox,
+  .formCard {
+    padding: 20px;
+  }
+
+  .segmented {
+    display: flex;
+    border-radius: 20px;
+  }
+
+  .segment {
+    flex: 1 1 auto;
+  }
+}

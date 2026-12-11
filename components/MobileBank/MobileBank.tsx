@@ -16,9 +16,11 @@ type MobileBankProps = {
   phoneImage?: string;
   /** Georgian alphabet band drifting right to left behind the section */
   movingLetters?: boolean;
+  /** Replaces the default checklist */
+  features?: string[];
 };
 
-export default function MobileBank({ phoneImage, movingLetters = false }: MobileBankProps) {
+export default function MobileBank({ phoneImage, movingLetters = false, features = FEATURES }: MobileBankProps) {
   return (
     <section className={styles.section} aria-labelledby="mobile-bank-title">
       {movingLetters && (
@@ -47,7 +49,7 @@ export default function MobileBank({ phoneImage, movingLetters = false }: Mobile
               </p>
             </div>
             <ul className={styles.features}>
-              {FEATURES.map((feature) => (
+              {features.map((feature) => (
                 <li key={feature}>
                   <img src="/icons/check.svg" width={20} height={20} alt="" />
                   {feature}

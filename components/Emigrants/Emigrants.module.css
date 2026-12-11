@@ -82,7 +82,7 @@
   display: flex;
   justify-content: center;
   width: var(--content-width);
-  padding: 48px 124px 40px 40px;
+  padding: 48px 40px 40px;
   overflow: hidden;
   border-radius: 16px;
   background: var(--alpha-4);
@@ -109,6 +109,9 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
 }
 
 .heroContent {
@@ -116,7 +119,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  width: 598px;
+  max-width: 598px;
 }
 
 /* Headline 3: Bold 32 / 40 */
@@ -139,33 +142,18 @@
   letter-spacing: 0.32px;
 }
 
-.heroFeatures {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
+.heroEyebrow {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.heroFeatures li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--grayscale-900);
-  font-size: 14px;
-  line-height: 20px;
-  letter-spacing: 0.28px;
-}
-
-.heroFeatures img {
-  display: block;
-  flex-shrink: 0;
-}
-
-.heroFeatures strong {
+  color: var(--primary-500);
+  font-size: 16px;
   font-weight: 700;
+  line-height: 20px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .buttonIcon {
@@ -181,24 +169,64 @@
   display: block;
 }
 
-.heroMedia {
-  position: relative;
+/* Featured campaign (CURATED in the wireframe: chosen in the CMS) */
+.campaign {
+  display: flex;
   flex-shrink: 0;
+  flex-direction: column;
   width: 430px;
-  height: 324px;
   overflow: hidden;
-  border-radius: 37.33px;
+  border-radius: 28px;
+  background: var(--background-additional);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.campaign:hover {
+  transform: translateY(-2px);
+}
+
+.campaign:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.campaignMedia {
+  position: relative;
+  height: 200px;
+}
+
+.campaignLabel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  border-radius: 32px;
+  background: var(--primary-500);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.campaignBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px 24px;
+}
+
+.campaignTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
 }
 
 /* ---------- Contact shortcuts (1291:2654) ---------- */
-
-.contacts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  height: 128px;
-  padding: 32px var(--page-inline-padding) 0;
-}
 
 .contact {
   display: flex;
@@ -336,17 +364,6 @@
 
 /* ---------- Onboarding without visiting Georgia (1291:2679) ---------- */
 
-.onboarding {
-  padding: 48px var(--page-inline-padding) 0;
-}
-
-.onboardingHead {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-bottom: 24px;
-}
-
 /* Headline 2: Bold 36 / 42 */
 .onboardingTitle {
   margin: 0;
@@ -354,27 +371,6 @@
   font-size: 36px;
   font-weight: 700;
   line-height: 42px;
-}
-
-.onboardingBody {
-  display: flex;
-  gap: 24px;
-}
-
-.onboardingMedia {
-  position: relative;
-  flex: 1 0 0;
-  min-width: 1px;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.onboardingInfo {
-  display: flex;
-  flex: 1 0 0;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 1px;
 }
 
 .steps {
@@ -430,31 +426,6 @@
   letter-spacing: 0.28px;
 }
 
-.onboardingBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--alpha-4);
-}
-
-.needs,
-.remote {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.needs {
-  flex-shrink: 0;
-}
-
-.remote {
-  flex: 1 0 0;
-  min-width: 1px;
-}
-
 /* Subtitle 1: Medium 16 / 20 */
 .boxTitle {
   margin: 0;
@@ -463,30 +434,6 @@
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-}
-
-.needsList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.needsList li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--grayscale-900);
-  font-size: 14px;
-  line-height: 20px;
-  letter-spacing: 0.28px;
-}
-
-.needsList img {
-  display: block;
-  flex-shrink: 0;
 }
 
 .chips,
@@ -609,23 +556,17 @@
 /* ---------- Tablet / mobile ---------- */
 
 @media (max-width: 1280px) {
-  .hero {
-    padding-right: 40px;
-  }
-
   .heroRow {
     gap: 24px;
-    width: 100%;
   }
 
   .heroContent {
     flex: 1 1 0;
-    width: auto;
     min-width: 0;
   }
 
-  .heroMedia {
-    flex: 0 1 430px;
+  .campaign {
+    flex: 0 1 400px;
   }
 }
 
@@ -643,12 +584,9 @@
     flex: none;
   }
 
-  .heroMedia {
+  .campaign {
     flex: none;
     width: 100%;
-    height: auto;
-    aspect-ratio: 430 / 324;
-    border-radius: 24px;
   }
 
   .offers {
@@ -670,28 +608,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .contacts {
-    grid-template-columns: minmax(0, 1fr);
-    height: auto;
-    padding-top: 24px;
-  }
-
   .onboardingTitle {
     font-size: 28px;
     line-height: 34px;
-  }
-
-  .onboardingBody {
-    flex-direction: column;
-  }
-
-  .onboardingMedia {
-    flex: none;
-    aspect-ratio: 584 / 420;
-  }
-
-  .onboardingInfo {
-    flex: none;
   }
 }
 
@@ -700,14 +619,6 @@
   .productsGrid,
   .productsGridCompact {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .onboardingBox {
-    flex-direction: column;
-  }
-
-  .onboardingTitle br {
-    display: none;
   }
 
   .sectionTitle {

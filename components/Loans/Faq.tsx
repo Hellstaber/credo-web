@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import styles from "./DigitalLoan.module.css";
 
 type FaqItem = { question: string; answer?: string };
@@ -17,9 +17,16 @@ const ITEMS: FaqItem[] = [
   { question: "როგორ მივიღო ონლაინ სეხი?" },
 ];
 
-export default function Faq() {
-  // The design shows the second question open
-  const [open, setOpen] = useState(1);
+type FaqProps = {
+  items?: FaqItem[];
+  /** Index of the question open on load; the digital loan design shows the second one open */
+  initiallyOpen?: number;
+  /** Shown under the list, e.g. links to tariffs and terms */
+  footer?: ReactNode;
+};
+
+export default function Faq({ items = ITEMS, initiallyOpen = 1, footer }: FaqProps) {
+  const [open, setOpen] = useState(initiallyOpen);
   const ids = useId();
 
   return (
@@ -28,7 +35,7 @@ export default function Faq() {
         ხშირად დასმული კითხვები
       </h2>
       <div className={styles.faqList}>
-        {ITEMS.map((item, i) => {
+        {items.map((item, i) => {
           const isOpen = open === i && Boolean(item.answer);
           return (
             <div key={item.question} className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ""}`}>
@@ -60,6 +67,7 @@ export default function Faq() {
           );
         })}
       </div>
+      {footer}
     </section>
   );
 }

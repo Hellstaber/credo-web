@@ -1,0 +1,512 @@
+/* Emigrant category pages (wireframe level 2). Tokens as on the landing. */
+
+/* ---------- Head ---------- */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px var(--page-inline-padding) 40px;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--alpha-600);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--alpha-300);
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--primary-500);
+}
+
+.crumbs [aria-current] {
+  color: var(--grayscale-900);
+  font-weight: 500;
+}
+
+.title {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 46px;
+}
+
+.lead {
+  max-width: 640px;
+  margin: 0;
+  color: var(--grayscale-600);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.32px;
+}
+
+/* ---------- Finder: filter + results ---------- */
+
+.finder {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 0 var(--page-inline-padding);
+}
+
+.finderSolo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filters {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 20px;
+}
+
+.filtersHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtersTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.clear {
+  color: var(--primary-500);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.facet {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.facetLabel {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--alpha-600);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--alpha-4);
+}
+
+.optionOn {
+  background: var(--background-primary);
+  font-weight: 500;
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary-500);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 1px;
+}
+
+.optionLabel {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.optionCount {
+  color: var(--alpha-600);
+  font-size: 12px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.resultsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.found {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--alpha-600);
+  font-size: 14px;
+}
+
+.sortOption {
+  padding: 6px 14px;
+  border: 1px solid var(--alpha-16);
+  border-radius: 32px;
+  color: var(--grayscale-900);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sortOn {
+  border-color: var(--primary-500);
+  background: var(--primary-500);
+  color: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 32px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.finderSolo .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--alpha-200);
+  border-radius: 28px;
+}
+
+/* Placeholder visual until product art exists: the name's initial on a tint */
+.cardVisual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 120px;
+  padding-right: 24px;
+  overflow: hidden;
+  background: var(--secondary-50);
+}
+
+.cardVisual span {
+  color: rgba(30, 110, 145, 0.14);
+  font-size: 140px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px 24px;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(252, 98, 80, 0.35);
+  border-radius: 32px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.attrs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--alpha-4);
+}
+
+.attrs div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.attrs dt {
+  color: var(--alpha-600);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.attrs dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.cardBody > a {
+  margin-top: auto;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 40px;
+  border-radius: 28px;
+  background: var(--alpha-4);
+}
+
+/* ---------- Other categories rail ---------- */
+
+.rail {
+  padding: 72px var(--page-inline-padding) 0;
+}
+
+.railTitle {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+}
+
+.railList {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.railList li {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+}
+
+.railCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 12px 12px 16px;
+  border: 1px solid var(--alpha-200);
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.railCard:hover {
+  border-color: var(--primary-500);
+}
+
+.railMedia {
+  position: relative;
+  height: 120px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.railName {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.railCount {
+  color: var(--alpha-600);
+  font-size: 13px;
+}
+
+/* ---------- "Can't decide?" call strip ---------- */
+
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  margin: 72px var(--page-inline-padding) 80px;
+  padding: 40px;
+  border-radius: 28px;
+  background: var(--secondary-50);
+}
+
+.stripCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stripTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.stripLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.stripForm {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.stripInput {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  outline: none;
+  background: var(--base-white);
+  color: var(--alpha-900);
+  font: inherit;
+  font-size: 16px;
+}
+
+select.stripInput {
+  cursor: pointer;
+}
+
+.stripInput:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--secondary-500);
+}
+
+.stripDone {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--background-positive);
+  font-weight: 500;
+}
+
+/* ---------- Tablet / mobile ---------- */
+
+@media (max-width: 1024px) {
+  .finder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .finderSolo .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .grid,
+  .finderSolo .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stripForm {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .stripForm > :last-child {
+    grid-column: 1 / -1;
+  }
+}

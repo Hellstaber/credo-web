@@ -1,100 +1,33 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Button from "@/components/Button/Button";
+import Faq from "@/components/Loans/Faq";
+import { caps } from "@/lib/caps";
+import {
+  COMMUNITY,
+  CONTACTS,
+  DEBIT_CARD,
+  DEPOSITS,
+  EMIGRANT_URLS,
+  FAQ,
+  FAQ_LINKS,
+  FEATURED_CAMPAIGN,
+  LOANS,
+  OFFERS,
+  PRODUCT_CATEGORIES,
+  RCHEULI_BENEFITS,
+  SERVICES,
+  TIMEZONE_NOTE,
+  VIDEO_CALL_HREF,
+  type OfferStatus,
+} from "./data";
 import styles from "./Emigrants.module.css";
+import s from "./Sections.module.css";
 
 const IMG = "/images/emigrants";
 
-const HERO_FEATURES = [
-  "გააქტიურო და მიიღო ფულადი",
-  "განახორციელო ადგილობრივი და საერთაშორისო",
-  "გაანაღდო საკუთარ სახელზე გაგზავნილი თანხა პირად ანგარიშზე",
-];
-
-type Offer = { title: string; text: string; image: string };
+type Offer = { title: string; text: string; image: string; status?: OfferStatus; href?: string };
 type Product = { title: string; text: string; image: string; href: string; initial?: string };
-
-const OFFERS: Offer[] = [
-  {
-    title: "ანაბარზე შეთავაზება ემიგრანტებისთვის",
-    text: "განათავსე თანხა კრედო ბანკის ანგარიშზე, გახსენი მინ. 3 000 ლარის ანაბარი და მიიღე სტანდარტულზე მაღალი სარგებელი.",
-    image: `${IMG}/offer-deposit.png`,
-  },
-  {
-    title: "იპოთეკური სესხი ემიგრანტებისთვის",
-    text: "თუ ემიგრაციაში ყოფნისას ხშირად ფიქრობ საქართველოში ბინის შეძენაზე, ახლა საუკეთესო დროა ამისთვის.",
-    image: `${IMG}/offer-mortgage.png`,
-  },
-  {
-    title: "შეთავაზება ემიგრანტებისთვის",
-    text: "ადრე მიღებული ფინანსური გადაწყვეტილებები ხელს გიშლის ახალი ნაბიჯის გადადგმაში?",
-    image: `${IMG}/offer-other.png`,
-  },
-];
-
-const product = (title: string, text: string, image: string, href = "#"): Product => ({
-  title,
-  text,
-  image: `${IMG}/${image}.png`,
-  href,
-  // Large faded first letter behind each card's top-right corner
-  initial: title[0] === "K" ? "ქ" : title[0],
-});
-
-const PRODUCTS: Product[] = [
-  product("Keepz-ის QR ტერმინალი", "მიიღე შენზე მორგებული პირობებით საჭირო თანხა", "product-keepz"),
-  product("სესხები", "ისარგებლე მაღალი კლასის სერვისებითა და ინდივიდუალური საკრედიტო ლიმიტებით", "product-loans", "/loans"),
-  product("ბარათები", "გახსენი მაღალსარგებლიანი ანაბარი და დააგროვე უსაფრთხოდ", "product-cards"),
-  product("ანაბრები", "მიიღე შენზე მორგებული პირობებით საჭირო თანხა", "product-deposits"),
-  product("გზავნილები", "ისარგებლე მაღალი კლასის სერვისებითა და ინდივიდუალური საკრედიტო ლიმიტებით", "product-remittances"),
-  product("სერვისები", "გახსენი მაღალსარგებლიანი ანაბარი და დააგროვე უსაფრთხოდ", "product-services"),
-  product("ბინოთეკა", "მიიღე შენზე მორგებული პირობებით საჭირო თანხა", "product-binoteka"),
-  product("გადარიცხვები", "ისარგებლე მაღალი კლასის სერვისებითა და ინდივიდუალური საკრედიტო ლიმიტებით", "product-transfers"),
-];
-
-export function EmigrantsHero() {
-  return (
-    <section className={styles.heroWrap} aria-labelledby="emigrants-title">
-      <div className={styles.hero}>
-        <img className={styles.heroLetters} src={`${IMG}/hero-letters.svg`} alt="" />
-        <div className={styles.heroFade} />
-        <div className={styles.heroRow}>
-          <div className={styles.heroContent}>
-            <h1 id="emigrants-title" className={styles.heroTitle}>
-              კრედო ემიგრანტებისთვის
-            </h1>
-            <p className={styles.heroLead}>
-              ისარგებლე შენს საჭიროებებზე მორგებული საბანკო მომსახურებით უმარტივესად გახდი კრედო ბანკის მომხმარებელი დისტანციურად ვიდეობანკინგის საშუალებით.
-            </p>
-            <ul className={styles.heroFeatures}>
-              {HERO_FEATURES.map((feature) => (
-                <li key={feature}>
-                  <img src="/icons/check.svg" width={20} height={20} alt="" />
-                  {feature}
-                </li>
-              ))}
-              <li>
-                <img src="/icons/check.svg" width={20} height={20} alt="" />
-                <span>
-                  გახსნა მაღალსარგებლიანი <strong>ანაბარი</strong> - დააგროვო თანხა საიმედოდ
-                </span>
-              </li>
-            </ul>
-            <Button href="#" size="medium">
-              ᲕᲘᲓᲔᲝᲑᲐᲜᲙᲘᲜᲒᲘ
-              <span className={styles.buttonIcon}>
-                <img src="/icons/arrow-up-right-white.svg" width={11.538} height={11.538} alt="" />
-              </span>
-            </Button>
-          </div>
-          <div className={styles.heroMedia}>
-            <Image src={`${IMG}/hero.png`} alt="" fill sizes="430px" className={styles.cover} priority />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function MoreLink({ href, label }: { href: string; label: string }) {
   return (
@@ -105,14 +38,94 @@ function MoreLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-export function SegmentOffers({ offers }: { offers: Offer[] }) {
+/* Section title with an optional link on the right */
+function SectionHead({ id, title, lead, link }: { id: string; title: string; lead?: string; link?: ReactNode }) {
   return (
-    <section className={styles.offers} aria-labelledby="emigrant-offers-title">
+    <div className={s.head}>
+      <div className={s.headCopy}>
+        <h2 id={id} className={styles.sectionTitle}>
+          {title}
+        </h2>
+        {lead && <p className={s.lead}>{lead}</p>}
+      </div>
+      {link}
+    </div>
+  );
+}
+
+/* ---------- 1 · Hero with the featured campaign ---------- */
+
+export function EmigrantsHero() {
+  const campaign = FEATURED_CAMPAIGN;
+  return (
+    <section className={styles.heroWrap} aria-labelledby="emigrants-title">
+      <div className={styles.hero}>
+        <img className={styles.heroLetters} src={`${IMG}/hero-letters.svg`} alt="" />
+        <div className={styles.heroFade} />
+        <div className={styles.heroRow}>
+          <div className={styles.heroContent}>
+            <p className={styles.heroEyebrow}>კრედო ემიგრანტებისთვის</p>
+            <h1 id="emigrants-title" className={styles.heroTitle}>
+              შენი ბანკი საქართველოში, ჩამოსვლის გარეშე
+            </h1>
+            <p className={styles.heroLead}>
+              გახდი მომხმარებელი ვიდეოზარით და მართე ანგარიში, ბარათი, გზავნილები, სესხი და ანაბარი დისტანციურად — მსოფლიოს
+              ნებისმიერი ქვეყნიდან.
+            </p>
+            <div className={styles.heroActions}>
+              <Button href={VIDEO_CALL_HREF} size="medium" aria-label="მოითხოვე ვიდეოზარი">
+                {caps("მოითხოვე ვიდეოზარი")}
+                <span className={styles.buttonIcon}>
+                  <img src="/icons/arrow-up-right-white.svg" width={11.538} height={11.538} alt="" />
+                </span>
+              </Button>
+              <Button href="#offers" variant="secondary" size="medium" aria-label="ნახე შეთავაზებები">
+                {caps("ნახე შეთავაზებები")}
+              </Button>
+            </div>
+          </div>
+          <a className={styles.campaign} href={campaign.href}>
+            <div className={styles.campaignMedia}>
+              <Image src={campaign.image} alt="" fill sizes="(max-width: 1024px) 100vw, 430px" className={styles.cover} priority />
+              <span className={styles.campaignLabel}>{campaign.label}</span>
+            </div>
+            <div className={styles.campaignBody}>
+              <h2 className={styles.campaignTitle}>{campaign.title}</h2>
+              <p className={styles.cardText}>{campaign.text}</p>
+              <span className={styles.more}>
+                გაიგე მეტი
+                <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 3 · Offers (shared with the expats page) ---------- */
+
+const STATUS: Record<OfferStatus, { label: string; className: string }> = {
+  current: { label: "მიმდინარე", className: s.statusCurrent },
+  ending: { label: "სრულდება მალე", className: s.statusEnding },
+};
+
+type SegmentOffersProps = {
+  offers: Offer[];
+  id?: string;
+  /** Where "ყველა შეთავაზება" leads */
+  allHref?: string;
+};
+
+export function SegmentOffers({ offers, id, allHref = "#" }: SegmentOffersProps) {
+  return (
+    <section id={id} className={styles.offers} aria-labelledby="emigrant-offers-title">
       <div className={styles.offersHead}>
         <h2 id="emigrant-offers-title" className={styles.sectionTitle}>
           შეთავაზებები
         </h2>
-        <a className={`${styles.more} ${styles.moreNegative}`} href="#">
+        <a className={`${styles.more} ${styles.moreNegative}`} href={allHref}>
           სრულად
           <img src="/icons/arrow-right-negative.svg" width={20} height={20} alt="" />
         </a>
@@ -123,22 +136,55 @@ export function SegmentOffers({ offers }: { offers: Offer[] }) {
             <article key={offer.title} className={styles.offerCard}>
               <div className={styles.offerMedia}>
                 <Image src={offer.image} alt="" fill sizes="(max-width: 768px) 100vw, 387px" className={styles.cover} />
+                {offer.status && (
+                  <span className={`${s.status} ${STATUS[offer.status].className}`}>{STATUS[offer.status].label}</span>
+                )}
               </div>
               <div className={styles.offerBody}>
                 <div className={styles.copy}>
                   <h3 className={styles.cardTitle}>{offer.title}</h3>
                   <p className={styles.cardText}>{offer.text}</p>
                 </div>
-                <MoreLink href="#" label="სრულად" />
+                <MoreLink href={offer.href ?? "#"} label="სრულად" />
               </div>
             </article>
           ))}
         </div>
-        <Button href="#" size="medium">
+        <Button href={allHref} size="medium" aria-label="ყველა შეთავაზება">
           ᲧᲕᲔᲚᲐ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ
         </Button>
       </div>
     </section>
+  );
+}
+
+export function EmigrantOffers() {
+  return <SegmentOffers id="offers" offers={OFFERS} allHref={EMIGRANT_URLS.offers} />;
+}
+
+/* ---------- Product card grid (shared with the expats page) ---------- */
+
+function ProductGrid({ products, cardClassName = "", compact = false }: { products: Product[]; cardClassName?: string; compact?: boolean }) {
+  return (
+    <div className={`${styles.productsGrid} ${compact ? styles.productsGridCompact : ""}`}>
+      {products.map((item) => (
+        <article key={item.title} className={`${styles.productCard} ${compact ? styles.productCardCompact : ""} ${cardClassName}`}>
+          {compact && item.initial && (
+            <span className={styles.productInitial} aria-hidden="true">
+              {item.initial}
+            </span>
+          )}
+          <div className={styles.copy}>
+            <h3 className={styles.cardTitle}>{item.title}</h3>
+            <p className={`${styles.cardText} ${styles.productText}`}>{item.text}</p>
+          </div>
+          <MoreLink href={item.href} label="გაიგე მეტი" />
+          <div className={styles.productMedia}>
+            <Image src={item.image} alt="" fill sizes="(max-width: 768px) 100vw, 355px" className={styles.cover} />
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -161,21 +207,60 @@ export function SegmentProducts({ title, products, id, decoration, cardClassName
       <h2 id="segment-products-title" className={`${styles.sectionTitle} ${styles.productsTitle}`}>
         {title}
       </h2>
-      <div className={`${styles.productsGrid} ${compact ? styles.productsGridCompact : ""}`}>
-        {products.map((item) => (
-          <article key={item.title} className={`${styles.productCard} ${compact ? styles.productCardCompact : ""} ${cardClassName}`}>
-            {compact && item.initial && (
-              <span className={styles.productInitial} aria-hidden="true">
-                {item.initial}
-              </span>
-            )}
-            <div className={styles.copy}>
-              <h3 className={styles.cardTitle}>{item.title}</h3>
-              <p className={`${styles.cardText} ${styles.productText}`}>{item.text}</p>
-            </div>
-            <MoreLink href={item.href} label="გაიგე მეტი" />
-            <div className={styles.productMedia}>
-              <Image src={item.image} alt="" fill sizes="(max-width: 768px) 100vw, 355px" className={styles.cover} />
+      <ProductGrid products={products} cardClassName={cardClassName} compact={compact} />
+    </section>
+  );
+}
+
+/* ---------- 6 · Loans ---------- */
+
+export function EmigrantLoans() {
+  return (
+    <section id="loans" className={s.section} aria-labelledby="emigrant-loans-title">
+      <SectionHead
+        id="emigrant-loans-title"
+        title="სესხები ემიგრანტებისთვის"
+        lead="პირობები საილუსტრაციოა; საბოლოო პირობები განაცხადის განხილვის შემდეგ დგინდება."
+        link={<MoreLink href={EMIGRANT_URLS.loans} label="ყველა სესხი" />}
+      />
+      <div className={s.grid3}>
+        {LOANS.map((loan) => (
+          <article key={loan.slug} className={s.productCard}>
+            <h3 className={styles.cardTitle}>{loan.title}</h3>
+            <ul className={s.checks}>
+              {loan.benefits.map((benefit) => (
+                <li key={benefit}>
+                  <img src="/icons/check.svg" width={20} height={20} alt="" />
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <dl className={s.terms}>
+              <div>
+                <dt>თანხა</dt>
+                <dd>{loan.amount}</dd>
+              </div>
+              <div>
+                <dt>ვადა</dt>
+                <dd>{loan.term}</dd>
+              </div>
+              <div>
+                <dt>ნომინალური განაკვეთი</dt>
+                <dd>{loan.nominal}</dd>
+              </div>
+              <div>
+                <dt>ეფექტური განაკვეთი</dt>
+                <dd>{loan.effective}</dd>
+              </div>
+            </dl>
+            <div className={s.cardActions}>
+              <Button href={`${EMIGRANT_URLS.product(loan.slug)}#apply`} size="medium" aria-label="შეავსე განაცხადი">
+                {caps("შეავსე განაცხადი")}
+              </Button>
+              <Button href={`#calculator/loan/${loan.calcId}`} variant="secondary" size="medium" aria-label="გამოთვალე">
+                {caps("გამოთვალე")}
+              </Button>
+              <MoreLink href={EMIGRANT_URLS.product(loan.slug)} label="გაიგე მეტი" />
             </div>
           </article>
         ))}
@@ -184,130 +269,231 @@ export function SegmentProducts({ title, products, id, decoration, cardClassName
   );
 }
 
-export function EmigrantOffers() {
-  return <SegmentOffers offers={OFFERS} />;
-}
+/* ---------- 7 · Deposits ---------- */
 
-export function EmigrantProducts() {
-  return <SegmentProducts title="პროდუქტები ემიგრანტებისთვის" products={PRODUCTS} compact />;
-}
-
-const CONTACTS = [
-  { title: "ვიდეოზარი", detail: "დაიწყე ახლავე", icon: "contact-video", tone: styles.contactNotice, href: "#" },
-  { title: "ცხელი ხაზი", detail: "+995 32 2 42 42 42", icon: "contact-phone", tone: styles.contactSecondary, href: "tel:+995322424242" },
-  { title: "WhatsApp", detail: "+995 32 2 42 42 42", icon: "contact-whatsapp", tone: styles.contactPositive, href: "https://wa.me/995322424242" },
-];
-
-/* Video call, hotline and WhatsApp shortcuts under the hero (Figma 1291:2654) */
-export function EmigrantContacts() {
+export function EmigrantDeposits() {
   return (
-    <section className={styles.contacts} aria-label="დაგვიკავშირდი">
-      {CONTACTS.map((contact) => (
-        <a
-          key={contact.title}
-          className={`${styles.contact} ${contact.tone}`}
-          href={contact.href}
-          {...(contact.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          <span className={styles.contactIcon}>
-            <img src={`${IMG}/${contact.icon}.svg`} width={24} height={24} alt="" />
-          </span>
-          <span className={styles.contactText}>
-            <strong>{contact.title}</strong>
-            <span>{contact.detail}</span>
-          </span>
-          <img src={`${IMG}/contact-arrow.svg`} width={16} height={16} alt="" />
-        </a>
-      ))}
+    <section id="deposits" className={s.section} aria-labelledby="emigrant-deposits-title">
+      <SectionHead
+        id="emigrant-deposits-title"
+        title="ანაბრები ემიგრანტებისთვის"
+        link={<MoreLink href={EMIGRANT_URLS.deposits} label="ყველა ანაბარი" />}
+      />
+      <div className={s.grid3}>
+        {DEPOSITS.map((deposit) => (
+          <article key={deposit.slug} className={s.productCard}>
+            <div className={s.cardTop}>
+              <h3 className={styles.cardTitle}>{deposit.title}</h3>
+              {deposit.promoUntil && <span className={`${s.badge} ${s.badgePromo}`}>აქცია {deposit.promoUntil}-მდე</span>}
+            </div>
+            <p className={s.rate}>{deposit.rate}</p>
+            <dl className={s.terms}>
+              <div>
+                <dt>ვალუტა</dt>
+                <dd>{deposit.currencies}</dd>
+              </div>
+              <div>
+                <dt>ვადა</dt>
+                <dd>{deposit.term}</dd>
+              </div>
+              <div className={s.termsWide}>
+                <dt>სარგებლის მიღება</dt>
+                <dd>{deposit.payout}</dd>
+              </div>
+            </dl>
+            <div className={s.cardActions}>
+              <Button href={`#calculator/deposit/${deposit.calcId}`} size="medium" aria-label="გამოთვალე სარგებელი">
+                {caps("გამოთვალე სარგებელი")}
+              </Button>
+              {deposit.canOpen ? (
+                <Button href={`${EMIGRANT_URLS.product(deposit.slug)}#apply`} variant="secondary" size="medium" aria-label="გახსენი ანაბარი">
+                  {caps("გახსენი ანაბარი")}
+                </Button>
+              ) : (
+                <MoreLink href={EMIGRANT_URLS.product(deposit.slug)} label="გაიგე მეტი" />
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
 
-const STEPS = [
-  { title: "რეგისტრაცია ონლაინ", text: "შეავსე მოკლე ფორმა და აირჩიე ვიდეოზარის დრო." },
-  {
-    title: "იდენტიფიკაცია ვიდეოზარით",
-    text: "ბანკირი ვიდეოზარში დაადასტურებს შენს ვინაობას დოკუმენტით — ფილიალში მისვლა არ გჭირდება.",
-  },
-  { title: "მომსახურება დისტანციურად", text: "გახსენი ანგარიში, შეუკვეთე ბარათი ან დატოვე სესხის განაცხადი იმავე ზარში." },
-];
+/* ---------- 9 · Products and services ---------- */
 
-const REQUIREMENTS = [
-  ["პირადობის დამადასტურებელი", "დოკუმენტი"],
-  ["სმარტფონი ან კომპიუტერი", "კამერით"],
-  ["სტაბილური ინტერნეტი"],
-];
-
-// Chip rows as laid out in Figma: the two shortest share a row
-const REMOTE_SERVICES = [["ანგარიშის გახსნა"], ["ბარათის შეკვეთა"], ["სესხის განაცხადი", "ანაბრის გახსნა"], ["კონსულტაცია"]];
-
-/* "Become a customer without coming to Georgia" (Figma 1291:2679) */
-export function EmigrantOnboarding() {
+export function EmigrantProductsServices() {
   return (
-    <section className={styles.onboarding} aria-labelledby="emigrant-onboarding-title">
-      <div className={styles.onboardingHead}>
-        <h2 id="emigrant-onboarding-title" className={styles.onboardingTitle}>
-          გახდი მომხმარებელი
-          <br />
-          საქართველოში ჩამოსვლის გარეშე
-        </h2>
-        <p className={styles.cardText}>
-          რეგისტრაცია, იდენტიფიკაცია და მომსახურება - ვიდეოზარით, პირდაპირ ბანკირთან, სახლიდან გაუსვლელად
-        </p>
+    <section id="products" className={styles.products} aria-labelledby="emigrant-products-title">
+      <h2 id="emigrant-products-title" className={`${styles.sectionTitle} ${styles.productsTitle}`}>
+        პროდუქტები და სერვისები
+      </h2>
+      <h3 className={s.groupTitle}>პროდუქტები</h3>
+      <ProductGrid products={PRODUCT_CATEGORIES} compact />
+      <div className={s.groupHead}>
+        <h3 className={s.groupTitle}>სერვისები</h3>
+        <MoreLink href="/services?segment=emigrants" label="ყველა სერვისი" />
       </div>
-      <div className={styles.onboardingBody}>
-        <div className={styles.onboardingMedia}>
-          <Image src={`${IMG}/offer-deposit.png`} alt="" fill sizes="(max-width: 1024px) 100vw, 584px" className={styles.cover} />
+      <ProductGrid products={SERVICES} compact />
+    </section>
+  );
+}
+
+/* ---------- 10 · Debit card ---------- */
+
+export function EmigrantCard() {
+  return (
+    <section id="card" className={s.section} aria-labelledby="emigrant-card-title">
+      <div className={s.cardBlock}>
+        <div className={s.cardVisual} aria-hidden="true">
+          <div className={s.plastic}>
+            <img src="/icons/card-chip-mark.svg" alt="" className={s.plasticChip} />
+            <span className={s.plasticName}>CREDO BANK</span>
+            <span className={s.plasticBrand}>
+              <span />
+              <span />
+            </span>
+          </div>
         </div>
-        <div className={styles.onboardingInfo}>
-          <ol className={styles.steps}>
-            {STEPS.map((step, index) => (
-              <li key={step.title}>
-                <span className={styles.stepNumber}>{index + 1}</span>
-                <span className={styles.stepText}>
-                  <strong>{step.title}</strong>
-                  <span>{step.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className={styles.onboardingBox}>
-            <div className={styles.needs}>
-              <h3 className={styles.boxTitle}>რა დაგჭირდება</h3>
-              <ul className={styles.needsList}>
-                {REQUIREMENTS.map(([first, second]) => (
-                  <li key={first}>
-                    <img src="/icons/check.svg" width={20} height={20} alt="" />
-                    <span>
-                      {first}
-                      {second && (
-                        <>
-                          <br />
-                          {second}
-                        </>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.remote}>
-              <h3 className={styles.boxTitle}>რას გააკეთებ დისტანციურად</h3>
-              <div className={styles.chips}>
-                {REMOTE_SERVICES.map((row) => (
-                  <div key={row[0]} className={styles.chipRow}>
-                    {row.map((chip) => (
-                      <span key={chip} className={styles.chip}>
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
-                ))}
+        <div className={s.cardInfo}>
+          <h2 id="emigrant-card-title" className={styles.onboardingTitle}>
+            {DEBIT_CARD.title}
+          </h2>
+          <p className={s.lead}>{DEBIT_CARD.text}</p>
+          <dl className={s.detailList}>
+            {DEBIT_CARD.details.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+          <p className={s.callout}>{DEBIT_CARD.digital}</p>
+          <div className={s.cardActions}>
+            <Button href={`${DEBIT_CARD.href}#apply`} size="medium" aria-label="შეუკვეთე ბარათი">
+              {caps("შეუკვეთე ბარათი")}
+            </Button>
+            <MoreLink href={DEBIT_CARD.href} label="გაიგე მეტი" />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/* ---------- 12 · Credo Rcheuli ---------- */
+
+export function EmigrantRcheuli() {
+  return (
+    <section id="rcheuli" className={s.section} aria-labelledby="emigrant-rcheuli-title">
+      <div className={s.rcheuli} data-theme="dark">
+        <div className={s.rcheuliCopy}>
+          <p className={s.eyebrow}>კრედო რჩეული</p>
+          <h2 id="emigrant-rcheuli-title" className={styles.onboardingTitle}>
+            გახდი რჩეული
+          </h2>
+          <p className={s.lead}>პრივილეგიები, რომლებიც ემიგრანტ მომხმარებლებზეც ვრცელდება.</p>
+          <ul className={s.checks}>
+            {RCHEULI_BENEFITS.map((benefit) => (
+              <li key={benefit}>
+                <img src="/icons/check.svg" width={20} height={20} alt="" />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+          <div className={s.cardActions}>
+            <Button href="/rcheuli#apply" size="medium" aria-label="შეავსე განაცხადი">
+              {caps("შეავსე განაცხადი")}
+            </Button>
+            <Button href="/rcheuli" variant="secondary" size="medium" className={s.onDark} aria-label="გაიგე მეტი">
+              {caps("გაიგე მეტი")}
+            </Button>
+          </div>
+        </div>
+        <div className={s.rcheuliMedia}>
+          <Image src="/images/rcheuli/hero.png" alt="" fill sizes="(max-width: 1024px) 100vw, 560px" className={styles.cover} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 14 · Contact channels ---------- */
+
+const TONES = {
+  notice: styles.contactNotice,
+  secondary: styles.contactSecondary,
+  positive: styles.contactPositive,
+};
+
+export function EmigrantContacts() {
+  return (
+    <section id="contacts" className={s.section} aria-labelledby="emigrant-contacts-title">
+      <SectionHead id="emigrant-contacts-title" title="დაგვიკავშირდი" lead={`სამუშაო საათები მითითებულია ${TIMEZONE_NOTE}.`} />
+      <div className={s.contacts}>
+        {CONTACTS.map((contact) => (
+          <a
+            key={contact.title}
+            className={`${styles.contact} ${TONES[contact.tone]}`}
+            href={contact.href}
+            {...(contact.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            <span className={styles.contactIcon}>
+              <img src={`${IMG}/${contact.icon}.svg`} width={24} height={24} alt="" />
+            </span>
+            <span className={styles.contactText}>
+              <strong>{contact.title}</strong>
+              <span>{contact.detail}</span>
+              <span className={s.hours}>{contact.hours}</span>
+            </span>
+            <img src={`${IMG}/contact-arrow.svg`} width={16} height={16} alt="" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 15 · Community ---------- */
+
+export function EmigrantCommunity() {
+  return (
+    <section id="community" className={s.section} aria-labelledby="emigrant-community-title">
+      <SectionHead id="emigrant-community-title" title="შემოუერთდი ემიგრანტების თემს" />
+      <div className={s.grid2}>
+        {COMMUNITY.map((item) => (
+          <a key={item.title} className={s.communityCard} href={item.href} target="_blank" rel="noopener noreferrer">
+            <span className={s.communityIcon}>
+              <img src={item.icon} width={28} height={28} alt="" />
+            </span>
+            <span className={s.communityText}>
+              <strong>{item.title}</strong>
+              <span>{item.text}</span>
+            </span>
+            <img src={`${IMG}/contact-arrow.svg`} width={16} height={16} alt="" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 16 · FAQ with tariffs and terms ---------- */
+
+export function EmigrantFaq() {
+  return (
+    <div id="faq" className={s.anchor}>
+      <Faq
+        items={FAQ}
+        initiallyOpen={0}
+        footer={
+          <div className={s.faqLinks}>
+            {FAQ_LINKS.map((link) => (
+              <MoreLink key={link.label} href={link.href} label={link.label} />
+            ))}
+          </div>
+        }
+      />
+    </div>
   );
 }
