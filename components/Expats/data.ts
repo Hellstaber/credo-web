@@ -41,11 +41,13 @@ export const ONBOARDING = {
   ],
   bankerTopics: ["სესხი", "ანგარიშის დოკუმენტები", "ბიზნეს ანგარიში", "ტარიფები", "საგადასახადო რეზიდენტობა"],
   primary: "დაიწყე ვიდეოზარი",
-  community: [
-    { label: "ოფიციალური Telegram არხი", href: "#", icon: "/icons/footer/chat.svg" },
-    { label: "ექსპატების Facebook ჯგუფი", href: "#", icon: "/icons/footer/facebook.svg" },
-  ],
 };
+
+/* 2b · Community: the official channels, as two cards under onboarding (titles only) */
+export const COMMUNITY = [
+  { id: "telegram", title: "გამოიწერე ექსპატების Telegram არხი", href: "#", tone: "secondary" },
+  { id: "facebook", title: "გაწევრიანდი ექსპატების Facebook ჯგუფში", href: "#", tone: "primary" },
+] as const;
 
 /* 3 · Business account opening */
 export const BUSINESS = {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
-import { BusinessAccount, CenterContacts, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
+import { BusinessAccount, CenterContacts, Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
 import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
@@ -28,6 +28,7 @@ export default function ExpatsPage() {
         <ExpatsHero />
         {/* 2 */}
         <RemoteService id="onboarding" content={{ ...ONBOARDING, primaryHref: VIDEO_CALL_HREF }} toggleInHead />
+        <Community />
         {/* 3 */}
         <BusinessAccount />
         {/* 4 */}

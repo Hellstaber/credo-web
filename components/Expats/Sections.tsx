@@ -2,11 +2,48 @@ import Image from "next/image";
 import Button from "@/components/Button/Button";
 import StoreButtons from "@/components/StoreButtons/StoreButtons";
 import { caps } from "@/lib/caps";
-import { BUSINESS, CONTACTS, MYCREDO, PRODUCTS, SERVICES } from "./data";
+import { BUSINESS, COMMUNITY, CONTACTS, MYCREDO, PRODUCTS, SERVICES } from "./data";
 import x from "./Sections.module.css";
 
 function Arrow() {
   return <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />;
+}
+
+const BRAND_ICONS = {
+  telegram: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9.8 14.7l-.4 4-1.4-4.5 10.7-6.8-8.9 7.3Z" />
+    </svg>
+  ),
+  facebook: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3.1Z" />
+    </svg>
+  ),
+};
+
+/* 2b · Community: Telegram channel and Facebook group, two cards in one row */
+export function Community() {
+  return (
+    <section className={x.communitySection} aria-label="ექსპატების თემი">
+      <div className={x.communityRow}>
+        {COMMUNITY.map((item) => (
+          <article key={item.id} className={`${x.communityCard} ${item.tone === "primary" ? x.communityPrimary : x.communitySecondary}`}>
+            <div className={x.communityVisual} aria-hidden="true">
+              <span className={x.communityIcon}>{BRAND_ICONS[item.id]}</span>
+            </div>
+            <div className={x.communityBody}>
+              <h3 className={x.communityTitle}>{item.title}</h3>
+              <Button href={item.href} size="medium" target="_blank" rel="noopener noreferrer" aria-label={`${item.title} (ახალ ფანჯარაში)`}>
+                {caps("გაწევრიანდი")}
+                <img src="/icons/arrow-up-right-white.svg" width={11.5} height={11.5} alt="" />
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 /* 3 · Business account opening, its own block under onboarding */

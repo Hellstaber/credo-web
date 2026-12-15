@@ -191,6 +191,90 @@
   box-shadow: inset 0 0 0 2px var(--secondary-500);
 }
 
+/* ---------- 2b · Community: two cards in one row ---------- */
+
+.communitySection {
+  padding: 24px var(--page-inline-padding) 0;
+}
+
+.communityRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.communityCard {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--alpha-4);
+}
+
+/* Tinted picture area with the expats carpet and the brand mark in a white circle */
+.communityVisual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate;
+}
+
+.communityVisual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/expats/carpet.svg") center / 180px repeat;
+  opacity: 0.06;
+}
+
+.communitySecondary .communityVisual {
+  background: var(--background-secondary);
+  color: var(--secondary-500);
+}
+
+.communityPrimary .communityVisual {
+  background: var(--background-primary);
+  color: var(--primary-500);
+}
+
+.communityIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--base-white);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.3);
+}
+
+.communityIcon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.communityBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.communityTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
 /* ---------- 3 · Business account ---------- */
 
 .business {
@@ -1125,6 +1209,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .communityCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .loanCards {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0;
@@ -1180,7 +1268,8 @@
 
   .packages,
   .lineGrid,
-  .centerContacts {
+  .centerContacts,
+  .communityRow {
     grid-template-columns: minmax(0, 1fr);
   }
 
