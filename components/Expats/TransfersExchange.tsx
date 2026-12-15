@@ -5,7 +5,7 @@ import { EXCHANGE_RATES, RATES_UPDATED_AT, convert, type CurrencyCode } from "@/
 import { TRANSFERS } from "./data";
 import x from "./Sections.module.css";
 
-type Direction = "toGel" | "fromGel";
+type Foreign = Exclude<CurrencyCode, "GEL">;
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value).replace(/,/g, " ");
@@ -17,69 +17,68 @@ const updatedAt = (() => {
   return `${day}.${month}, ${time.slice(0, 5)}`;
 })();
 
-/* 10 · International transfers compared, with rates and a converter where one side is always GEL */
+/* 10 · Two plain cards: transfers abroad on the left, today's rates and a converter on the right */
 export default function TransfersExchange() {
   const ids = useId();
-  const [direction, setDirection] = useState<Direction>("toGel");
-  const [code, setCode] = useState<CurrencyCode>("USD");
+  const [code, setCode] = useState<Foreign>("USD");
+  // true: I have the foreign currency and get lari; false: the other way round
+  const [toGel, setToGel] = useState(true);
   const [input, setInput] = useState("1000");
   const amount = Number(input) || 0;
-  const from: CurrencyCode = direction === "toGel" ? code : "GEL";
-  const to: CurrencyCode = direction === "toGel" ? "GEL" : code;
+  const from: CurrencyCode = toGel ? code : "GEL";
+  const to: CurrencyCode = toGel ? "GEL" : code;
   const result = convert(amount, from, to);
+
+  const currencySelect = (
+    <select
+      className={x.convertSelect}
+      aria-label="ვალუტა"
+      value={code}
+      onChange={(e) => setCode(e.target.value as Foreign)}
+    >
+      {EXCHANGE_RATES.map((rate) => (
+        <option key={rate.code} value={rate.code}>
+          {rate.code}
+        </option>
+      ))}
+    </select>
+  );
 
   return (
     <section id="transfers" className={x.section} aria-labelledby="transfers-title">
       <h2 id="transfers-title" className={x.title}>
-        საერთაშორისო გადარიცხვები და ვალუტის გადაცვლა
+        გადარიცხვები და ვალუტა
       </h2>
+
       <div className={x.transfers}>
-        <div className={x.tableWrap}>
-          <table className={x.table}>
-            <caption className={x.visuallyHidden}>საერთაშორისო გადარიცხვების შედარება</caption>
-            <thead>
-              <tr>
-                <th scope="col">გადარიცხვა</th>
-                <th scope="col">ვალუტა</th>
-                <th scope="col">საკომისიო</th>
-                <th scope="col">ჩარიცხვა</th>
-              </tr>
-            </thead>
-            <tbody>
-              {TRANSFERS.map((row) => (
-                <tr key={row.name}>
-                  <th scope="row">{row.name}</th>
-                  <td>{row.currencies}</td>
-                  <td>{row.fee}</td>
-                  <td>{row.time}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className={x.plainCard}>
+          <h3 className={x.plainTitle}>გადარიცხვა საზღვარგარეთ</h3>
+          <ul className={x.transferList}>
+            {TRANSFERS.map((row) => (
+              <li key={row.name}>
+                <span>
+                  <strong>{row.name}</strong>
+                  <span>
+                    {row.currencies} · {row.time}
+                  </span>
+                </span>
+                <span className={x.fee}>{row.fee}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <aside className={x.exchange} aria-label="ვალუტის კურსები და კონვერტორი">
-          <div className={x.exchangeHead}>
-            <h3 className={x.subTitle}>ვალუტის კურსი</h3>
+        <div className={x.plainCard}>
+          <div className={x.plainHead}>
+            <h3 className={x.plainTitle}>ვალუტის კურსი</h3>
             <span className={x.updated}>
-              განახლდა <time dateTime={RATES_UPDATED_AT}>{updatedAt}</time>
+              Mycredo · <time dateTime={RATES_UPDATED_AT}>{updatedAt}</time>
             </span>
           </div>
           <table className={x.rates}>
             <thead>
               <tr>
                 <td />
-                <th scope="colgroup" colSpan={2}>
-                  Mycredo
-                </th>
-                <th scope="colgroup" colSpan={2}>
-                  ფილიალი
-                </th>
-              </tr>
-              <tr>
-                <td />
-                <th scope="col">ყიდვა</th>
-                <th scope="col">გაყიდვა</th>
                 <th scope="col">ყიდვა</th>
                 <th scope="col">გაყიდვა</th>
               </tr>
@@ -88,71 +87,56 @@ export default function TransfersExchange() {
               {EXCHANGE_RATES.map((rate) => (
                 <tr key={rate.code}>
                   <th scope="row">
-                    <img src={rate.flag} width={20} height={20} alt="" />
+                    <img src={rate.flag} width={24} height={24} alt="" />
                     {rate.code}
                   </th>
                   <td>{rate.mycredo.buy.toFixed(3)}</td>
                   <td>{rate.mycredo.sell.toFixed(3)}</td>
-                  <td>{rate.branch.buy.toFixed(3)}</td>
-                  <td>{rate.branch.sell.toFixed(3)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
 
           <div className={x.converter}>
-            <div className={x.chips} role="radiogroup" aria-label="მიმართულება">
-              {(
-                [
-                  ["toGel", "ვყიდი ვალუტას"],
-                  ["fromGel", "ვყიდულობ ვალუტას"],
-                ] as [Direction, string][]
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={direction === id}
-                  className={`${x.chip} ${direction === id ? x.chipOn : ""}`}
-                  onClick={() => setDirection(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <label className={x.convertLabel} htmlFor={`${ids}-amount`}>
+              გადაცვალე
+            </label>
             <div className={x.convertRow}>
-              <label className={x.field} htmlFor={`${ids}-amount`}>
-                <span>გაცვლი ({from})</span>
+              <div className={x.convertField}>
                 <input
                   id={`${ids}-amount`}
-                  className={x.input}
+                  className={x.convertInput}
                   inputMode="decimal"
                   value={input}
                   onChange={(e) => setInput(e.target.value.replace(/[^\d.]/g, "").slice(0, 9))}
                 />
-              </label>
-              <label className={x.field} htmlFor={`${ids}-code`}>
-                <span>ვალუტა</span>
-                <select id={`${ids}-code`} className={x.input} value={code} onChange={(e) => setCode(e.target.value as CurrencyCode)}>
-                  {EXCHANGE_RATES.map((rate) => (
-                    <option key={rate.code} value={rate.code}>
-                      {rate.code}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                {toGel ? currencySelect : <span className={x.convertFixed}>GEL</span>}
+              </div>
+              <button
+                type="button"
+                className={x.swap}
+                onClick={() => setToGel(!toGel)}
+                aria-label="მიმართულების შეცვლა"
+                title="მიმართულების შეცვლა"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />
+                </svg>
+              </button>
+              <div className={x.convertField}>
+                <output className={x.convertResult} htmlFor={`${ids}-amount`} aria-live="polite">
+                  {money(result)}
+                </output>
+                {toGel ? <span className={x.convertFixed}>GEL</span> : currencySelect}
+              </div>
             </div>
-            <p className={x.convertResult} aria-live="polite">
-              მიიღებ <strong>{money(result)} {to}</strong>
-              <span>Mycredo-ს კურსით</span>
-            </p>
           </div>
 
           <a className={x.more} href="/rates">
             ყველა ვალუტა
             <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
           </a>
-        </aside>
+        </div>
       </div>
     </section>
   );
