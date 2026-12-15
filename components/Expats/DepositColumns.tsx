@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import Button from "@/components/Button/Button";
 import { caps } from "@/lib/caps";
 import { DEPOSITS, type DepositProduct } from "./data";
-import { Calculator } from "./RateProducts";
+import { Calculator } from "./ProductCalculator";
 import x from "./Sections.module.css";
 
 /* "**…**" in a checklist line is set in bold */

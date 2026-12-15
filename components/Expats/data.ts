@@ -154,7 +154,11 @@ export const SERVICES = [
 export type LoanProduct = {
   id: string;
   title: string;
+  /** One line: what the loan is for */
+  text: string;
   tag?: string;
+  /** Tint of the round illustration tile */
+  tone: "positive" | "primary" | "secondary";
   min: number;
   max: number;
   /** Term range in months */
@@ -166,11 +170,12 @@ export type LoanProduct = {
 };
 
 export const LOANS: LoanProduct[] = [
-  { id: "consumer", title: "სამომხმარებლო სესხი", min: 1000, max: 50000, termMin: 6, termMax: 60, nominal: 0.18, effective: 0.204, currencies: ["GEL", "USD"] },
   {
     id: "mortgage",
     title: "იპოთეკური სესხი",
+    text: "შეიძინე ბინა საქართველოში — უცხო ქვეყნის მოქალაქეებისთვისაც, გრძელი ვადით.",
     tag: "პოპულარული",
+    tone: "primary",
     min: 20000,
     max: 500000,
     termMin: 24,
@@ -179,7 +184,33 @@ export const LOANS: LoanProduct[] = [
     effective: 0.124,
     currencies: ["GEL", "USD", "EUR"],
   },
-  { id: "auto", title: "ავტო სესხი", tag: "E-Motions", min: 5000, max: 100000, termMin: 12, termMax: 72, nominal: 0.15, effective: 0.168, currencies: ["GEL", "USD"] },
+  {
+    id: "consumer",
+    title: "სამომხმარებლო სესხი",
+    text: "ნებისმიერი მიზნისთვის — სწრაფი განაცხადი და თანხა პირდაპირ ანგარიშზე.",
+    tone: "secondary",
+    min: 1000,
+    max: 50000,
+    termMin: 6,
+    termMax: 60,
+    nominal: 0.18,
+    effective: 0.204,
+    currencies: ["GEL", "USD"],
+  },
+  {
+    id: "auto",
+    title: "ავტო სესხი",
+    text: "ახალი ან მეორადი მანქანა, მათ შორის ელექტრომობილი E-Motions-ში.",
+    tag: "E-Motions",
+    tone: "positive",
+    min: 5000,
+    max: 100000,
+    termMin: 12,
+    termMax: 72,
+    nominal: 0.15,
+    effective: 0.168,
+    currencies: ["GEL", "USD"],
+  },
 ];
 
 export type DepositProduct = {
