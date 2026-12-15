@@ -21,6 +21,7 @@ import {
   VIDEO_CALL_HREF,
   type Offer,
 } from "./data";
+import OfferDeadline from "./OfferDeadline";
 import styles from "./Emigrants.module.css";
 import s from "./Sections.module.css";
 
@@ -137,6 +138,10 @@ export function SegmentOffers({ offers, id, allHref = "#" }: SegmentOffersProps)
                   <h3 className={styles.cardTitle}>{offer.title}</h3>
                   <p className={styles.cardText}>{offer.text}</p>
                 </div>
+                <p className={styles.offerDeadline}>
+                  <img src="/icons/clock.svg" width={20} height={20} alt="" />
+                  <OfferDeadline until={offer.until} />
+                </p>
                 <MoreLink href={offer.href} label="სრულად" />
               </div>
             </article>

@@ -69,6 +69,8 @@ export type Offer = {
   title: string;
   text: string;
   image: string;
+  /** Last day of the offer, YYYY-MM-DD (Tbilisi) */
+  until: string;
   href: string;
   /** Emigrant category the offer belongs to (category pages list only theirs) */
   category?: CategorySlug;
@@ -79,6 +81,7 @@ export const OFFERS: Offer[] = [
     title: "იპოთეკური სესხი ემიგრანტებისთვის",
     text: "შეიძინე ბინა საქართველოში დისტანციურად — განაცხადიდან ხელშეკრულებამდე, ჩამოსვლის გარეშე.",
     image: `${IMG}/offer-mortgage.png`,
+    until: "2026-12-31",
     href: "/emigrants/products/mortgage",
     category: "loans",
   },
@@ -86,13 +89,15 @@ export const OFFERS: Offer[] = [
     title: "ზრდადი ანაბარი გაზრდილი განაკვეთით",
     text: "განაკვეთი ყოველ წელს იზრდება — გახსენი ანაბარი Mycredo-დან, ნებისმიერი ქვეყნიდან.",
     image: `${IMG}/offer-deposit.png`,
+    until: "2026-12-31",
     href: "/emigrants/products/growth-deposit",
     category: "deposits",
   },
   {
     title: "უფასო საერთაშორისო გადარიცხვა SWIFT-ით",
-    text: "გადარიცხე თანხა საზღვარგარეთ საკომისიოს გარეშე — შეთავაზება 20 დეკემბრამდე მოქმედებს.",
+    text: "გადარიცხე თანხა საზღვარგარეთ საკომისიოს გარეშე, Mycredo-დან ან ფილიალიდან.",
     image: `${IMG}/product-transfers.png`,
+    until: "2026-12-20",
     href: "/emigrants/products/swift",
     category: "transfers",
   },
@@ -100,6 +105,7 @@ export const OFFERS: Offer[] = [
     title: "ფულადი გზავნილი Ria-ს სისტემით უსაკომისიოდ",
     text: "მიიღე Ria-ს გზავნილი ანგარიშზე ან ფილიალში, საკომისიოს გარეშე.",
     image: `${IMG}/product-remittances.png`,
+    until: "2027-01-15",
     href: "/emigrants/products/ria-transfers",
     category: "remittances",
   },

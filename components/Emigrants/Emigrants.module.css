@@ -365,9 +365,24 @@
   padding: 0 24px;
 }
 
-/* "სრულად" lines up along the bottom of the row */
-.offerBody > .more {
-  margin-top: auto;
+/* End date (or "დარჩა N დღე"); with "სრულად" it lines up along the bottom of the row */
+.offerDeadline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--alpha-8);
+  color: var(--alpha-700);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+.offerDeadline img {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.6;
 }
 
 /* ---------- Onboarding without visiting Georgia (1291:2679) ---------- */
