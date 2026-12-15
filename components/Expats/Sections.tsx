@@ -34,10 +34,10 @@ export function Community() {
             </div>
             <div className={x.communityBody}>
               <h3 className={x.communityTitle}>{item.title}</h3>
-              <Button href={item.href} size="medium" target="_blank" rel="noopener noreferrer" aria-label={`${item.title} (ახალ ფანჯარაში)`}>
-                {caps("გაწევრიანდი")}
-                <img src="/icons/arrow-up-right-white.svg" width={11.5} height={11.5} alt="" />
-              </Button>
+<a className={x.more} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`გაწევრიანდი: ${item.title} (ახალ ფანჯარაში)`}>
+                გაწევრიანდი
+                <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+              </a>
             </div>
           </article>
         ))}

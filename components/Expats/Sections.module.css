@@ -205,11 +205,11 @@
 
 .communityCard {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 20px;
   align-items: center;
-  padding: 20px;
-  border-radius: 28px;
+  padding: 12px;
+  border-radius: 20px;
   background: var(--alpha-4);
 }
 
@@ -219,9 +219,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 140px;
+  height: 80px;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 14px;
   isolation: isolate;
 }
 
@@ -248,31 +248,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--base-white);
-  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.3);
 }
 
 .communityIcon svg {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
 }
 
 .communityBody {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 8px;
 }
 
+/* Subtitle size: a title, not a headline */
 .communityTitle {
   margin: 0;
   color: var(--grayscale-900);
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 22px;
 }
 
 /* ---------- 3 · Business account ---------- */
@@ -1209,9 +1210,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .communityCard {
-    grid-template-columns: minmax(0, 1fr);
-  }
+
 
   .loanCards {
     grid-template-columns: minmax(0, 1fr);
