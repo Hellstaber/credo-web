@@ -618,6 +618,180 @@
   font-size: 12px;
 }
 
+/* ---------- 8 · Deposits: three columns split by rules ---------- */
+
+.depositCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.depositCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 40px;
+}
+
+.depositCol:first-child {
+  padding-left: 0;
+}
+
+.depositCol:last-child {
+  padding-right: 0;
+}
+
+.depositCol + .depositCol {
+  border-left: 1px solid var(--alpha-8);
+}
+
+/* Illustration tile: a tinted square with line art, and a lighter one turned behind it */
+.depositTile {
+  position: relative;
+  width: 136px;
+  height: 120px;
+  margin: 0 0 28px 12px;
+}
+
+.depositTileBack {
+  position: absolute;
+  bottom: 4px;
+  left: -8px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  rotate: 45deg;
+  opacity: 0.45;
+}
+
+.depositTileFront {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.25);
+}
+
+.depositTileFront svg {
+  width: 56px;
+  height: 56px;
+}
+
+.tonePositive .depositTileFront {
+  /* The tint is translucent: lay it on white so the square behind doesn't show through */
+  background: linear-gradient(var(--background-positive), var(--background-positive)), var(--base-white);
+  color: var(--positive-700);
+}
+
+.tonePositive .depositTileBack {
+  background: var(--positive-600);
+}
+
+.tonePrimary .depositTileFront {
+  /* The tint is translucent: lay it on white so the square behind doesn't show through */
+  background: linear-gradient(var(--background-primary), var(--background-primary)), var(--base-white);
+  color: var(--primary-500);
+}
+
+.tonePrimary .depositTileBack {
+  background: var(--primary-500);
+}
+
+.toneSecondary .depositTileFront {
+  /* The tint is translucent: lay it on white so the square behind doesn't show through */
+  background: linear-gradient(var(--background-secondary), var(--background-secondary)), var(--base-white);
+  color: var(--secondary-500);
+}
+
+.toneSecondary .depositTileBack {
+  background: var(--informative-500);
+}
+
+.depositTitle {
+  margin: 0 0 12px;
+  color: var(--grayscale-900);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+/* Room for four lines, so the checklists start level across the columns */
+.depositText {
+  min-height: 96px;
+  margin: 0 0 24px;
+  color: var(--grayscale-600);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.depositPoints {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.depositPoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--grayscale-900);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.depositPoints img {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.depositPoints strong {
+  font-weight: 700;
+}
+
+.depositActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.depositCalc {
+  margin-top: 40px;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--alpha-4);
+  scroll-margin: 24px;
+}
+
+.depositCalcHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.depositClose {
+  display: flex;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.depositClose:hover {
+  background: var(--alpha-8);
+}
+
+.depositCalc .note {
+  margin-top: 16px;
+}
+
 /* ---------- 9 · Mycredo banner ---------- */
 
 .mycredo {
@@ -883,6 +1057,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Deposits stack, split by rules across instead of down */
+  .depositCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .depositCol,
+  .depositCol:first-child,
+  .depositCol:last-child {
+    padding: 32px 0;
+  }
+
+  .depositCol:first-child {
+    padding-top: 0;
+  }
+
+  .depositCol + .depositCol {
+    border-top: 1px solid var(--alpha-8);
+    border-left: 0;
+  }
+
+  .depositText {
+    min-height: 0;
+  }
+
   .pickFacts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -921,7 +1119,8 @@
     display: none;
   }
 
-  .pickPanel {
+  .pickPanel,
+  .depositCalc {
     padding: 20px;
   }
 

@@ -185,6 +185,12 @@ export const LOANS: LoanProduct[] = [
 export type DepositProduct = {
   id: string;
   title: string;
+  /** One or two sentences: who the deposit is for */
+  text: string;
+  /** Checklist lines; **…** is set in bold */
+  points: string[];
+  /** Tint of the illustration tile */
+  tone: "positive" | "primary" | "secondary";
   min: number;
   currencies: string[];
   termMin: number;
@@ -194,9 +200,55 @@ export type DepositProduct = {
 };
 
 export const DEPOSITS: DepositProduct[] = [
-  { id: "term", title: "ვადიანი ანაბარი", min: 300, currencies: ["GEL", "USD", "EUR"], termMin: 3, termMax: 24, rate: 0.11, payout: "ყოველთვიურად ან ვადის ბოლოს" },
-  { id: "growth", title: "ზრდადი ანაბარი", min: 1000, currencies: ["GEL", "USD"], termMin: 12, termMax: 36, rate: 0.12, payout: "ვადის ბოლოს" },
-  { id: "demand", title: "მოთხოვნამდე ანაბარი", min: 0, currencies: ["GEL", "USD", "EUR", "GBP"], termMin: 1, termMax: 24, rate: 0.06, payout: "ყოველთვიურად" },
+  {
+    id: "term",
+    title: "ვადიანი ანაბარი",
+    text: "უკვე დააგროვე თანხა და მისი შენახვა გინდა? გახსენი ვადიანი ანაბარი და მიიღე ფიქსირებული სარგებელი.",
+    points: [
+      "საწყისი თანხა **300 ₾** ან სხვა ვალუტა",
+      "**11%**-მდე სარგებელი წლიურად",
+      "მაქსიმუმ **24 თვის** ვადით",
+      "სარგებლის მიღება **ყოველთვიურად ან ვადის ბოლოს**",
+    ],
+    tone: "positive",
+    min: 300,
+    currencies: ["GEL", "USD", "EUR"],
+    termMin: 3,
+    termMax: 24,
+    rate: 0.11,
+    payout: "ყოველთვიურად ან ვადის ბოლოს",
+  },
+  {
+    id: "growth",
+    title: "ზრდადი ანაბარი",
+    text: "გინდა თანხის შეგროვება კონკრეტული მიზნისთვის? განაკვეთი ყოველ წელს იზრდება — რაც დიდხანს ინახავ, მით მეტს იღებ.",
+    points: [
+      "საწყისი თანხა **1 000 ₾** ან სხვა ვალუტა",
+      "**12%**-მდე სარგებელი წლიურად",
+      "მაქსიმუმ **36 თვის** ვადით",
+      "სარგებლის მიღება **ვადის ბოლოს**",
+    ],
+    tone: "primary",
+    min: 1000,
+    currencies: ["GEL", "USD"],
+    termMin: 12,
+    termMax: 36,
+    rate: 0.12,
+    payout: "ვადის ბოლოს",
+  },
+  {
+    id: "demand",
+    title: "მოთხოვნამდე ანაბარი",
+    text: "გინდა დაგროვება შეზღუდვების გარეშე? თანხა ყოველთვის ხელმისაწვდომია — დაამატე ან გაიტანე ნებისმიერ დროს.",
+    points: ["საწყისი თანხა **0 ₾**", "**6%** სარგებელი წლიურად", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],
+    tone: "secondary",
+    min: 0,
+    currencies: ["GEL", "USD", "EUR", "GBP"],
+    termMin: 1,
+    termMax: 24,
+    rate: 0.06,
+    payout: "ყოველთვიურად",
+  },
 ];
 
 /* 9 · Mycredo */

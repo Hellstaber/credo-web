@@ -35,7 +35,7 @@ const subline = (kind: Kind, product: Product) => {
 };
 
 /* Sliders for amount and term, chips for currency, the result beside them */
-function Calculator({ kind, product }: { kind: Kind; product: Product }) {
+export function Calculator({ kind, product }: { kind: Kind; product: Product }) {
   const ids = useId();
   const isLoan = kind === "loan";
   const loan = product as LoanProduct;
