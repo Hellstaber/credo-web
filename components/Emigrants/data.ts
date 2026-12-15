@@ -69,7 +69,6 @@ export type OfferStatus = "current" | "ending";
 
 export type Offer = {
   title: string;
-  text: string;
   image: string;
   /** Badge on the photo: "მიმდინარე" or "სრულდება მალე" */
   status: OfferStatus;
@@ -81,7 +80,6 @@ export type Offer = {
 export const OFFERS: Offer[] = [
   {
     title: "იპოთეკური სესხი ემიგრანტებისთვის",
-    text: "შეიძინე ბინა საქართველოში დისტანციურად — განაცხადიდან ხელშეკრულებამდე, ჩამოსვლის გარეშე.",
     image: `${IMG}/offer-mortgage.png`,
     status: "current",
     href: "/emigrants/products/mortgage",
@@ -89,7 +87,6 @@ export const OFFERS: Offer[] = [
   },
   {
     title: "ზრდადი ანაბარი გაზრდილი განაკვეთით",
-    text: "განაკვეთი ყოველ წელს იზრდება — გახსენი ანაბარი Mycredo-დან, ნებისმიერი ქვეყნიდან.",
     image: `${IMG}/offer-deposit.png`,
     status: "current",
     href: "/emigrants/products/growth-deposit",
@@ -97,7 +94,6 @@ export const OFFERS: Offer[] = [
   },
   {
     title: "უფასო საერთაშორისო გადარიცხვა SWIFT-ით",
-    text: "გადარიცხე თანხა საზღვარგარეთ საკომისიოს გარეშე, Mycredo-დან ან ფილიალიდან.",
     image: `${IMG}/product-transfers.png`,
     status: "ending",
     href: "/emigrants/products/swift",
@@ -105,7 +101,6 @@ export const OFFERS: Offer[] = [
   },
   {
     title: "ფულადი გზავნილი Ria-ს სისტემით უსაკომისიოდ",
-    text: "მიიღე Ria-ს გზავნილი ანგარიშზე ან ფილიალში, საკომისიოს გარეშე.",
     image: `${IMG}/product-remittances.png`,
     status: "current",
     href: "/emigrants/products/ria-transfers",

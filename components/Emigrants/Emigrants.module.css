@@ -341,18 +341,18 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 28px;
+  padding-bottom: 20px;
   overflow: hidden;
   border: 1px solid var(--alpha-200);
   border-radius: 28px;
   background: var(--background-additional);
 }
 
-/* The design's 387 × 296 photo, scaled to the narrower column */
+/* Landscape photo, a little shorter than the design's 387 × 296 so the card stays compact */
 .offerMedia {
   position: relative;
   flex-shrink: 0;
-  aspect-ratio: 387 / 296;
+  aspect-ratio: 290 / 190;
   overflow: hidden;
   border-radius: 8px;
 }
@@ -361,8 +361,17 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: 20px;
-  padding: 0 24px;
+  gap: 16px;
+  padding: 4px 20px 0;
+}
+
+/* Titles only, at Headline 5 (Bold 18 / 24) so four cards stay compact */
+.offerTitle {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
 }
 
 /* "სრულად" lines up along the bottom of the row */

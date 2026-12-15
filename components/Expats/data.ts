@@ -107,28 +107,24 @@ export const TARIFFS_HREF = "#";
 export const PROMOTIONS: Offer[] = [
   {
     title: "სპეციალური შეთავაზება ექსპატებისთვის",
-    text: "5 წელია, რაც საქართველოში თქვენს გვერდით ვართ. კრედო ბანკი ექსპატ მომხმარებლებს განსაკუთრებულ შეთავაზებებს სთავაზობს.",
     image: `${IMG}/offer-anniversary.png`,
     status: "current",
     href: "#packages",
   },
   {
     title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად!",
-    text: "სპეციალური შეთავაზება როგორც ტაქსის მძღოლებისთვის, ასევე პირადი გამოყენებისათვის!",
     image: `${IMG}/offer-auto.png`,
     status: "ending",
     href: "#loans",
   },
   {
     title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
-    text: "დაიწყე საერთაშორისო საბანკო მომსახურებით სარგებლობა კრედო ბანკში — მსოფლიოს ნებისმიერი წერტილიდან.",
     image: `${IMG}/offer-videobank.png`,
     status: "current",
     href: "#onboarding",
   },
   {
     title: "პრემიუმ საბანკო მომსახურება",
-    text: "გახდი რჩეული და მიიღე პრივილეგიები Expat Package-ის მომხმარებლებისთვის.",
     image: "/images/rcheuli/premium-banking.png",
     status: "current",
     href: "#packages",

@@ -140,10 +140,7 @@ export function SegmentOffers({ offers, id, allHref = "#" }: SegmentOffersProps)
                 <span className={`${s.status} ${STATUS[offer.status].className}`}>{STATUS[offer.status].label}</span>
               </div>
               <div className={styles.offerBody}>
-                <div className={styles.copy}>
-                  <h3 className={styles.cardTitle}>{offer.title}</h3>
-                  <p className={styles.cardText}>{offer.text}</p>
-                </div>
+                <h3 className={styles.offerTitle}>{offer.title}</h3>
                 <MoreLink href={offer.href} label="სრულად" />
               </div>
             </article>
