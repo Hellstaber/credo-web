@@ -1,6 +1,7 @@
 import Button from "@/components/Button/Button";
 import { SegmentOffers, SegmentProducts } from "@/components/Emigrants/Emigrants";
 import { ARROW_BLUE, ARROW_CORAL, BLUE, CORAL, EXP, ICON_VIEWBOX, WORDMARK } from "./logo-parts.mjs";
+import { HERO_CAMPAIGN } from "./data";
 import styles from "./Expats.module.css";
 
 const IMG = "/images/expats";
@@ -62,7 +63,7 @@ function TransferLogo({ assets, className }: LogoProps) {
 }
 
 /* The exchange arrows of the EXP logo; the SVG box is centred on the carpet, so it turns in place */
-export function Arrows({ className }: { className: string }) {
+function Arrows({ className }: { className: string }) {
   return (
     <svg className={className} viewBox={ICON_VIEWBOX} aria-hidden="true">
       <path fill={CORAL} d={ARROW_CORAL} />
@@ -72,7 +73,7 @@ export function Arrows({ className }: { className: string }) {
 }
 
 /* "CREDO BANK exp" wordmark */
-export function Lockup() {
+function Lockup() {
   return (
     <span className={styles.lockup} role="img" aria-label="Credo Bank Exp">
       <svg viewBox="540 476 1245 230" aria-hidden="true">
@@ -93,7 +94,8 @@ export function Lockup() {
 
 /* Lens hero, ported from Credo-website's expats hero (variant D): the whole hero is a faint
    carpet and a lens framed by the logo's arrows shows it in colour. Here the lens stays put
-   and only the arrows turn. Copy is this page's Georgian text; the offer ticket is left out. */
+   and only the arrows turn. Under the buttons, the one-line campaign strip from the wireframe
+   (icon, deadline, one phrase with the price) that the CMS swaps. */
 export function ExpatsHero() {
   return (
     <section className={styles.heroWrap} aria-labelledby="expats-title">
@@ -115,7 +117,7 @@ export function ExpatsHero() {
             კრედო ბანკმა საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის შექმნა სპეციალური სერვისები და ექსპატ სერვისცენტრები, რაც საშუალებას გაძლევს, ისარგებლო საბანკო პროდუქტებსა და მომსახურებაზე განსაკუთრებული პირობებითა და მაქსიმალური კომფორტით.
           </p>
           <div className={styles.actions}>
-            <Button href="#expat-products" size="medium">
+            <Button href="#products" size="medium">
               ᲞᲠᲝᲓᲣᲥᲢᲔᲑᲘ &amp; ᲡᲔᲠᲕᲘᲡᲔᲑᲘ
             </Button>
             <a className={styles.textLink} href="#">
@@ -125,6 +127,14 @@ export function ExpatsHero() {
               </svg>
             </a>
           </div>
+          <a className={styles.campaign} href={HERO_CAMPAIGN.href}>
+            <span className={styles.campaignIcon} aria-hidden="true">
+              %
+            </span>
+            <span className={styles.campaignDeadline}>{HERO_CAMPAIGN.deadline}</span>
+            <span className={styles.campaignText}>{HERO_CAMPAIGN.text}</span>
+            <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+          </a>
         </div>
       </div>
     </section>

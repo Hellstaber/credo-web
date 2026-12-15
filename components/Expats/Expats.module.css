@@ -133,6 +133,76 @@
   }
 }
 
+/* One-line campaign strip under the buttons: icon, deadline, phrase with price, arrow */
+.campaign {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 999px;
+  background: var(--background-additional);
+  color: var(--grayscale-900);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.campaign:hover {
+  border-color: var(--primary-500);
+}
+
+.campaign:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.campaign > img {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.campaign:hover > img {
+  transform: translateX(3px);
+}
+
+.campaignIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.campaignDeadline {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.campaignText {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .textLink:hover {
     text-decoration: underline;
@@ -167,6 +237,40 @@
 
   .lensWash {
     background: linear-gradient(180deg, #fff 48%, rgb(255 255 255 / 0.7) 58%, transparent 70%);
+  }
+}
+
+@media (max-width: 640px) {
+  /* On phones the strip takes two rows rather than cut the offer short:
+     icon, deadline and arrow on top, the offer underneath */
+  .campaign {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon deadline arrow"
+      "text text text";
+    gap: 8px 12px;
+    padding: 10px 16px 12px 10px;
+    border-radius: 20px;
+  }
+
+  .campaignIcon {
+    grid-area: icon;
+  }
+
+  .campaignDeadline {
+    grid-area: deadline;
+    justify-self: start;
+  }
+
+  .campaign > img {
+    grid-area: arrow;
+  }
+
+  .campaignText {
+    grid-area: text;
+    padding-left: 4px;
+    white-space: normal;
   }
 }
 

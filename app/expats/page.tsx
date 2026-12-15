@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
-import ExpatsHeroNew from "@/components/Expats/HeroNew";
-import HeroSwitch from "@/components/Expats/HeroSwitch";
 import { BusinessAccount, CenterContacts, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
 import PromoRail from "@/components/Expats/PromoRail";
@@ -25,8 +23,8 @@ export default function ExpatsPage() {
     <>
       <Header />
       <main>
-        {/* 1 · the "ჰერო" review switcher picks the current hero (1) or the wireframe's (2) */}
-        <HeroSwitch current={<ExpatsHero />} next={<ExpatsHeroNew />} />
+        {/* 1 · the lens hero with the wireframe's campaign strip */}
+        <ExpatsHero />
         {/* 2 */}
         <RemoteService id="onboarding" content={{ ...ONBOARDING, primaryHref: VIDEO_CALL_HREF }} toggleInHead />
         {/* 3 */}
