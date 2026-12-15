@@ -3,7 +3,7 @@ import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
 import { BusinessAccount, CenterContacts, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
-import LoanRows from "@/components/Expats/LoanRows";
+import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
 import TransfersExchange from "@/components/Expats/TransfersExchange";
 import { BANKER, OFFERS_HREF, ONBOARDING, PROMOTIONS, VIDEO_CALL_HREF } from "@/components/Expats/data";
@@ -37,7 +37,7 @@ export default function ExpatsPage() {
         {/* 6 */}
         <ProductsServices />
         {/* 7 */}
-        <LoanRows />
+        <LoanCards />
         {/* 8 */}
         <DepositColumns />
         {/* 9 */}
