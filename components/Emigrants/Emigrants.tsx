@@ -20,8 +20,8 @@ import {
   TIMEZONE_NOTE,
   VIDEO_CALL_HREF,
   type Offer,
+  type OfferStatus,
 } from "./data";
-import OfferDeadline from "./OfferDeadline";
 import styles from "./Emigrants.module.css";
 import s from "./Sections.module.css";
 
@@ -106,6 +106,11 @@ export function EmigrantsHero() {
 
 /* ---------- 3 · Offers (also on the category and product pages, and expats) ---------- */
 
+const STATUS: Record<OfferStatus, { label: string; className: string }> = {
+  current: { label: "მიმდინარე", className: s.statusCurrent },
+  ending: { label: "სრულდება მალე", className: s.statusEnding },
+};
+
 type SegmentOffersProps = {
   offers: Offer[];
   id?: string;
@@ -132,16 +137,13 @@ export function SegmentOffers({ offers, id, allHref = "#" }: SegmentOffersProps)
             <article key={offer.title} className={styles.offerCard}>
               <div className={styles.offerMedia}>
                 <Image src={offer.image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 290px" className={styles.cover} />
+                <span className={`${s.status} ${STATUS[offer.status].className}`}>{STATUS[offer.status].label}</span>
               </div>
               <div className={styles.offerBody}>
                 <div className={styles.copy}>
                   <h3 className={styles.cardTitle}>{offer.title}</h3>
                   <p className={styles.cardText}>{offer.text}</p>
                 </div>
-                <p className={styles.offerDeadline}>
-                  <img src="/icons/clock.svg" width={20} height={20} alt="" />
-                  <OfferDeadline until={offer.until} />
-                </p>
                 <MoreLink href={offer.href} label="სრულად" />
               </div>
             </article>
