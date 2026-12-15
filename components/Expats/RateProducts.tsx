@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
+import Button from "@/components/Button/Button";
+import { caps } from "@/lib/caps";
 import { DEPOSITS, LOANS, type DepositProduct, type LoanProduct } from "./data";
 import x from "./Sections.module.css";
+
+type Kind = "loan" | "deposit";
+type Product = LoanProduct | DepositProduct;
 
 const money = (value: number, decimals = 0) =>
   new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value).replace(/,/g, " ");
@@ -11,19 +16,27 @@ const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")
 
 const SYMBOL: Record<string, string> = { GEL: "₾", USD: "$", EUR: "€", GBP: "£" };
 
-function CalcIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-      <rect x="4" y="2.5" width="16" height="19" rx="3" />
-      <path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" />
-    </svg>
-  );
-}
+const COPY = {
+  loan: { title: "სესხები", lead: "აირჩიე სესხი და მაშინვე ნახე სავარაუდო ყოველთვიური შენატანი.", cta: "მოითხოვე სესხი" },
+  deposit: { title: "ანაბრები", lead: "აირჩიე ანაბარი და ნახე, რამდენს მიიღებ ვადის ბოლოს.", cta: "გახსენი ანაბარი" },
+};
 
-/* Amount and term as sliders, currency as chips; one calculator for both kinds */
-function Calculator({ kind, product, onClose }: { kind: "loan" | "deposit"; product: LoanProduct | DepositProduct; onClose: () => void }) {
+/* The product's headline figure: a loan's starting rate, a deposit's top rate */
+const headline = (kind: Kind, product: Product) =>
+  kind === "loan" ? `${percent((product as LoanProduct).nominal)}-დან` : `${percent((product as DepositProduct).rate)}-მდე`;
+
+const subline = (kind: Kind, product: Product) => {
+  if (kind === "loan") {
+    const loan = product as LoanProduct;
+    return `${money(loan.min)} – ${money(loan.max)} ₾`;
+  }
+  const deposit = product as DepositProduct;
+  return deposit.min ? `მინ. ${money(deposit.min)} ₾` : "მინიმალური თანხის გარეშე";
+};
+
+/* Sliders for amount and term, chips for currency, the result beside them */
+function Calculator({ kind, product }: { kind: Kind; product: Product }) {
   const ids = useId();
-  const ref = useRef<HTMLDivElement>(null);
   const isLoan = kind === "loan";
   const loan = product as LoanProduct;
   const deposit = product as DepositProduct;
@@ -39,11 +52,6 @@ function Calculator({ kind, product, onClose }: { kind: "loan" | "deposit"; prod
   });
   const [currency, setCurrency] = useState(product.currencies[0]);
 
-  // Opening from a card scrolls the calculator into view
-  useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [product.id]);
-
   const rate = isLoan ? loan.nominal : deposit.rate;
   const monthly = rate / 12;
   const payment = (amount * monthly) / (1 - Math.pow(1 + monthly, -term));
@@ -51,15 +59,9 @@ function Calculator({ kind, product, onClose }: { kind: "loan" | "deposit"; prod
   const sym = SYMBOL[currency] ?? currency;
 
   return (
-    <div ref={ref} className={x.calc} role="region" aria-label={`${product.title} — კალკულატორი`}>
-      <div className={x.calcHead}>
-        <h3 className={x.subTitle}>{product.title} — გამოთვლა</h3>
-        <button type="button" className={x.close} onClick={onClose} aria-label="კალკულატორის დახურვა">
-          <img src="/icons/close.svg" width={20} height={20} alt="" />
-        </button>
-      </div>
-      <div className={x.calcBody}>
-        <div className={x.calcInputs}>
+    <div className={x.pickCalc}>
+      <div className={x.calcInputs}>
+        {product.currencies.length > 1 && (
           <div className={x.chips} role="radiogroup" aria-label="ვალუტა">
             {product.currencies.map((code) => (
               <button
@@ -74,167 +76,136 @@ function Calculator({ kind, product, onClose }: { kind: "loan" | "deposit"; prod
               </button>
             ))}
           </div>
-          <label className={x.slider} htmlFor={`${ids}-amount`}>
-            <span>
-              თანხა <strong>{money(amount)} {sym}</strong>
-            </span>
-            <input id={`${ids}-amount`} type="range" min={min} max={max} step={step} value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
-            <span className={x.sliderEnds}>
-              <span>{money(min)}</span>
-              <span>{money(max)}</span>
-            </span>
-          </label>
-          <label className={x.slider} htmlFor={`${ids}-term`}>
-            <span>
-              ვადა <strong>{term} თვე</strong>
-            </span>
-            <input
-              id={`${ids}-term`}
-              type="range"
-              min={product.termMin}
-              max={product.termMax}
-              step={1}
-              value={term}
-              onChange={(e) => setTerm(Number(e.target.value))}
-            />
-            <span className={x.sliderEnds}>
-              <span>{product.termMin} თვე</span>
-              <span>{product.termMax} თვე</span>
-            </span>
-          </label>
-        </div>
-        <dl className={x.calcResult} aria-live="polite">
-          {isLoan ? (
-            <>
-              <div className={x.calcMain}>
-                <dt>ყოველთვიური შენატანი</dt>
-                <dd>
-                  {money(payment, 2)} {sym}
-                </dd>
-              </div>
-              <div>
-                <dt>ნომინალური განაკვეთი</dt>
-                <dd>{percent(loan.nominal)}</dd>
-              </div>
-              <div>
-                <dt>ეფექტური განაკვეთი</dt>
-                <dd>{percent(loan.effective)}</dd>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className={x.calcMain}>
-                <dt>სავარაუდო სარგებელი</dt>
-                <dd>
-                  {money(interest, 2)} {sym}
-                </dd>
-              </div>
-              <div>
-                <dt>ვადის ბოლოს მიიღებ</dt>
-                <dd>
-                  {money(amount + interest, 2)} {sym}
-                </dd>
-              </div>
-              <div>
-                <dt>წლიური განაკვეთი</dt>
-                <dd>{percent(deposit.rate)}</dd>
-              </div>
-            </>
-          )}
-        </dl>
+        )}
+        <label className={x.slider} htmlFor={`${ids}-amount`}>
+          <span>
+            თანხა <strong>{money(amount)} {sym}</strong>
+          </span>
+          <input id={`${ids}-amount`} type="range" min={min} max={max} step={step} value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
+        </label>
+        <label className={x.slider} htmlFor={`${ids}-term`}>
+          <span>
+            ვადა <strong>{term} თვე</strong>
+          </span>
+          <input
+            id={`${ids}-term`}
+            type="range"
+            min={product.termMin}
+            max={product.termMax}
+            step={1}
+            value={term}
+            onChange={(e) => setTerm(Number(e.target.value))}
+          />
+        </label>
       </div>
-      <p className={x.note}>გაანგარიშება საილუსტრაციოა; ზუსტ პირობებს განაცხადის შემდეგ მიიღებ.</p>
+      <div className={x.pickResult} aria-live="polite">
+        <span>{isLoan ? "ყოველთვიური შენატანი" : "ვადის ბოლოს მიიღებ"}</span>
+        <strong>
+          {money(isLoan ? payment : amount + interest, 2)} {sym}
+        </strong>
+        <span className={x.pickResultNote}>
+          {isLoan ? `ეფექტური განაკვეთი ${percent(loan.effective)}` : `სარგებელი ${money(interest, 2)} ${sym}`}
+        </span>
+      </div>
     </div>
   );
 }
 
-type RateProductsProps = { kind: "loan" | "deposit" };
+/* 7 · Loans and 8 · Deposits: a short list to pick from, and one product in focus with its
+   terms, an always-open calculator and the next step */
+export default function RateProducts({ kind }: { kind: Kind }) {
+  const products: Product[] = kind === "loan" ? LOANS : DEPOSITS;
+  // Open on the product the bank highlights (a tagged loan), otherwise the first
+  const [selectedId, setSelectedId] = useState(() => (products.find((p) => "tag" in p && p.tag === "პოპულარული") ?? products[0]).id);
+  const selected = products.find((p) => p.id === selectedId) ?? products[0];
+  const copy = COPY[kind];
+  const sectionId = kind === "loan" ? "loans" : "deposits";
 
-/* 7 · Loans and 8 · Deposits: three cards, the middle one raised; "გამოთვალე" opens the
-   calculator inside the same section with that product selected */
-export default function RateProducts({ kind }: RateProductsProps) {
-  const products: (LoanProduct | DepositProduct)[] = kind === "loan" ? LOANS : DEPOSITS;
-  const [open, setOpen] = useState<string | null>(null);
-  const selected = products.find((p) => p.id === open);
-  const title = kind === "loan" ? "სესხები" : "ანაბრები";
+  const facts: [string, string][] =
+    kind === "loan"
+      ? [
+          ["თანხა", subline(kind, selected)],
+          ["ვადა", `${selected.termMax} თვემდე`],
+          ["ნომინალური", `${percent((selected as LoanProduct).nominal)}-დან`],
+          ["ეფექტური", `${percent((selected as LoanProduct).effective)}-დან`],
+        ]
+      : [
+          ["მინ. თანხა", (selected as DepositProduct).min ? `${money((selected as DepositProduct).min)} ₾` : "არ არის"],
+          ["ვადა", `${selected.termMin}–${selected.termMax} თვე`],
+          ["ვალუტა", selected.currencies.join(" · ")],
+          ["სარგებლის მიღება", (selected as DepositProduct).payout],
+        ];
 
   return (
-    <section id={kind === "loan" ? "loans" : "deposits"} className={x.section} aria-labelledby={`${kind}-title`}>
-      <h2 id={`${kind}-title`} className={x.title}>
-        {title}
-      </h2>
-      <div className={x.rateCards}>
-        {products.map((product, index) => {
-          const loan = product as LoanProduct;
-          const deposit = product as DepositProduct;
-          const raised = index === 1;
-          return (
-            <article key={product.id} className={`${x.rateCard} ${raised ? x.rateCardRaised : ""} ${open === product.id ? x.rateCardOpen : ""}`}>
-              {kind === "loan" && loan.tag && <span className={x.tag}>{loan.tag}</span>}
-              <h3 className={x.rateTitle}>{product.title}</h3>
-              <dl className={x.facts}>
-                {kind === "loan" ? (
-                  <>
-                    <div className={x.factWide}>
-                      <dt>თანხა</dt>
-                      <dd>
-                        {money(loan.min)} – {money(loan.max)} ₾
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>ვადა</dt>
-                      <dd>{loan.termMax} თვემდე</dd>
-                    </div>
-                    <div>
-                      <dt>ნომინალური</dt>
-                      <dd>{percent(loan.nominal)}-დან</dd>
-                    </div>
-                    <div>
-                      <dt>ეფექტური</dt>
-                      <dd>{percent(loan.effective)}-დან</dd>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className={x.factWide}>
-                      <dt>წლიური განაკვეთი</dt>
-                      <dd className={x.factBig}>{percent(deposit.rate)}-მდე</dd>
-                    </div>
-                    <div>
-                      <dt>მინ. თანხა</dt>
-                      <dd>{deposit.min ? `${money(deposit.min)} ₾` : "არ არის"}</dd>
-                    </div>
-                    <div>
-                      <dt>ვადა</dt>
-                      <dd>
-                        {deposit.termMin}–{deposit.termMax} თვე
-                      </dd>
-                    </div>
-                    <div className={x.factWide}>
-                      <dt>ვალუტა</dt>
-                      <dd>{deposit.currencies.join(" · ")}</dd>
-                    </div>
-                    <div className={x.factWide}>
-                      <dt>სარგებლის მიღება</dt>
-                      <dd>{deposit.payout}</dd>
-                    </div>
-                  </>
-                )}
-              </dl>
-              <button
-                type="button"
-                className={x.calcButton}
-                aria-expanded={open === product.id}
-                onClick={() => setOpen(open === product.id ? null : product.id)}
-              >
-                <CalcIcon />
-                გამოთვალე
-              </button>
-            </article>
-          );
-        })}
+    <section id={sectionId} className={x.section} aria-labelledby={`${kind}-title`}>
+      <div className={x.head}>
+        <div>
+          <h2 id={`${kind}-title`} className={x.title}>
+            {copy.title}
+          </h2>
+          <p className={x.lead}>{copy.lead}</p>
+        </div>
       </div>
-      {selected && <Calculator key={selected.id} kind={kind} product={selected} onClose={() => setOpen(null)} />}
+
+      <div className={x.picker}>
+        <div className={x.pickList} role="tablist" aria-label={copy.title} aria-orientation="vertical">
+          {products.map((product) => {
+            const on = product.id === selected.id;
+            const tag = "tag" in product ? product.tag : undefined;
+            return (
+              <button
+                key={product.id}
+                type="button"
+                role="tab"
+                id={`${sectionId}-tab-${product.id}`}
+                aria-selected={on}
+                aria-controls={`${sectionId}-panel`}
+                className={`${x.pickItem} ${on ? x.pickItemOn : ""}`}
+                onClick={() => setSelectedId(product.id)}
+              >
+                <span className={x.pickName}>
+                  {product.title}
+                  {tag && <span className={x.tag}>{tag}</span>}
+                </span>
+                <span className={x.pickSub}>{subline(kind, product)}</span>
+                <span className={x.pickFigure}>{headline(kind, product)}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div id={`${sectionId}-panel`} role="tabpanel" aria-labelledby={`${sectionId}-tab-${selected.id}`} className={x.pickPanel}>
+          <div className={x.pickPanelHead}>
+            <div>
+              <h3 className={x.pickPanelTitle}>{selected.title}</h3>
+              <p className={x.pickPanelFigure}>
+                წლიური განაკვეთი{" "}
+                <strong>{headline(kind, selected)}</strong>
+              </p>
+            </div>
+          </div>
+          <dl className={x.pickFacts}>
+            {facts.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {/* Keyed by product so the sliders start fresh for each one */}
+          <Calculator key={selected.id} kind={kind} product={selected} />
+          <div className={x.pickActions}>
+            <Button href="#banker" size="medium" aria-label={copy.cta}>
+              {caps(copy.cta)}
+            </Button>
+            <a className={x.more} href="#">
+              სრული პირობები
+              <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+            </a>
+          </div>
+          <p className={x.note}>გაანგარიშება საილუსტრაციოა; ზუსტ პირობებს განაცხადის შემდეგ მიიღებ.</p>
+        </div>
+      </div>
     </section>
   );
 }

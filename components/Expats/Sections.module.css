@@ -158,8 +158,7 @@
 
 .segment:focus-visible,
 .chip:focus-visible,
-.calcButton:focus-visible,
-.close:focus-visible {
+.pickItem:focus-visible {
   outline: 2px solid var(--secondary-500);
   outline-offset: 2px;
 }
@@ -405,147 +404,160 @@
   transform: translateX(3px);
 }
 
-/* ---------- 7 / 8 · Loans and deposits ---------- */
+/* ---------- 7 / 8 · Loans and deposits: pick one, see it in focus ---------- */
 
-.rateCards {
+.picker {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 
-.rateCard {
-  position: relative;
+.pickList {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 28px;
-  border: 1px solid var(--alpha-200);
-  border-radius: 28px;
+  gap: 8px;
+}
+
+/* A compact row per product: name (and tag), range, and its key figure on the right */
+.pickItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name figure"
+    "sub figure";
+  gap: 4px 16px;
+  align-items: center;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 20px;
   background: var(--background-additional);
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-/* The middle card is raised and set apart */
-.rateCardRaised {
-  padding-block: 40px;
-  border-color: var(--secondary-500);
-  box-shadow: 0 20px 40px -16px rgba(30, 110, 145, 0.35);
+.pickItem:hover:not(.pickItemOn) {
+  background: var(--alpha-4);
 }
 
-.rateCardOpen {
+.pickItem:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.pickItemOn {
   border-color: var(--secondary-500);
+  background: var(--secondary-50);
+  box-shadow: inset 4px 0 0 var(--secondary-500);
+}
+
+.pickName {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--grayscale-900);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.pickSub {
+  grid-area: sub;
+  color: var(--alpha-600);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.pickFigure {
+  grid-area: figure;
+  color: var(--secondary-500);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  white-space: nowrap;
 }
 
 .tag {
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--background-secondary);
-  color: var(--secondary-500);
-  font-size: 12px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 11px;
   font-weight: 700;
+  line-height: 16px;
 }
 
-.rateTitle {
+/* The product in focus */
+.pickPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--alpha-4);
+}
+
+.pickPanelTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 34px;
 }
 
-.facts {
+.pickPanelFigure {
+  margin: 6px 0 0;
+  color: var(--alpha-700);
+  font-size: 15px;
+}
+
+.pickPanelFigure strong {
+  color: var(--primary-500);
+  font-size: 20px;
+}
+
+.pickFacts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 16px;
-  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   margin: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--alpha-8);
 }
 
-.facts div {
+.pickFacts div {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.factWide {
-  grid-column: 1 / -1;
-}
-
-.facts dt {
+.pickFacts dt {
   color: var(--alpha-600);
   font-size: 12px;
   line-height: 16px;
 }
 
-.facts dd {
+.pickFacts dd {
   margin: 0;
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
 }
 
-.factBig {
-  color: var(--primary-500);
-  font-size: 28px !important;
-  font-weight: 700 !important;
-  line-height: 34px !important;
-}
-
-/* Blue "გამოთვალე" with an icon */
-.calcButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 32px;
-  background: var(--secondary-50);
-  color: var(--secondary-500);
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.calcButton[aria-expanded="true"] {
-  background: var(--secondary-500);
-  color: #fff;
-}
-
-.calc {
-  margin-top: 24px;
-  padding: 32px;
-  border-radius: 28px;
-  background: var(--secondary-50);
-  scroll-margin: 24px;
-}
-
-.calcHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.close {
-  display: flex;
-  padding: 8px;
-  border-radius: 50%;
-}
-
-.close:hover {
-  background: var(--alpha-8);
-}
-
-.calcBody {
+/* Always-open calculator: sliders on the left, the result on the right */
+.pickCalc {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  gap: 32px;
+  align-items: center;
 }
 
 .calcInputs {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .slider {
@@ -571,53 +583,37 @@
   accent-color: var(--secondary-500);
 }
 
-.sliderEnds {
-  display: flex;
-  justify-content: space-between;
-  color: var(--alpha-600);
-  font-size: 12px;
-}
-
-.calcResult {
+.pickResult {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 0;
+  gap: 6px;
   padding: 24px;
   border-radius: 20px;
   background: var(--background-additional);
-}
-
-.calcResult div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  color: var(--alpha-700);
   font-size: 14px;
 }
 
-.calcResult dt {
-  color: var(--alpha-700);
-}
-
-.calcResult dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-.calcMain {
-  flex-direction: column;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--alpha-8);
-}
-
-.calcMain dd {
+.pickResult strong {
   color: var(--secondary-500);
-  font-size: 32px;
-  line-height: 38px;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+.pickResultNote {
+  color: var(--alpha-600);
+  font-size: 13px;
+}
+
+.pickActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
 }
 
 .note {
-  margin: 16px 0 0;
+  margin: -8px 0 0;
   color: var(--alpha-600);
   font-size: 12px;
 }
@@ -870,8 +866,7 @@
   }
 
   .business,
-  .calcBody,
-  .mycredo,
+    .mycredo,
   .transfers {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -884,12 +879,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rateCards {
+  .picker {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rateCardRaised {
-    padding-block: 28px;
+  .pickFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mycredo {
@@ -926,8 +921,13 @@
     display: none;
   }
 
-  .calc {
+  .pickPanel {
     padding: 20px;
+  }
+
+  .pickCalc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
 }
