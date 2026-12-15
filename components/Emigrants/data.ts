@@ -62,35 +62,60 @@ export const MYCREDO_OPERATIONS = [
 
 export const BANKER_TOPICS = ["სესხის განაცხადი", "იპოთეკა და ბინის შეძენა", "დოკუმენტების განახლება", "ანგარიშის დახურვა", "პირობების გადახედვა"];
 
-/* 3 · Offers (QUERY: offers tagged for emigrants, status current / ending soon) */
-export type OfferStatus = "current" | "ending";
-
+/* 3 · Offers (QUERY: banking offers tagged for emigrants, soonest-ending first in the CMS) */
 export type CategorySlug = "loans" | "cards" | "deposits" | "transfers" | "payments" | "remittances" | "mycredo";
 
-export const OFFERS: { title: string; text: string; image: string; status: OfferStatus; href: string; category: CategorySlug }[] = [
+/** Picks the small icon next to the product name on an offer card */
+export type OfferKind = "loan" | "deposit" | "transfer" | "remittance" | "card";
+
+export type Offer = {
+  title: string;
+  /** The product the offer is for, shown above the title */
+  product: string;
+  kind: OfferKind;
+  image: string;
+  /** Last day of the offer, YYYY-MM-DD (Tbilisi) */
+  until: string;
+  href: string;
+  category: CategorySlug;
+};
+
+export const OFFERS: Offer[] = [
   {
-    title: "ანაბარზე შეთავაზება ემიგრანტებისთვის",
-    text: "განათავსე თანხა კრედო ბანკის ანგარიშზე, გახსენი მინ. 3 000 ლარის ანაბარი და მიიღე სტანდარტულზე მაღალი სარგებელი.",
-    image: `${IMG}/offer-deposit.png`,
-    category: "deposits",
-    status: "current",
-    href: "#",
-  },
-  {
-    title: "იპოთეკური სესხი ემიგრანტებისთვის",
-    text: "თუ ემიგრაციაში ყოფნისას ხშირად ფიქრობ საქართველოში ბინის შეძენაზე, ახლა საუკეთესო დროა ამისთვის.",
+    title: "იპოთეკური სესხი ემიგრანტებისთვის — შეიძინე ბინა საქართველოში დისტანციურად",
+    product: "იპოთეკური სესხი",
+    kind: "loan",
     image: `${IMG}/offer-mortgage.png`,
+    until: "2026-12-31",
+    href: "/emigrants/products/mortgage",
     category: "loans",
-    status: "ending",
-    href: "#",
   },
   {
-    title: "შეთავაზება ემიგრანტებისთვის",
-    text: "ადრე მიღებული ფინანსური გადაწყვეტილებები ხელს გიშლის ახალი ნაბიჯის გადადგმაში?",
-    image: `${IMG}/offer-other.png`,
-    category: "loans",
-    status: "current",
-    href: "#",
+    title: "ზრდადი ანაბარი გაზრდილი განაკვეთით",
+    product: "ზრდადი ანაბარი",
+    kind: "deposit",
+    image: `${IMG}/offer-deposit.png`,
+    until: "2026-12-31",
+    href: "/emigrants/products/growth-deposit",
+    category: "deposits",
+  },
+  {
+    title: "უფასო საერთაშორისო გადარიცხვა SWIFT-ით",
+    product: "SWIFT — საერთაშორისო გადარიცხვა და ჩარიცხვა",
+    kind: "transfer",
+    image: `${IMG}/product-transfers.png`,
+    until: "2026-12-20",
+    href: "/emigrants/products/swift",
+    category: "transfers",
+  },
+  {
+    title: "ფულადი გზავნილი Ria-ს სისტემით უსაკომისიოდ",
+    product: "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით",
+    kind: "remittance",
+    image: `${IMG}/product-remittances.png`,
+    until: "2027-01-15",
+    href: "/emigrants/products/ria-transfers",
+    category: "remittances",
   },
 ];
 

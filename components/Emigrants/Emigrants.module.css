@@ -308,58 +308,137 @@
   letter-spacing: 0.28px;
 }
 
-/* ---------- Offers (1061:2549) ---------- */
+/* ---------- Offers: four cards — photo, product, title, end date ---------- */
 
 .offers {
-  padding: 72px var(--page-inline-padding) 64px;
+  padding: 72px var(--page-inline-padding) 0;
+  scroll-margin-top: 24px;
 }
 
 .offersHead {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 36px;
+  padding-bottom: 32px;
 }
 
-.offersBody {
+.offersHeadCopy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  gap: 12px;
 }
 
 .offersRow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+/* The whole card is the link */
 .offerCard {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-bottom: 28px;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--alpha-200);
   border-radius: 28px;
   background: var(--background-additional);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.offerCard:hover {
+  border-color: var(--primary-500);
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.25);
+}
+
+.offerCard:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
 }
 
 .offerMedia {
   position: relative;
+  display: block;
   flex-shrink: 0;
-  height: 296px;
+  aspect-ratio: 290 / 180;
   overflow: hidden;
-  border-radius: 8px;
+}
+
+.offerMedia img {
+  transition: transform 0.3s ease;
+}
+
+.offerCard:hover .offerMedia img {
+  transform: scale(1.03);
 }
 
 .offerBody {
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
-  gap: 20px;
-  padding: 0 24px;
+  gap: 10px;
+  padding: 20px 20px 16px;
+}
+
+/* Icon and product name, one line */
+.offerProduct {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--alpha-600);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.offerProduct svg {
+  flex-shrink: 0;
+}
+
+.offerProduct span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Headline 5: Bold 18 / 24, at most two lines */
+.offerTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--grayscale-900);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.offerCard:hover .offerTitle {
+  color: var(--primary-500);
+}
+
+.offerDeadline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--alpha-8);
+  color: var(--alpha-700);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.offerDeadline svg {
+  flex-shrink: 0;
+  color: var(--alpha-600);
 }
 
 /* ---------- Onboarding without visiting Georgia (1291:2679) ---------- */
@@ -590,7 +669,7 @@
   }
 
   .offers {
-    padding-block: 48px;
+    padding-top: 48px;
   }
 
   .products {
@@ -606,6 +685,11 @@
   .productsGrid,
   .productsGridCompact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offersHead {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .onboardingTitle {

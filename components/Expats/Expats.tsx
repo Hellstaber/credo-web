@@ -1,28 +1,10 @@
 import Button from "@/components/Button/Button";
-import { SegmentOffers, SegmentProducts } from "@/components/Emigrants/Emigrants";
+import { SegmentProducts } from "@/components/Emigrants/Emigrants";
 import { ARROW_BLUE, ARROW_CORAL, BLUE, CORAL, EXP, ICON_VIEWBOX, WORDMARK } from "./logo-parts.mjs";
 import { HERO_CAMPAIGN } from "./data";
 import styles from "./Expats.module.css";
 
 const IMG = "/images/expats";
-
-const OFFERS = [
-  {
-    title: "სპეციალური შეთავაზება ექსპატებისთვის",
-    text: "5 წელია, რაც საქართველოში თქვენს გვერდით ვართ. კრედო ბანკი ექსპატ მომხმარებლებს განსაკუთრებულ შეთავაზებებს სთავაზობს.",
-    image: `${IMG}/offer-anniversary.png`,
-  },
-  {
-    title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად!",
-    text: "სპეციალური შეთავაზება როგორც ტაქსის მძღოლებისთვის, ასევე პირადი გამოყენებისათვის!",
-    image: `${IMG}/offer-auto.png`,
-  },
-  {
-    title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
-    text: "დაიწყე საერთაშორისო საბანკო მომსახურებით სარგებლობა კრედო ბანკში - მსოფლიოს ნებისმიერი წერტილიდან.",
-    image: `${IMG}/offer-videobank.png`,
-  },
-];
 
 const AMOUNT_TEXT = "მიიღე შენზე მორგებული პირობებით საჭირო თანხა";
 const LIMITS_TEXT = "ისარგებლე მაღალი კლასის სერვისებითა და ინდივიდუალური საკრედიტო ლიმიტებით";
@@ -156,8 +138,4 @@ export function ExpatProducts() {
       }
     />
   );
-}
-
-export function ExpatOffers() {
-  return <SegmentOffers offers={OFFERS} />;
 }
