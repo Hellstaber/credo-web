@@ -3,10 +3,10 @@ import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
 import { BusinessAccount, CenterContacts, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
-import PromoRail from "@/components/Expats/PromoRail";
 import RateProducts from "@/components/Expats/RateProducts";
 import TransfersExchange from "@/components/Expats/TransfersExchange";
-import { BANKER, ONBOARDING, VIDEO_CALL_HREF } from "@/components/Expats/data";
+import { BANKER, OFFERS_HREF, ONBOARDING, PROMOTIONS, VIDEO_CALL_HREF } from "@/components/Expats/data";
+import { SegmentOffers } from "@/components/Emigrants/Emigrants";
 import RemoteService from "@/components/Emigrants/RemoteService";
 import BankerForm from "@/components/Emigrants/BankerForm";
 import Locations from "@/components/Locations/Locations";
@@ -32,7 +32,7 @@ export default function ExpatsPage() {
         {/* 4 */}
         <Packages />
         {/* 5 */}
-        <PromoRail />
+        <SegmentOffers id="offers" offers={PROMOTIONS} lead="მიმდინარე შეთავაზებები ექსპატებისთვის." allHref={OFFERS_HREF} />
         {/* 6 */}
         <ProductsServices />
         {/* 7 */}

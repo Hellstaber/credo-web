@@ -158,7 +158,6 @@
 
 .segment:focus-visible,
 .chip:focus-visible,
-.arrow:focus-visible,
 .calcButton:focus-visible,
 .close:focus-visible {
   outline: 2px solid var(--secondary-500);
@@ -341,107 +340,6 @@
   color: var(--primary-500);
   font-size: 13px;
   font-weight: 700;
-}
-
-/* ---------- 5 · Promotions rail ---------- */
-
-.railNav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.railNav .more {
-  margin-right: 12px;
-}
-
-.arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--alpha-16);
-  border-radius: 50%;
-}
-
-.arrow:hover {
-  background: var(--alpha-4);
-}
-
-.rail {
-  display: flex;
-  gap: 16px;
-  margin: 0;
-  padding: 0 0 8px;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.rail li {
-  flex: 0 0 min(380px, 85%);
-  scroll-snap-align: start;
-}
-
-.promo {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--alpha-200);
-  border-radius: 28px;
-}
-
-.promoMedia {
-  position: relative;
-  height: 240px;
-}
-
-.status {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--base-white);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.statusCurrent {
-  color: var(--positive-700);
-}
-
-.statusEnding {
-  color: #b07d00;
-}
-
-.promoBody {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 20px 24px 24px;
-}
-
-.promoBody .more {
-  margin-top: auto;
-}
-
-.until {
-  margin: 0;
-  color: var(--alpha-600);
-  font-size: 13px;
-}
-
-.promoTitle {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 26px;
 }
 
 /* ---------- 6 · Products & services: rules, no cards ---------- */
@@ -1032,7 +930,4 @@
     padding: 20px;
   }
 
-  .railNav .arrow {
-    display: none;
-  }
 }

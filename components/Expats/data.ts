@@ -2,6 +2,8 @@
 // (ექსპატები tab, level 1). CURATED and QUERY blocks will come from the CMS; until then they read
 // from here. Prices, rates, fees and hours are placeholders for the bank to confirm.
 
+import type { Offer } from "@/components/Emigrants/data";
+
 const IMG = "/images/expats";
 
 // TODO: the video banking URL
@@ -101,35 +103,39 @@ export const PACKAGES: Package[] = [
 
 export const TARIFFS_HREF = "#";
 
-/* 5 · Promotions (QUERY: banking offers for expats) */
-export const PROMOTIONS = [
+/* 5 · Promotions (QUERY: banking offers for expats), shown as four cards like the emigrants' */
+export const PROMOTIONS: Offer[] = [
   {
-    title: "სპეციალური შეთავაზება ექსპატებისთვის",
-    text: "5 წელია, რაც საქართველოში თქვენს გვერდით ვართ — განსაკუთრებული პირობები ექსპატ მომხმარებლებისთვის.",
+    title: "სპეციალური შეთავაზება ექსპატებისთვის — 5 წელი საქართველოში თქვენს გვერდით",
+    product: "Expat Package",
+    kind: "card",
     image: `${IMG}/offer-anniversary.png`,
-    status: "current" as const,
-    until: "31.01.2027",
+    until: "2027-01-31",
+    href: "#packages",
   },
   {
-    title: "ავტო სესხი E-Motions-ში",
-    text: "სპეციალური შეთავაზება როგორც ტაქსის მძღოლებისთვის, ასევე პირადი გამოყენებისთვის.",
+    title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად",
+    product: "ავტო სესხი",
+    kind: "loan",
     image: `${IMG}/offer-auto.png`,
-    status: "ending" as const,
-    until: "20.12.2026",
+    until: "2026-12-20",
+    href: "#loans",
   },
   {
     title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
-    text: "დაიწყე საბანკო მომსახურებით სარგებლობა მსოფლიოს ნებისმიერი წერტილიდან.",
+    product: "ვიდეობანკინგი",
+    kind: "transfer",
     image: `${IMG}/offer-videobank.png`,
-    status: "current" as const,
-    until: "31.03.2027",
+    until: "2027-03-31",
+    href: "#onboarding",
   },
   {
-    title: "პრემიუმ საბანკო მომსახურება",
-    text: "გახდი რჩეული და მიიღე პრივილეგიები Expat Package-ის მომხმარებლებისთვის.",
+    title: "პრემიუმ საბანკო მომსახურება Expat Package-ის მომხმარებლებისთვის",
+    product: "კრედო რჩეული",
+    kind: "card",
     image: "/images/rcheuli/premium-banking.png",
-    status: "current" as const,
-    until: "28.02.2027",
+    until: "2027-02-28",
+    href: "#packages",
   },
 ];
 

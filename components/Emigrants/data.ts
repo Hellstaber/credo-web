@@ -77,7 +77,8 @@ export type Offer = {
   /** Last day of the offer, YYYY-MM-DD (Tbilisi) */
   until: string;
   href: string;
-  category: CategorySlug;
+  /** Emigrant category the offer belongs to (category pages list only theirs) */
+  category?: CategorySlug;
 };
 
 export const OFFERS: Offer[] = [
