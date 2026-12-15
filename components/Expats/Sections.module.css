@@ -410,29 +410,41 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: center;
+  padding-top: 16px;
 }
 
+/* White cards in a plain frame; only the icon carries the product's colour */
 .loanCard {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 32px;
+  border: 1px solid var(--alpha-200);
   border-radius: 28px;
+  background: var(--background-additional);
+}
+
+/* The middle card is raised and set apart */
+.loanCardRaised {
+  padding-block: 48px;
+  border-color: var(--secondary-500);
+  box-shadow: 0 24px 48px -24px rgba(30, 110, 145, 0.35);
 }
 
 .loanCard.tonePositive {
-  background: var(--background-positive);
   --tone: var(--positive-700);
+  --tone-soft: var(--background-positive);
 }
 
 .loanCard.tonePrimary {
-  background: var(--background-primary);
   --tone: var(--primary-500);
+  --tone-soft: var(--background-primary);
 }
 
 .loanCard.toneSecondary {
-  background: var(--background-secondary);
   --tone: var(--secondary-500);
+  --tone-soft: var(--background-secondary);
 }
 
 .loanIcon {
@@ -443,7 +455,7 @@
   height: 64px;
   margin-bottom: 24px;
   border-radius: 50%;
-  background: var(--base-white);
+  background: var(--tone-soft);
   color: var(--tone);
 }
 
@@ -476,7 +488,7 @@
 }
 
 .loanFigure strong {
-  color: var(--tone);
+  color: var(--grayscale-900);
   font-size: 36px;
   font-weight: 700;
   line-height: 40px;
@@ -1026,6 +1038,11 @@
 
   .loanCards {
     grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+  }
+
+  .loanCardRaised {
+    padding-block: 32px;
   }
 
   /* Deposits stack, split by rules across instead of down */

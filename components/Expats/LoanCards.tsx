@@ -33,8 +33,9 @@ const ICONS: Record<string, ReactNode> = {
 
 const TONES = { positive: x.tonePositive, primary: x.tonePrimary, secondary: x.toneSecondary };
 
-/* 7 · Loans, kept simple: three tinted cards with the rate up front and one action.
-   "გამოთვალე" opens the calculator under the cards with that loan chosen. */
+/* 7 · Loans, kept simple: three framed cards with the rate up front and one action; the
+   middle one is raised and set apart, as the wireframe asks. "გამოთვალე" opens the
+   calculator under the cards with that loan chosen. */
 export default function LoanCards() {
   const [open, setOpen] = useState<LoanProduct | null>(null);
   const calcRef = useRef<HTMLDivElement>(null);
@@ -50,8 +51,8 @@ export default function LoanCards() {
       </h2>
 
       <div className={x.loanCards}>
-        {LOANS.map((loan) => (
-          <article key={loan.id} className={`${x.loanCard} ${TONES[loan.tone]}`}>
+        {LOANS.map((loan, index) => (
+          <article key={loan.id} className={`${x.loanCard} ${TONES[loan.tone]} ${index === 1 ? x.loanCardRaised : ""}`}>
             <span className={x.loanIcon} aria-hidden="true">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 {ICONS[loan.id]}

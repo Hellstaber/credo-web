@@ -171,6 +171,19 @@ export type LoanProduct = {
 
 export const LOANS: LoanProduct[] = [
   {
+    id: "consumer",
+    title: "სამომხმარებლო სესხი",
+    text: "ნებისმიერი მიზნისთვის — სწრაფი განაცხადი და თანხა პირდაპირ ანგარიშზე.",
+    tone: "secondary",
+    min: 1000,
+    max: 50000,
+    termMin: 6,
+    termMax: 60,
+    nominal: 0.18,
+    effective: 0.204,
+    currencies: ["GEL", "USD"],
+  },
+  {
     id: "mortgage",
     title: "იპოთეკური სესხი",
     text: "შეიძინე ბინა საქართველოში — უცხო ქვეყნის მოქალაქეებისთვისაც, გრძელი ვადით.",
@@ -183,19 +196,6 @@ export const LOANS: LoanProduct[] = [
     nominal: 0.11,
     effective: 0.124,
     currencies: ["GEL", "USD", "EUR"],
-  },
-  {
-    id: "consumer",
-    title: "სამომხმარებლო სესხი",
-    text: "ნებისმიერი მიზნისთვის — სწრაფი განაცხადი და თანხა პირდაპირ ანგარიშზე.",
-    tone: "secondary",
-    min: 1000,
-    max: 50000,
-    termMin: 6,
-    termMax: 60,
-    nominal: 0.18,
-    effective: 0.204,
-    currencies: ["GEL", "USD"],
   },
   {
     id: "auto",
