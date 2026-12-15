@@ -379,7 +379,7 @@
 .input {
   display: block;
   width: 100%;
-  height: 56px;
+  height: 52px;
   padding: 0 20px;
   border: 0;
   border-radius: 16px;
@@ -794,8 +794,8 @@ select.input {
 
 .banker {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
   align-items: start;
 }
 
@@ -815,7 +815,7 @@ select.input {
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .formGrid {
@@ -885,6 +885,57 @@ select.input {
 
 .submit {
   align-self: flex-start;
+}
+
+.submitWide {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Last block before the footer on the expats page: give it room */
+.bankerSection:last-child {
+  padding-bottom: 104px;
+}
+
+.labelNote {
+  color: var(--alpha-600);
+  font-weight: 400;
+}
+
+/* "როგორ დაგიკავშირდეთ?" with a small two-way switch beside it */
+.channelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.channelSwitch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--alpha-4);
+}
+
+.channelOption {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--alpha-700);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.channelOptionOn {
+  background: var(--secondary-500);
+  color: #fff;
+}
+
+.channelOption:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
 }
 
 .success {
@@ -986,6 +1037,10 @@ select.input {
 @media (max-width: 1024px) {
   .section {
     padding-top: 48px;
+  }
+
+  .bankerSection:last-child {
+    padding-bottom: 72px;
   }
 
   .grid3,

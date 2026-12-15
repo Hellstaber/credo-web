@@ -81,21 +81,21 @@ export default function BankerForm({
   const numberLabel = channel === "whatsapp" ? "WhatsApp-ის ნომერი" : "ტელეფონის ნომერი";
 
   return (
-    <section id="banker" className={s.section} aria-labelledby="emigrant-banker-title">
+    <section id="banker" className={`${s.section} ${s.bankerSection}`} aria-labelledby="emigrant-banker-title">
       <div className={s.banker}>
         <div className={s.bankerInfo}>
           <h2 id="emigrant-banker-title" className={styles.onboardingTitle}>
             {title}
           </h2>
           <p className={s.lead}>{description}</p>
-          <h3 className={styles.boxTitle}>რაში დაგეხმარება</h3>
-          <div className={`${styles.chipRow} ${s.chipWrap}`}>
+          <ul className={s.checks}>
             {topics.map((topic) => (
-              <span key={topic} className={`${styles.chip} ${s.chipMuted}`}>
+              <li key={topic}>
+                <img src="/icons/check.svg" width={20} height={20} alt="" />
                 {topic}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div className={s.formCard}>
@@ -113,14 +113,15 @@ export default function BankerForm({
           ) : (
             <form className={s.form} onSubmit={onSubmit}>
               <h3 className={styles.cardTitle}>მოითხოვე კონსულტაცია</h3>
-              <div className={s.formGrid}>
-                <div className={s.field}>
-                  <label htmlFor={`${ids}-name`} className={s.label}>
-                    სახელი და გვარი
-                  </label>
-                  <input id={`${ids}-name`} name="name" className={s.input} autoComplete="name" required />
-                </div>
-                {withPersonalId && (
+
+              <div className={s.field}>
+                <label htmlFor={`${ids}-name`} className={s.label}>
+                  სახელი და გვარი
+                </label>
+                <input id={`${ids}-name`} name="name" className={s.input} autoComplete="name" required />
+              </div>
+
+              {withPersonalId && (
                 <div className={s.field}>
                   <label htmlFor={`${ids}-pid`} className={s.label}>
                     პირადი ნომერი
@@ -136,85 +137,95 @@ export default function BankerForm({
                     required
                   />
                 </div>
-                )}
+              )}
+
+              <div className={s.formGrid}>
                 <Select id={`${ids}-country`} name="country" label="საცხოვრებელი ქვეყანა" options={countries} />
-                <Select id={`${ids}-topic`} name="topic" label="კონსულტაციის თემა" options={consultationTopics} />
+                <Select id={`${ids}-topic`} name="topic" label="თემა" options={consultationTopics} />
               </div>
 
-              <fieldset className={s.fieldset}>
-                <legend className={s.label}>დაკავშირების სასურველი არხი</legend>
-                <div className={s.radios}>
-                  {CHANNELS.map(([id, label]) => (
-                    <label key={id} className={`${s.radio} ${channel === id ? s.radioActive : ""}`}>
-                      <input type="radio" name="channel" value={id} checked={channel === id} onChange={() => setChannel(id)} />
-                      {label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              {channel === "telegram" ? (
-                <div className={s.field}>
-                  <label htmlFor={`${ids}-username`} className={s.label}>
-                    Telegram @username
-                  </label>
-                  <input id={`${ids}-username`} name="telegram" className={s.input} pattern="@?[A-Za-z0-9_]{5,32}" placeholder="@username" required />
-                </div>
-              ) : (
-                <div className={s.formGrid}>
-                  <div className={s.field}>
-                    <label htmlFor={`${ids}-number`} className={s.label}>
-                      {numberLabel}
-                    </label>
-                    <div className={s.phone}>
-                      <div className={`${s.control} ${s.dial}`}>
-                        {/* The code is picked on its own: the country of residence doesn't decide it */}
-                        <select name="dialCode" className={s.input} aria-label="ქვეყნის კოდი" defaultValue={defaultDial}>
-                          {DIAL_CODES.map(([dial, name]) => (
-                            <option key={dial + name} value={dial}>
-                              {dial} {name}
-                            </option>
-                          ))}
-                        </select>
-                        <img className={s.chevron} src="/icons/keyboard-arrow-down.svg" width={20} height={20} alt="" />
-                      </div>
-                      <input
-                        id={`${ids}-number`}
-                        name="number"
-                        className={s.input}
-                        type="tel"
-                        autoComplete="tel-national"
-                        pattern="[0-9 ]{6,15}"
-                        title="6–15 ციფრი"
-                        required
-                      />
-                    </div>
+              {/* How to reach you: a small switch, then the one field it needs */}
+              <div className={s.field}>
+                <div className={s.channelRow}>
+                  <span className={s.label} id={`${ids}-channel`}>
+                    როგორ დაგიკავშირდეთ?
+                  </span>
+                  <div className={s.channelSwitch} role="radiogroup" aria-labelledby={`${ids}-channel`}>
+                    {CHANNELS.map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="radio"
+                        aria-checked={channel === id}
+                        className={`${s.channelOption} ${channel === id ? s.channelOptionOn : ""}`}
+                        onClick={() => setChannel(id)}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
-                  {channel === "phone" && (
-                    <div className={s.field}>
-                      <label htmlFor={`${ids}-time`} className={s.label}>
-                        დაკავშირების სასურველი დრო
-                      </label>
-                      <div className={s.control}>
-                        <select id={`${ids}-time`} name="time" className={s.input} required defaultValue="">
-                          <option value="" disabled>
-                            აირჩიე
+                  <input type="hidden" name="channel" value={channel} />
+                </div>
+
+                {channel === "telegram" ? (
+                  <input
+                    name="telegram"
+                    className={s.input}
+                    aria-label="Telegram @username"
+                    pattern="@?[A-Za-z0-9_]{5,32}"
+                    placeholder="@username"
+                    required
+                  />
+                ) : (
+                  <div className={s.phone}>
+                    <div className={`${s.control} ${s.dial}`}>
+                      {/* The code is picked on its own: the country of residence doesn't decide it */}
+                      <select name="dialCode" className={s.input} aria-label="ქვეყნის კოდი" defaultValue={defaultDial}>
+                        {DIAL_CODES.map(([dial, name]) => (
+                          <option key={dial + name} value={dial}>
+                            {dial} {name}
                           </option>
-                          {CALL_TIMES.map((time) => (
-                            <option key={time} value={time}>
-                              {time}
-                            </option>
-                          ))}
-                        </select>
-                        <img className={s.chevron} src="/icons/keyboard-arrow-down.svg" width={20} height={20} alt="" />
-                      </div>
-                      <p className={s.hint}>{TIMEZONE_NOTE}</p>
+                        ))}
+                      </select>
+                      <img className={s.chevron} src="/icons/keyboard-arrow-down.svg" width={20} height={20} alt="" />
                     </div>
-                  )}
+                    <input
+                      name="number"
+                      className={s.input}
+                      type="tel"
+                      aria-label={numberLabel}
+                      placeholder={numberLabel}
+                      autoComplete="tel-national"
+                      pattern="[0-9 ]{6,15}"
+                      title="6–15 ციფრი"
+                      required
+                    />
+                  </div>
+                )}
+              </div>
+
+              {channel === "phone" && (
+                <div className={s.field}>
+                  <label htmlFor={`${ids}-time`} className={s.label}>
+                    როდის დაგირეკოთ? <span className={s.labelNote}>({TIMEZONE_NOTE})</span>
+                  </label>
+                  <div className={s.control}>
+                    <select id={`${ids}-time`} name="time" className={s.input} required defaultValue="">
+                      <option value="" disabled>
+                        აირჩიე
+                      </option>
+                      {CALL_TIMES.map((time) => (
+                        <option key={time} value={time}>
+                          {time}
+                        </option>
+                      ))}
+                    </select>
+                    <img className={s.chevron} src="/icons/keyboard-arrow-down.svg" width={20} height={20} alt="" />
+                  </div>
                 </div>
               )}
 
-              <Button type="submit" size="medium" className={s.submit} aria-label="გაგზავნა">
+              <Button type="submit" size="medium" className={s.submitWide} aria-label="გაგზავნა">
                 {caps("გაგზავნა")}
               </Button>
             </form>
