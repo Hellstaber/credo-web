@@ -65,17 +65,10 @@ export const BANKER_TOPICS = ["სესხის განაცხადი", 
 /* 3 · Offers (QUERY: banking offers tagged for emigrants, soonest-ending first in the CMS) */
 export type CategorySlug = "loans" | "cards" | "deposits" | "transfers" | "payments" | "remittances" | "mycredo";
 
-/** Picks the small icon next to the product name on an offer card */
-export type OfferKind = "loan" | "deposit" | "transfer" | "remittance" | "card";
-
 export type Offer = {
   title: string;
-  /** The product the offer is for, shown above the title */
-  product: string;
-  kind: OfferKind;
+  text: string;
   image: string;
-  /** Last day of the offer, YYYY-MM-DD (Tbilisi) */
-  until: string;
   href: string;
   /** Emigrant category the offer belongs to (category pages list only theirs) */
   category?: CategorySlug;
@@ -83,38 +76,30 @@ export type Offer = {
 
 export const OFFERS: Offer[] = [
   {
-    title: "იპოთეკური სესხი ემიგრანტებისთვის — შეიძინე ბინა საქართველოში დისტანციურად",
-    product: "იპოთეკური სესხი",
-    kind: "loan",
+    title: "იპოთეკური სესხი ემიგრანტებისთვის",
+    text: "შეიძინე ბინა საქართველოში დისტანციურად — განაცხადიდან ხელშეკრულებამდე, ჩამოსვლის გარეშე.",
     image: `${IMG}/offer-mortgage.png`,
-    until: "2026-12-31",
     href: "/emigrants/products/mortgage",
     category: "loans",
   },
   {
     title: "ზრდადი ანაბარი გაზრდილი განაკვეთით",
-    product: "ზრდადი ანაბარი",
-    kind: "deposit",
+    text: "განაკვეთი ყოველ წელს იზრდება — გახსენი ანაბარი Mycredo-დან, ნებისმიერი ქვეყნიდან.",
     image: `${IMG}/offer-deposit.png`,
-    until: "2026-12-31",
     href: "/emigrants/products/growth-deposit",
     category: "deposits",
   },
   {
     title: "უფასო საერთაშორისო გადარიცხვა SWIFT-ით",
-    product: "SWIFT — საერთაშორისო გადარიცხვა და ჩარიცხვა",
-    kind: "transfer",
+    text: "გადარიცხე თანხა საზღვარგარეთ საკომისიოს გარეშე — შეთავაზება 20 დეკემბრამდე მოქმედებს.",
     image: `${IMG}/product-transfers.png`,
-    until: "2026-12-20",
     href: "/emigrants/products/swift",
     category: "transfers",
   },
   {
     title: "ფულადი გზავნილი Ria-ს სისტემით უსაკომისიოდ",
-    product: "საერთაშორისო სავალუტო ჩარიცხვები Ria-ს სისტემით",
-    kind: "remittance",
+    text: "მიიღე Ria-ს გზავნილი ანგარიშზე ან ფილიალში, საკომისიოს გარეშე.",
     image: `${IMG}/product-remittances.png`,
-    until: "2027-01-15",
     href: "/emigrants/products/ria-transfers",
     category: "remittances",
   },

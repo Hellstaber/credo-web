@@ -103,38 +103,30 @@ export const PACKAGES: Package[] = [
 
 export const TARIFFS_HREF = "#";
 
-/* 5 · Promotions (QUERY: banking offers for expats), shown as four cards like the emigrants' */
+/* 5 · Promotions (QUERY: banking offers for expats), four cards in one row */
 export const PROMOTIONS: Offer[] = [
   {
-    title: "სპეციალური შეთავაზება ექსპატებისთვის — 5 წელი საქართველოში თქვენს გვერდით",
-    product: "Expat Package",
-    kind: "card",
+    title: "სპეციალური შეთავაზება ექსპატებისთვის",
+    text: "5 წელია, რაც საქართველოში თქვენს გვერდით ვართ. კრედო ბანკი ექსპატ მომხმარებლებს განსაკუთრებულ შეთავაზებებს სთავაზობს.",
     image: `${IMG}/offer-anniversary.png`,
-    until: "2027-01-31",
     href: "#packages",
   },
   {
-    title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად",
-    product: "ავტო სესხი",
-    kind: "loan",
+    title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად!",
+    text: "სპეციალური შეთავაზება როგორც ტაქსის მძღოლებისთვის, ასევე პირადი გამოყენებისათვის!",
     image: `${IMG}/offer-auto.png`,
-    until: "2026-12-20",
     href: "#loans",
   },
   {
     title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
-    product: "ვიდეობანკინგი",
-    kind: "transfer",
+    text: "დაიწყე საერთაშორისო საბანკო მომსახურებით სარგებლობა კრედო ბანკში — მსოფლიოს ნებისმიერი წერტილიდან.",
     image: `${IMG}/offer-videobank.png`,
-    until: "2027-03-31",
     href: "#onboarding",
   },
   {
-    title: "პრემიუმ საბანკო მომსახურება Expat Package-ის მომხმარებლებისთვის",
-    product: "კრედო რჩეული",
-    kind: "card",
+    title: "პრემიუმ საბანკო მომსახურება",
+    text: "გახდი რჩეული და მიიღე პრივილეგიები Expat Package-ის მომხმარებლებისთვის.",
     image: "/images/rcheuli/premium-banking.png",
-    until: "2027-02-28",
     href: "#packages",
   },
 ];

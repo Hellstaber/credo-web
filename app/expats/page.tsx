@@ -32,7 +32,7 @@ export default function ExpatsPage() {
         {/* 4 */}
         <Packages />
         {/* 5 */}
-        <SegmentOffers id="offers" offers={PROMOTIONS} lead="მიმდინარე შეთავაზებები ექსპატებისთვის." allHref={OFFERS_HREF} />
+        <SegmentOffers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
         {/* 6 */}
         <ProductsServices />
         {/* 7 */}

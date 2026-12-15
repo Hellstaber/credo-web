@@ -20,9 +20,7 @@ import {
   TIMEZONE_NOTE,
   VIDEO_CALL_HREF,
   type Offer,
-  type OfferKind,
 } from "./data";
-import OfferDeadline from "./OfferDeadline";
 import styles from "./Emigrants.module.css";
 import s from "./Sections.module.css";
 
@@ -105,103 +103,49 @@ export function EmigrantsHero() {
   );
 }
 
-/* ---------- 3 · Offers (also on the category and product pages) ---------- */
-
-/* Small line icon for the product an offer is about */
-function OfferIcon({ kind }: { kind: OfferKind }) {
-  const paths: Record<OfferKind, ReactNode> = {
-    loan: (
-      <>
-        <path d="M3 10.5 12 4l9 6.5" />
-        <path d="M5 9.5V20h14V9.5" />
-        <path d="M10 20v-5h4v5" />
-      </>
-    ),
-    deposit: (
-      <>
-        <ellipse cx="12" cy="6" rx="7" ry="2.5" />
-        <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
-        <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" />
-      </>
-    ),
-    transfer: (
-      <>
-        <path d="M4 8h14l-3.5-3.5" />
-        <path d="M20 16H6l3.5 3.5" />
-      </>
-    ),
-    remittance: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5Z" />
-      </>
-    ),
-    card: (
-      <>
-        <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
-        <path d="M3 10h18M7 15h3" />
-      </>
-    ),
-  };
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths[kind]}
-    </svg>
-  );
-}
+/* ---------- 3 · Offers (also on the category and product pages, and expats) ---------- */
 
 type SegmentOffersProps = {
   offers: Offer[];
   id?: string;
-  title?: string;
-  lead?: string;
-  /** Where "ყველა შეთავაზება" leads */
+  /** Where "სრულად" and "ყველა შეთავაზება" lead */
   allHref?: string;
 };
 
-export function SegmentOffers({
-  offers,
-  id,
-  title = "სპეციალური შეთავაზებები",
-  lead = "მიმდინარე შეთავაზებები ემიგრანტებისთვის.",
-  allHref = "#",
-}: SegmentOffersProps) {
+/* Offer cards in the page's own style (Figma 1061:2549), four in a row */
+export function SegmentOffers({ offers, id, allHref = "#" }: SegmentOffersProps) {
   return (
     <section id={id} className={styles.offers} aria-labelledby="emigrant-offers-title">
       <div className={styles.offersHead}>
-        <div className={styles.offersHeadCopy}>
-          <h2 id="emigrant-offers-title" className={styles.sectionTitle}>
-            {title}
-          </h2>
-          <p className={s.lead}>{lead}</p>
-        </div>
-        <MoreLink href={allHref} label="ყველა შეთავაზება" />
+        <h2 id="emigrant-offers-title" className={styles.sectionTitle}>
+          შეთავაზებები
+        </h2>
+        <a className={`${styles.more} ${styles.moreNegative}`} href={allHref}>
+          სრულად
+          <img src="/icons/arrow-right-negative.svg" width={20} height={20} alt="" />
+        </a>
       </div>
-      <ul className={styles.offersRow}>
-        {offers.map((offer) => (
-          <li key={offer.title}>
-            <a className={styles.offerCard} href={offer.href}>
-              <span className={styles.offerMedia}>
+      <div className={styles.offersBody}>
+        <div className={styles.offersRow}>
+          {offers.map((offer) => (
+            <article key={offer.title} className={styles.offerCard}>
+              <div className={styles.offerMedia}>
                 <Image src={offer.image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 290px" className={styles.cover} />
-              </span>
-              <span className={styles.offerBody}>
-                <span className={styles.offerProduct}>
-                  <OfferIcon kind={offer.kind} />
-                  <span>{offer.product}</span>
-                </span>
-                <span className={styles.offerTitle}>{offer.title}</span>
-              </span>
-              <span className={styles.offerDeadline}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="12" cy="13" r="8" />
-                  <path d="M12 9v4l2.5 2M9.5 2.5h5" />
-                </svg>
-                <OfferDeadline until={offer.until} />
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+              </div>
+              <div className={styles.offerBody}>
+                <div className={styles.copy}>
+                  <h3 className={styles.cardTitle}>{offer.title}</h3>
+                  <p className={styles.cardText}>{offer.text}</p>
+                </div>
+                <MoreLink href={offer.href} label="სრულად" />
+              </div>
+            </article>
+          ))}
+        </div>
+        <Button href={allHref} size="medium" aria-label="ყველა შეთავაზება">
+          ᲧᲕᲔᲚᲐ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ
+        </Button>
+      </div>
     </section>
   );
 }
