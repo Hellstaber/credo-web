@@ -62,7 +62,7 @@ function TransferLogo({ assets, className }: LogoProps) {
 }
 
 /* The exchange arrows of the EXP logo; the SVG box is centred on the carpet, so it turns in place */
-function Arrows({ className }: { className: string }) {
+export function Arrows({ className }: { className: string }) {
   return (
     <svg className={className} viewBox={ICON_VIEWBOX} aria-hidden="true">
       <path fill={CORAL} d={ARROW_CORAL} />
@@ -72,7 +72,7 @@ function Arrows({ className }: { className: string }) {
 }
 
 /* "CREDO BANK exp" wordmark */
-function Lockup() {
+export function Lockup() {
   return (
     <span className={styles.lockup} role="img" aria-label="Credo Bank Exp">
       <svg viewBox="540 476 1245 230" aria-hidden="true">

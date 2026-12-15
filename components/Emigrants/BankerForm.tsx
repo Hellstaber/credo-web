@@ -46,8 +46,28 @@ function Select({ id, label, name, options }: { id: string; label: string; name:
   );
 }
 
-/* 13 · Personal emigrant banker and the consultation request form */
-export default function BankerForm() {
+type BankerFormProps = {
+  title?: string;
+  description?: string;
+  /** What the banker helps with, shown as chips */
+  topics?: string[];
+  consultationTopics?: string[];
+  countries?: string[];
+  /** Georgian personal number (emigrants are citizens; expats aren't asked for it) */
+  withPersonalId?: boolean;
+  defaultDial?: string;
+};
+
+/* Personal banker and the consultation request form (emigrants block 13, expats block 12) */
+export default function BankerForm({
+  title = "პირადი ემიგრანტ ბანკირი",
+  description = "ემიგრანტ ბანკირი გეხმარება ყველა საბანკო საკითხში დისტანციურად — პროდუქტის შერჩევიდან განაცხადის დამტკიცებამდე. მომსახურება ხელმისაწვდომია საზღვარგარეთ მცხოვრები საქართველოს მოქალაქეებისთვის.",
+  topics = BANKER_TOPICS,
+  consultationTopics = CONSULTATION_TOPICS,
+  countries = RESIDENCE_COUNTRIES,
+  withPersonalId = true,
+  defaultDial = "+39",
+}: BankerFormProps) {
   const [channel, setChannel] = useState<Channel>("phone");
   const [sent, setSent] = useState(false);
   const ids = useId();
@@ -65,15 +85,12 @@ export default function BankerForm() {
       <div className={s.banker}>
         <div className={s.bankerInfo}>
           <h2 id="emigrant-banker-title" className={styles.onboardingTitle}>
-            პირადი ემიგრანტ ბანკირი
+            {title}
           </h2>
-          <p className={s.lead}>
-            ემიგრანტ ბანკირი გეხმარება ყველა საბანკო საკითხში დისტანციურად — პროდუქტის შერჩევიდან განაცხადის
-            დამტკიცებამდე. მომსახურება ხელმისაწვდომია საზღვარგარეთ მცხოვრები საქართველოს მოქალაქეებისთვის.
-          </p>
+          <p className={s.lead}>{description}</p>
           <h3 className={styles.boxTitle}>რაში დაგეხმარება</h3>
           <div className={`${styles.chipRow} ${s.chipWrap}`}>
-            {BANKER_TOPICS.map((topic) => (
+            {topics.map((topic) => (
               <span key={topic} className={`${styles.chip} ${s.chipMuted}`}>
                 {topic}
               </span>
@@ -103,6 +120,7 @@ export default function BankerForm() {
                   </label>
                   <input id={`${ids}-name`} name="name" className={s.input} autoComplete="name" required />
                 </div>
+                {withPersonalId && (
                 <div className={s.field}>
                   <label htmlFor={`${ids}-pid`} className={s.label}>
                     პირადი ნომერი
@@ -118,8 +136,9 @@ export default function BankerForm() {
                     required
                   />
                 </div>
-                <Select id={`${ids}-country`} name="country" label="საცხოვრებელი ქვეყანა" options={RESIDENCE_COUNTRIES} />
-                <Select id={`${ids}-topic`} name="topic" label="კონსულტაციის თემა" options={CONSULTATION_TOPICS} />
+                )}
+                <Select id={`${ids}-country`} name="country" label="საცხოვრებელი ქვეყანა" options={countries} />
+                <Select id={`${ids}-topic`} name="topic" label="კონსულტაციის თემა" options={consultationTopics} />
               </div>
 
               <fieldset className={s.fieldset}>
@@ -150,7 +169,7 @@ export default function BankerForm() {
                     <div className={s.phone}>
                       <div className={`${s.control} ${s.dial}`}>
                         {/* The code is picked on its own: the country of residence doesn't decide it */}
-                        <select name="dialCode" className={s.input} aria-label="ქვეყნის კოდი" defaultValue="+39">
+                        <select name="dialCode" className={s.input} aria-label="ქვეყნის კოდი" defaultValue={defaultDial}>
                           {DIAL_CODES.map(([dial, name]) => (
                             <option key={dial + name} value={dial}>
                               {dial} {name}

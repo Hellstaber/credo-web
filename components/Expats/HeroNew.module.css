@@ -1,0 +1,220 @@
+/* Expats hero, version 2 */
+
+.wrap {
+  padding: 40px var(--page-inline-padding) 0;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: 48px;
+  align-items: center;
+  overflow: hidden;
+  padding: 56px 48px;
+  border-radius: 28px;
+  background: var(--alpha-4);
+  isolation: isolate;
+}
+
+/* The expats carpet pattern, faint, behind the right half */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 45%;
+  z-index: -1;
+  background: url("/images/expats/carpet.svg") center / 360px repeat;
+  opacity: 0.06;
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.copy svg[viewBox^="540"] {
+  height: 30px;
+}
+
+.title {
+  margin: 0;
+  color: var(--grayscale-900);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 54px;
+}
+
+.lead {
+  max-width: 520px;
+  margin: 0;
+  color: var(--grayscale-600);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions svg {
+  flex-shrink: 0;
+}
+
+/* One-line campaign strip: icon, deadline, phrase with price, arrow */
+.campaign {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--alpha-8);
+  border-radius: 999px;
+  background: var(--background-additional);
+  color: var(--grayscale-900);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.campaign:hover {
+  border-color: var(--primary-500);
+}
+
+.campaign:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+.campaign > img {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.campaign:hover > img {
+  transform: translateX(3px);
+}
+
+.campaignIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.campaignDeadline {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--background-primary);
+  color: var(--primary-500);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.campaignText {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media {
+  position: relative;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 520 / 420;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.mark {
+  position: absolute;
+  bottom: -28px;
+  left: -28px;
+  width: 112px;
+  height: 112px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--background-additional);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.markArrows {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: turn 18s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markArrows {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 24px 56px;
+  }
+
+  .mark {
+    bottom: -20px;
+    left: 16px;
+    width: 84px;
+    height: 84px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding-top: 24px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  /* On phones the strip may take two lines rather than cut the offer short */
+  .campaign {
+    flex-wrap: wrap;
+    border-radius: 20px;
+  }
+
+  .campaignText {
+    flex: 1 1 140px;
+    white-space: normal;
+  }
+}

@@ -1,8 +1,10 @@
-/* Floating header-version switcher, pinned to the bottom of the screen on every page.
-   Styled after the review toolbar the client shared: a white pill with numbered options. */
+/* Floating review switchers (header, hero…), pinned to the bottom of the screen.
+   Styled after the review toolbar the client shared: a white pill with numbered options.
+   Each switcher takes a --slot; higher slots stack above the header's (slot 0). */
 .switch {
+  --pill: 66px;
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + var(--slot, 0) * (var(--pill) + 8px));
   left: 50%;
   z-index: 50;
   display: flex;
@@ -72,7 +74,8 @@
 
 @media (max-width: 480px) {
   .switch {
-    bottom: 16px;
+    --pill: 54px;
+    bottom: calc(16px + var(--slot, 0) * (var(--pill) + 6px));
     gap: 4px;
     padding: 6px;
   }

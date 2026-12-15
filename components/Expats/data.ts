@@ -1,0 +1,233 @@
+// Content of the /expats landing, in the order of the "სეგმენტების ჯორნი — ტაბებით" wireframe
+// (ექსპატები tab, level 1). CURATED and QUERY blocks will come from the CMS; until then they read
+// from here. Prices, rates, fees and hours are placeholders for the bank to confirm.
+
+const IMG = "/images/expats";
+
+// TODO: the video banking URL
+export const VIDEO_CALL_HREF = "#";
+export const OFFERS_HREF = "/offers?tab=banking&segment=expats";
+
+/* 1 · Hero campaign strip (CURATED: one current campaign) */
+export const HERO_CAMPAIGN = {
+  deadline: "31 იანვრამდე",
+  text: "Expat Package — პირველი 3 თვე 0 ₾",
+  href: "#packages",
+};
+
+/* 2 · Video banking & onboarding */
+export const ONBOARDING = {
+  title: "ვიდეობანკინგი და ონბორდინგი",
+  lead: "გახდი მომხმარებელი ვიდეოზარით — ინგლისურად, რუსულად ან ქართულად.",
+  steps: [
+    { title: "ვიდეოზარი", text: "დაუკავშირდი ბანკირს ვიდეოზარით, სამუშაო საათებში." },
+    { title: "იდენტიფიკაცია", text: "ბანკირი ზარში დაადასტურებს შენს ვინაობას პასპორტით." },
+    { title: "ანგარიში და ბარათი", text: "ანგარიში იმავე ზარში გაიხსნება; ბარათს მიიღებ ექსპატ სერვისცენტრში ან მიწოდებით." },
+  ],
+  documents: ["პასპორტი", "საქართველოს ბინადრობის მოწმობა (თუ გაქვს)", "ტელეფონის ნომერი"],
+  info: [
+    ["ენა", "ინგლისური · რუსული · ქართული"],
+    ["სამუშაო საათები", "ორშ–პარ, 10:00–19:00 (GMT+4)"],
+  ] as [string, string][],
+  operations: [
+    "ბალანსი და ამონაწერი",
+    "გადარიცხვა საქართველოში და საზღვარგარეთ",
+    "ვალუტის გადაცვლა",
+    "ბარათის მართვა და ლიმიტები",
+    "კომუნალური გადასახადები",
+    "ანაბრის გახსნა",
+  ],
+  bankerTopics: ["სესხი", "ანგარიშის დოკუმენტები", "ბიზნეს ანგარიში", "ტარიფები", "საგადასახადო რეზიდენტობა"],
+  primary: "დაიწყე ვიდეოზარი",
+  community: [
+    { label: "ოფიციალური Telegram არხი", href: "#", icon: "/icons/footer/chat.svg" },
+    { label: "ექსპატების Facebook ჯგუფი", href: "#", icon: "/icons/footer/facebook.svg" },
+  ],
+};
+
+/* 3 · Business account opening */
+export const BUSINESS = {
+  who: [
+    "უცხო ქვეყნის მოქალაქე, რომელიც საქართველოში დარეგისტრირებულ კომპანიას ფლობს ან მართავს",
+    "ინდივიდუალური მეწარმე, რეგისტრირებული საქართველოში",
+  ],
+  documents: ["დირექტორისა და მესაკუთრეების პასპორტები", "ამონაწერი მეწარმეთა რეესტრიდან", "წესდება (თუ აქვს)", "ბენეფიციარი მესაკუთრის ინფორმაცია"],
+  steps: [
+    { title: "განაცხადი", time: "1 დღე" },
+    { title: "დოკუმენტების გადამოწმება", time: "2–3 სამუშაო დღე" },
+    { title: "ანგარიშის გახსნა და ინტერნეტბანკი", time: "იმავე დღეს" },
+  ],
+  href: "#",
+};
+
+/* 4 · Expat Package & Credo Rcheuli (CURATED) */
+export type Package = {
+  id: string;
+  name: string;
+  tagline: string;
+  includes: string[];
+  monthly: { standard: number; promo?: number };
+  yearly: { standard: number; promo?: number };
+  promoNote?: string;
+  cta: string;
+  href: string;
+  featured?: boolean;
+};
+
+export const PACKAGES: Package[] = [
+  {
+    id: "expat",
+    name: "Expat Package",
+    tagline: "ყოველდღიური ბანკი საქართველოში",
+    includes: ["მიმდინარე ანგარიში GEL · USD · EUR", "სადებეტო ბარათი", "Mycredo ინგლისურად", "ექსპატ სერვისცენტრები", "პირადი ექსპატ ბანკირი"],
+    monthly: { standard: 15, promo: 0 },
+    yearly: { standard: 150, promo: 120 },
+    promoNote: "აქცია: პირველი 3 თვე 0 ₾",
+    cta: "მოითხოვე პაკეტი",
+    href: "#banker",
+    featured: true,
+  },
+  {
+    id: "rcheuli",
+    name: "კრედო რჩეული",
+    tagline: "პრემიუმ მომსახურება",
+    includes: ["ყველაფერი Expat Package-დან", "პრემიუმ ბარათი", "განსაკუთრებული პირობები ანაბრებსა და სესხებზე", "კონსიერჟის მომსახურება", "ლაუნჯი აეროპორტებში"],
+    monthly: { standard: 60 },
+    yearly: { standard: 600, promo: 500 },
+    cta: "გახდი რჩეული",
+    href: "/rcheuli",
+  },
+];
+
+export const TARIFFS_HREF = "#";
+
+/* 5 · Promotions (QUERY: banking offers for expats) */
+export const PROMOTIONS = [
+  {
+    title: "სპეციალური შეთავაზება ექსპატებისთვის",
+    text: "5 წელია, რაც საქართველოში თქვენს გვერდით ვართ — განსაკუთრებული პირობები ექსპატ მომხმარებლებისთვის.",
+    image: `${IMG}/offer-anniversary.png`,
+    status: "current" as const,
+    until: "31.01.2027",
+  },
+  {
+    title: "ავტო სესხი E-Motions-ში",
+    text: "სპეციალური შეთავაზება როგორც ტაქსის მძღოლებისთვის, ასევე პირადი გამოყენებისთვის.",
+    image: `${IMG}/offer-auto.png`,
+    status: "ending" as const,
+    until: "20.12.2026",
+  },
+  {
+    title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
+    text: "დაიწყე საბანკო მომსახურებით სარგებლობა მსოფლიოს ნებისმიერი წერტილიდან.",
+    image: `${IMG}/offer-videobank.png`,
+    status: "current" as const,
+    until: "31.03.2027",
+  },
+  {
+    title: "პრემიუმ საბანკო მომსახურება",
+    text: "გახდი რჩეული და მიიღე პრივილეგიები Expat Package-ის მომხმარებლებისთვის.",
+    image: "/images/rcheuli/premium-banking.png",
+    status: "current" as const,
+    until: "28.02.2027",
+  },
+];
+
+/* 6 · Products & services (QUERY) */
+export const PRODUCTS = [
+  { title: "ანგარიშები და ბარათები", text: "მრავალვალუტიანი ანგარიში და ბარათი", href: "#" },
+  { title: "სესხები", text: "სამომხმარებლო, ავტო და იპოთეკური", href: "/loans" },
+  { title: "ანაბრები", text: "ვადიანი და მოთხოვნამდე ანაბრები", href: "#" },
+  { title: "ბინოთეკა", text: "ბინის შეძენა საქართველოში", href: "#" },
+  { title: "დაზღვევა", text: "ჯანმრთელობის, ქონების და მოგზაურობის", href: "#" },
+  { title: "და-ყა-ვი", text: "განვადება პარტნიორ მაღაზიებში", href: "#" },
+];
+
+export const SERVICES = [
+  { title: "საერთაშორისო გადარიცხვები", text: "SWIFT, SEPA და ბარათის ნომრით", href: "#transfers" },
+  { title: "ფულადი გზავნილები", text: "Western Union, MoneyGram და სხვა", href: "#" },
+  { title: "ვალუტის გადაცვლა", text: "Mycredo-ში და ფილიალში", href: "#transfers" },
+  { title: "ვიდეობანკი", text: "მომსახურება ვიდეოზარით", href: "#onboarding" },
+  { title: "Mycredo", text: "ბანკი ტელეფონში, ინგლისურად", href: "#mycredo" },
+  { title: "ექსპატ სერვისცენტრები", text: "თბილისსა და ბათუმში", href: "#locations" },
+];
+
+/* 7 / 8 · Loans and deposits with an in-section calculator */
+export type LoanProduct = {
+  id: string;
+  title: string;
+  tag?: string;
+  min: number;
+  max: number;
+  /** Term range in months */
+  termMin: number;
+  termMax: number;
+  nominal: number;
+  effective: number;
+  currencies: string[];
+};
+
+export const LOANS: LoanProduct[] = [
+  { id: "consumer", title: "სამომხმარებლო სესხი", min: 1000, max: 50000, termMin: 6, termMax: 60, nominal: 0.18, effective: 0.204, currencies: ["GEL", "USD"] },
+  {
+    id: "mortgage",
+    title: "იპოთეკური სესხი",
+    tag: "პოპულარული",
+    min: 20000,
+    max: 500000,
+    termMin: 24,
+    termMax: 240,
+    nominal: 0.11,
+    effective: 0.124,
+    currencies: ["GEL", "USD", "EUR"],
+  },
+  { id: "auto", title: "ავტო სესხი", tag: "E-Motions", min: 5000, max: 100000, termMin: 12, termMax: 72, nominal: 0.15, effective: 0.168, currencies: ["GEL", "USD"] },
+];
+
+export type DepositProduct = {
+  id: string;
+  title: string;
+  min: number;
+  currencies: string[];
+  termMin: number;
+  termMax: number;
+  rate: number;
+  payout: string;
+};
+
+export const DEPOSITS: DepositProduct[] = [
+  { id: "term", title: "ვადიანი ანაბარი", min: 300, currencies: ["GEL", "USD", "EUR"], termMin: 3, termMax: 24, rate: 0.11, payout: "ყოველთვიურად ან ვადის ბოლოს" },
+  { id: "growth", title: "ზრდადი ანაბარი", min: 1000, currencies: ["GEL", "USD"], termMin: 12, termMax: 36, rate: 0.12, payout: "ვადის ბოლოს" },
+  { id: "demand", title: "მოთხოვნამდე ანაბარი", min: 0, currencies: ["GEL", "USD", "EUR", "GBP"], termMin: 1, termMax: 24, rate: 0.06, payout: "ყოველთვიურად" },
+];
+
+/* 9 · Mycredo */
+export const MYCREDO = {
+  title: "ჩამოტვირთე Mycredo",
+  text: "ბალანსი, გადარიცხვები, ვალუტის გადაცვლა და ბარათის მართვა — ერთ აპში, ინგლისურ ენაზეც.",
+};
+
+/* 10 · International transfers (comparison) */
+export const TRANSFERS = [
+  { name: "SWIFT გადარიცხვა", currencies: "USD · EUR · GBP", fee: "0.2%, მინ. 15 ₾", time: "1–3 სამუშაო დღე" },
+  { name: "მიმდინარე ანგარიშზე", currencies: "USD · EUR", fee: "10 ₾-დან", time: "1–2 სამუშაო დღე" },
+  { name: "ბარათის ნომრით", currencies: "USD · EUR", fee: "1.5%", time: "წუთებში" },
+  { name: "ევროპიდან მომენტალური ჩარიცხვა", currencies: "EUR", fee: "უფასო", time: "წამებში" },
+];
+
+/* 11 · Service centers: contacts next to the map */
+export const CONTACTS = [
+  { title: "WhatsApp", detail: "+995 32 2 42 42 42", icon: "/images/emigrants/contact-whatsapp.svg", href: "https://wa.me/995322424242", tone: "positive" },
+  { title: "ცხელი ხაზი", detail: "+995 32 2 42 42 42", icon: "/images/emigrants/contact-phone.svg", href: "tel:+995322424242", tone: "secondary" },
+] as const;
+
+/* 12 · Personal expat banker */
+export const BANKER = {
+  title: "პირადი ექსპატ ბანკირი",
+  description:
+    "ექსპატ ბანკირი გეხმარება ყველა საბანკო საკითხში — ანგარიშის გახსნიდან სესხის განაცხადამდე. მომსახურება ხელმისაწვდომია საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის.",
+  topics: ["ანგარიში და ბარათი", "სესხი და ბინოთეკა", "ბიზნეს ანგარიში", "ტარიფები", "საგადასახადო რეზიდენტობა"],
+  consultationTopics: ["ანგარიში და ბარათი", "სესხი", "ანაბარი", "Expat Package", "ბიზნეს ანგარიში", "სხვა"],
+  countries: ["საქართველო", "გერმანია", "აშშ", "გაერთიანებული სამეფო", "ისრაელი", "თურქეთი", "რუსეთი", "უკრაინა", "სხვა"],
+  defaultDial: "+995",
+};
