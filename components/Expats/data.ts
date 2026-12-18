@@ -3,6 +3,7 @@
 // from here. Prices, rates, fees and hours are placeholders for the bank to confirm.
 
 import type { Offer } from "@/components/Emigrants/data";
+import type { IconKind } from "./ProductIcon";
 
 const IMG = "/images/expats";
 
@@ -137,23 +138,25 @@ export const PROMOTIONS: ExpatOffer[] = [
   },
 ];
 
-/* 6 · Products & services (QUERY) */
-export const PRODUCTS = [
-  { title: "ანგარიშები და ბარათები", text: "მრავალვალუტიანი ანგარიში და ბარათი", href: "#" },
-  { title: "სესხები", text: "სამომხმარებლო, ავტო და იპოთეკური", href: "/loans" },
-  { title: "ანაბრები", text: "ვადიანი და მოთხოვნამდე ანაბრები", href: "#" },
-  { title: "ბინოთეკა", text: "ბინის შეძენა საქართველოში", href: "#" },
-  { title: "დაზღვევა", text: "ჯანმრთელობის, ქონების და მოგზაურობის", href: "#" },
-  { title: "და-ყა-ვი", text: "განვადება პარტნიორ მაღაზიებში", href: "#" },
+/* 6 · Products & services (QUERY), one list; `icon` is a ProductIcon kind */
+export type ListItem = { title: string; icon: IconKind; text: string; href: string };
+
+export const PRODUCTS: ListItem[] = [
+  { title: "ანგარიშები და ბარათები", icon: "card", text: "მრავალვალუტიანი ანგარიში და ბარათი", href: "#" },
+  { title: "სესხები", icon: "loan", text: "სამომხმარებლო, ავტო და იპოთეკური", href: "/loans" },
+  { title: "ანაბრები", icon: "deposit", text: "ვადიანი და მოთხოვნამდე ანაბრები", href: "#" },
+  { title: "ბინოთეკა", icon: "home", text: "ბინის შეძენა საქართველოში", href: "#" },
+  { title: "დაზღვევა", icon: "shield", text: "ჯანმრთელობის, ქონების და მოგზაურობის", href: "#" },
+  { title: "და-ყა-ვი", icon: "split", text: "განვადება პარტნიორ მაღაზიებში", href: "#" },
 ];
 
-export const SERVICES = [
-  { title: "საერთაშორისო გადარიცხვები", text: "SWIFT, SEPA და ბარათის ნომრით", href: "#transfers" },
-  { title: "ფულადი გზავნილები", text: "Western Union, MoneyGram და სხვა", href: "#" },
-  { title: "ვალუტის გადაცვლა", text: "Mycredo-ში და ფილიალში", href: "#transfers" },
-  { title: "ვიდეობანკი", text: "მომსახურება ვიდეოზარით", href: "#onboarding" },
-  { title: "Mycredo", text: "ბანკი ტელეფონში, ინგლისურად", href: "#mycredo" },
-  { title: "ექსპატ სერვისცენტრები", text: "თბილისსა და ბათუმში", href: "#locations" },
+export const SERVICES: ListItem[] = [
+  { title: "საერთაშორისო გადარიცხვები", icon: "transfer", text: "SWIFT, SEPA და ბარათის ნომრით", href: "#transfers" },
+  { title: "ფულადი გზავნილები", icon: "remittance", text: "Western Union, MoneyGram და სხვა", href: "#" },
+  { title: "ვალუტის გადაცვლა", icon: "exchange", text: "Mycredo-ში და ფილიალში", href: "#transfers" },
+  { title: "ვიდეობანკი", icon: "video", text: "მომსახურება ვიდეოზარით", href: "#onboarding" },
+  { title: "Mycredo", icon: "phone", text: "ბანკი ტელეფონში, ინგლისურად", href: "#mycredo" },
+  { title: "ექსპატ სერვისცენტრები", icon: "pin", text: "თბილისსა და ბათუმში", href: "#locations" },
 ];
 
 /* 7 / 8 · Loans and deposits with an in-section calculator */

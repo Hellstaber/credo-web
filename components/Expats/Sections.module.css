@@ -351,69 +351,6 @@
   font-weight: 700;
 }
 
-/* ---------- 6 · Products & services: rules, no cards ---------- */
-
-.listGroup + .listGroup {
-  margin-top: 40px;
-}
-
-.listGroup .subTitle {
-  margin-bottom: 8px;
-}
-
-.lineGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lineGrid li {
-  border-bottom: 1px solid var(--alpha-16);
-}
-
-.lineGrid a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.lineGrid a > span {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.lineGrid strong {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-.lineGrid a > span > span {
-  color: var(--alpha-600);
-  font-size: 14px;
-}
-
-.lineGrid img {
-  flex-shrink: 0;
-  transition: transform 0.15s ease;
-}
-
-.lineGrid a:hover strong {
-  color: var(--primary-500);
-}
-
-.lineGrid a:hover img {
-  transform: translateX(3px);
-}
-
 /* ---------- 7 · Loans: three simple tinted cards ---------- */
 
 .loanCards {
@@ -1131,10 +1068,6 @@
     padding: 28px 24px;
   }
 
-  .lineGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
 
 
   .loanCards {
@@ -1190,7 +1123,6 @@
     line-height: 34px;
   }
 
-  .lineGrid,
   .centerContacts,
   .communityRow {
     grid-template-columns: minmax(0, 1fr);

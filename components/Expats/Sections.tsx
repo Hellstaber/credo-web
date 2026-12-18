@@ -4,6 +4,8 @@ import StoreButtons from "@/components/StoreButtons/StoreButtons";
 import { caps } from "@/lib/caps";
 import { BUSINESS, COMMUNITY, CONTACTS, MYCREDO, PRODUCTS, SERVICES } from "./data";
 import x from "./Sections.module.css";
+import l from "./ProductsList.module.css";
+import ProductIcon from "./ProductIcon";
 
 function Arrow() {
   return <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />;
@@ -99,33 +101,27 @@ export function BusinessAccount() {
   );
 }
 
-/* 6 · Products & services: a three-column list split by rules, no cards, in two groups */
+/* 6 · Products & services: one open list, three across, split by hairlines, an icon in front of each */
 export function ProductsServices() {
-  const group = (title: string, items: typeof PRODUCTS) => (
-    <div className={x.listGroup}>
-      <h3 className={x.subTitle}>{title}</h3>
-      <ul className={x.lineGrid}>
-        {items.map((item) => (
-          <li key={item.title}>
-            <a href={item.href}>
-              <span>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </span>
-              <Arrow />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
   return (
     <section id="products" className={x.section} aria-labelledby="products-title">
       <h2 id="products-title" className={x.title}>
         პროდუქტები და სერვისები
       </h2>
-      {group("პროდუქტები", PRODUCTS)}
-      {group("სერვისები", SERVICES)}
+      <ul className={l.list}>
+        {[...PRODUCTS, ...SERVICES].map((item) => (
+          <li key={item.title}>
+            <a className={l.item} href={item.href}>
+              <ProductIcon kind={item.icon} className={l.icon} />
+              <span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </span>
+              <ProductIcon kind="arrow" size={18} className={l.arrow} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
