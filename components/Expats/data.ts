@@ -176,11 +176,14 @@ export type LoanProduct = {
   nominal: number;
   effective: number;
   currencies: string[];
+  /** "გაიგე მეტი": the loan's own page */
+  href: string;
 };
 
 export const LOANS: LoanProduct[] = [
   {
     id: "consumer",
+    href: "/loans",
     title: "სამომხმარებლო სესხი",
     text: "ნებისმიერი მიზნისთვის — სწრაფი განაცხადი და თანხა პირდაპირ ანგარიშზე.",
     tone: "secondary",
@@ -194,6 +197,7 @@ export const LOANS: LoanProduct[] = [
   },
   {
     id: "mortgage",
+    href: "/loans",
     title: "იპოთეკური სესხი",
     text: "შეიძინე ბინა საქართველოში — უცხო ქვეყნის მოქალაქეებისთვისაც, გრძელი ვადით.",
     tag: "პოპულარული",
@@ -208,6 +212,7 @@ export const LOANS: LoanProduct[] = [
   },
   {
     id: "auto",
+    href: "/loans",
     title: "ავტო სესხი",
     text: "ახალი ან მეორადი მანქანა, მათ შორის ელექტრომობილი E-Motions-ში.",
     tag: "E-Motions",
@@ -237,11 +242,14 @@ export type DepositProduct = {
   termMax: number;
   rate: number;
   payout: string;
+  /** "გაიგე მეტი": the deposit's own page */
+  href: string;
 };
 
 export const DEPOSITS: DepositProduct[] = [
   {
     id: "term",
+    href: "#",
     title: "ვადიანი ანაბარი",
     text: "უკვე დააგროვე თანხა და მისი შენახვა გინდა? გახსენი ვადიანი ანაბარი და მიიღე ფიქსირებული სარგებელი.",
     points: [
@@ -260,6 +268,7 @@ export const DEPOSITS: DepositProduct[] = [
   },
   {
     id: "growth",
+    href: "#",
     title: "ზრდადი ანაბარი",
     text: "გინდა თანხის შეგროვება კონკრეტული მიზნისთვის? განაკვეთი ყოველ წელს იზრდება — რაც დიდხანს ინახავ, მით მეტს იღებ.",
     points: [
@@ -278,6 +287,7 @@ export const DEPOSITS: DepositProduct[] = [
   },
   {
     id: "demand",
+    href: "#",
     title: "მოთხოვნამდე ანაბარი",
     text: "გინდა დაგროვება შეზღუდვების გარეშე? თანხა ყოველთვის ხელმისაწვდომია — დაამატე ან გაიტანე ნებისმიერ დროს.",
     points: ["საწყისი თანხა **0 ₾**", "**6%** სარგებელი წლიურად", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],

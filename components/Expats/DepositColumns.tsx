@@ -1,8 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import Button from "@/components/Button/Button";
-import { caps } from "@/lib/caps";
 import { DEPOSITS, type DepositProduct } from "./data";
 import { Calculator } from "./ProductCalculator";
 import x from "./Sections.module.css";
@@ -47,8 +45,8 @@ const ICONS: Record<string, ReactNode> = {
 
 const TONES = { positive: x.tonePositive, primary: x.tonePrimary, secondary: x.toneSecondary };
 
-/* 8 · Deposits: three columns split by rules — tile, name, who it's for, a checklist and two
-   actions. "გამოთვალე" opens the calculator under the row with that deposit selected. */
+/* 8 · Deposits: three columns split by rules — tile, name, who it's for, a checklist, "გამოთვალე" and
+   "გაიგე მეტი". "გამოთვალე" opens the calculator under the row with that deposit selected. */
 export default function DepositColumns() {
   const [open, setOpen] = useState<DepositProduct | null>(null);
   const calcRef = useRef<HTMLDivElement>(null);
@@ -91,19 +89,19 @@ export default function DepositColumns() {
                 </li>
               ))}
             </ul>
-            <div className={x.depositActions}>
-              <Button href="#banker" size="medium" aria-label={`გახსენი — ${deposit.title}`}>
-                {caps("გახსენი ანაბარი")}
-              </Button>
-              <Button
-                variant="secondary"
-                size="medium"
+            <div className={x.actions}>
+              <button
+                type="button"
+                className={x.calcBtn}
                 aria-expanded={open?.id === deposit.id}
                 aria-controls="deposit-calculator"
                 onClick={() => setOpen(open?.id === deposit.id ? null : deposit)}
               >
-                {caps("გამოთვალე")}
-              </Button>
+                გამოთვალე
+              </button>
+              <a className={x.moreLink} href={deposit.href} aria-label={`გაიგე მეტი — ${deposit.title}`}>
+                გაიგე მეტი
+              </a>
             </div>
           </article>
         ))}

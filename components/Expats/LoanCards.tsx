@@ -66,16 +66,20 @@ export default function LoanCards() {
                 {money(loan.min)} – {money(loan.max)} ₾ · {loan.termMax} თვემდე
               </span>
             </p>
-            <button
-              type="button"
-              className={x.loanLink}
-              aria-expanded={open?.id === loan.id}
-              aria-controls="loan-calculator"
-              onClick={() => setOpen(open?.id === loan.id ? null : loan)}
-            >
-              გამოთვალე
-              <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
-            </button>
+            <div className={x.actions}>
+              <button
+                type="button"
+                className={x.calcBtn}
+                aria-expanded={open?.id === loan.id}
+                aria-controls="loan-calculator"
+                onClick={() => setOpen(open?.id === loan.id ? null : loan)}
+              >
+                გამოთვალე
+              </button>
+              <a className={x.moreLink} href={loan.href} aria-label={`გაიგე მეტი — ${loan.title}`}>
+                გაიგე მეტი
+              </a>
+            </div>
           </article>
         ))}
       </div>

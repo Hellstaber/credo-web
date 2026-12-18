@@ -157,8 +157,7 @@
 }
 
 .segment:focus-visible,
-.chip:focus-visible,
-.loanLink:focus-visible {
+.chip:focus-visible {
   outline: 2px solid var(--secondary-500);
   outline-offset: 2px;
 }
@@ -366,15 +365,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 32px;
+  padding: 24px;
   border: 1px solid var(--alpha-200);
-  border-radius: 28px;
+  border-radius: 24px;
   background: var(--background-additional);
 }
 
 /* The middle card is raised and set apart */
 .loanCardRaised {
-  padding-block: 48px;
+  padding-block: 32px;
   border-color: var(--secondary-500);
   box-shadow: 0 24px 48px -24px rgba(30, 110, 145, 0.35);
 }
@@ -398,78 +397,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 24px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
   border-radius: 50%;
   background: var(--tone-soft);
   color: var(--tone);
 }
 
 .loanIcon svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
 }
 
 .loanName {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--grayscale-900);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 24px;
 }
 
 .loanLine {
-  margin: 0 0 28px;
+  margin: 0 0 18px;
   color: var(--grayscale-600);
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 14px;
+  line-height: 21px;
 }
 
 /* The rate up front, amount and term in one small line under it */
 .loanFigure {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: auto 0 24px;
+  gap: 2px;
+  margin: auto 0 20px;
 }
 
 .loanFigure strong {
   color: var(--grayscale-900);
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 40px;
+  line-height: 34px;
 }
 
 .loanFigure span {
   color: var(--alpha-700);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.loanLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--primary-500);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.loanLink img {
-  transition: transform 0.15s ease;
-}
-
-.loanLink:hover img,
-.loanLink[aria-expanded="true"] img {
-  transform: translateX(3px);
-}
-
-.loanLink:focus-visible {
-  outline: 2px solid var(--secondary-500);
-  outline-offset: 4px;
-  border-radius: 4px;
+  font-size: 13px;
+  line-height: 19px;
 }
 
 .tag {
@@ -559,7 +533,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 8px 40px;
+  padding: 4px 28px;
 }
 
 .depositCol:first-child {
@@ -577,18 +551,18 @@
 /* Illustration tile: a tinted square with line art, and a lighter one turned behind it */
 .depositTile {
   position: relative;
-  width: 136px;
-  height: 120px;
-  margin: 0 0 28px 12px;
+  width: 96px;
+  height: 84px;
+  margin: 0 0 18px 8px;
 }
 
 .depositTileBack {
   position: absolute;
-  bottom: 4px;
-  left: -8px;
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  bottom: 2px;
+  left: -6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   rotate: 45deg;
   opacity: 0.45;
 }
@@ -596,19 +570,19 @@
 .depositTileFront {
   position: absolute;
   top: 0;
-  left: 12px;
+  left: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 24px;
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
   box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.25);
 }
 
 .depositTileFront svg {
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
 }
 
 .tonePositive .depositTileFront {
@@ -642,28 +616,28 @@
 }
 
 .depositTitle {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--grayscale-900);
-  font-size: 26px;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 32px;
+  line-height: 26px;
 }
 
 /* Room for four lines, so the checklists start level across the columns */
 .depositText {
-  min-height: 96px;
-  margin: 0 0 24px;
+  min-height: 84px;
+  margin: 0 0 16px;
   color: var(--grayscale-600);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 21px;
 }
 
 .depositPoints {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: 16px;
-  margin: 0 0 32px;
+  gap: 10px;
+  margin: 0 0 22px;
   padding: 0;
   list-style: none;
 }
@@ -671,14 +645,16 @@
 .depositPoints li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   color: var(--grayscale-900);
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .depositPoints img {
   flex-shrink: 0;
+  width: 18px;
+  height: 18px;
   margin-top: 1px;
 }
 
@@ -686,11 +662,62 @@
   font-weight: 700;
 }
 
-.depositActions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
+/* Under a loan or a deposit: "გამოთვალე" as a light blue pill, "გაიგე მეტი" as a link beside it */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.calcBtn {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--secondary-50);
+  color: var(--secondary-500);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.calcBtn[aria-expanded="true"] {
+  background: var(--secondary-500);
+  color: #fff;
+}
+
+.calcBtn:active {
+  transform: scale(0.97);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--secondary-500);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.calcBtn:focus-visible,
+.moreLink:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calcBtn[aria-expanded="false"]:hover {
+    background: #e3edf1;
+  }
+
+  .moreLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .depositCalc {
@@ -1087,7 +1114,7 @@
   .depositCol,
   .depositCol:first-child,
   .depositCol:last-child {
-    padding: 32px 0;
+    padding: 24px 0;
   }
 
   .depositCol:first-child {
@@ -1152,7 +1179,7 @@
   }
 
   .loanCard {
-    padding: 24px;
+    padding: 20px;
   }
 
   .pickCalc {
