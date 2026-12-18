@@ -61,8 +61,6 @@ export const PACKAGES: Package[] = [
   },
 ];
 
-export const TARIFFS_HREF = "#";
-
 /* 5 · Promotions (QUERY: banking offers for expats), four cards in one row.
    `end` is the offer's last day (Tbilisi); the card counts the days left to it.
    TODO: the real end dates from the offers CMS */

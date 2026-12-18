@@ -101,7 +101,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 20px;
 }
 
 /* drop-shadow follows the notched mask; a box-shadow would be cut off */
@@ -321,10 +320,6 @@
     background: #eef2f4;
     color: var(--night);
   }
-}
-
-.all {
-  margin-top: 4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

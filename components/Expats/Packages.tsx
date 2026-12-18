@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button/Button";
 import { caps } from "@/lib/caps";
-import { PACKAGES, TARIFFS_HREF } from "./data";
+import { PACKAGES } from "./data";
 import x from "./Sections.module.css";
 import p from "./Packages.module.css";
 
@@ -133,10 +133,6 @@ export default function Packages() {
         })}
       </div>
 
-      <a className={`${x.more} ${p.all}`} href={TARIFFS_HREF}>
-        სრული ტარიფები
-        <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
-      </a>
     </section>
   );
 }
