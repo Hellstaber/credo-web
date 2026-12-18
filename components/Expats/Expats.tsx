@@ -1,7 +1,8 @@
 import Button from "@/components/Button/Button";
 import { SegmentProducts } from "@/components/Emigrants/Emigrants";
 import { ARROW_BLUE, ARROW_CORAL, BLUE, CORAL, EXP, ICON_VIEWBOX, WORDMARK } from "./logo-parts.mjs";
-import { HERO_CAMPAIGN } from "./data";
+import { Fragment } from "react";
+import { HERO_CAMPAIGN, PACKAGES } from "./data";
 import styles from "./Expats.module.css";
 
 const IMG = "/images/expats";
@@ -76,7 +77,7 @@ function Lockup() {
 
 /* Lens hero, ported from Credo-website's expats hero (variant D): the whole hero is a faint
    carpet and a lens framed by the logo's arrows shows it in colour. Here the lens stays put
-   and only the arrows turn. Under the buttons, the one-line campaign strip from the wireframe
+   and only the arrows turn. Under the buttons, the offer ticket of Credo-website's expats hero
    (icon, deadline, one phrase with the price) that the CMS swaps. */
 export function ExpatsHero() {
   return (
@@ -109,13 +110,24 @@ export function ExpatsHero() {
               </svg>
             </a>
           </div>
-          <a className={styles.campaign} href={HERO_CAMPAIGN.href}>
-            <span className={styles.campaignIcon} aria-hidden="true">
-              %
+          {/* the offer ticket, as on Credo-website's expats hero: a carpet badge, until when, both packages' prices */}
+          <a className={styles.ticket} href={HERO_CAMPAIGN.href}>
+            <span className={styles.ticketBadge}>{HERO_CAMPAIGN.badge}</span>
+            <span className={styles.ticketText}>
+              <b>{HERO_CAMPAIGN.deadline}</b>
+              <span>
+                {PACKAGES.map((pack, i) => (
+                  <Fragment key={pack.id}>
+                    {i > 0 && " · "}
+                    {pack.name} {pack.monthly.promo ?? pack.monthly.standard} ₾/თვე{" "}
+                    {pack.monthly.promo !== undefined && <s>{pack.monthly.standard}</s>}
+                  </Fragment>
+                ))}
+              </span>
             </span>
-            <span className={styles.campaignDeadline}>{HERO_CAMPAIGN.deadline}</span>
-            <span className={styles.campaignText}>{HERO_CAMPAIGN.text}</span>
-            <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+            <svg className={styles.ticketArrow} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </a>
         </div>
       </div>

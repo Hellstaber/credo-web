@@ -13,8 +13,9 @@ export const OFFERS_HREF = "/offers?tab=banking&segment=expats";
 
 /* 1 · Hero campaign strip (CURATED: one current campaign) */
 export const HERO_CAMPAIGN = {
+  /* on the carpet badge */
+  badge: "აქცია",
   deadline: "31 იანვრამდე",
-  text: "Expat Package — პირველი 3 თვე 0 ₾",
   href: "#packages",
 };
 
