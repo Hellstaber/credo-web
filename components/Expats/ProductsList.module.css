@@ -1,6 +1,16 @@
 /* 6 · Products & services as one open list, from Credo-website's products variant A ("Lines",
    app/emigrants/products/products.module.css: .rest / .restItem): hairlines only, three across. */
 
+/* title and "ყველა სერვისი" on one line */
+.head.head {
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.head.head h2 {
+  margin-bottom: 0;
+}
+
 .list {
   --ink: #223946;
   --sub: #71808a;

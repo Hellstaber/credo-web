@@ -141,6 +141,9 @@ export const PROMOTIONS: ExpatOffer[] = [
 /* 6 · Products & services (QUERY), one list; `icon` is a ProductIcon kind */
 export type ListItem = { title: string; icon: IconKind; text: string; href: string };
 
+// TODO: the all-services page
+export const SERVICES_HREF = "#";
+
 export const PRODUCTS: ListItem[] = [
   { title: "ანგარიშები და ბარათები", icon: "card", text: "მრავალვალუტიანი ანგარიში და ბარათი", href: "#" },
   { title: "სესხები", icon: "loan", text: "სამომხმარებლო, ავტო და იპოთეკური", href: "/loans" },

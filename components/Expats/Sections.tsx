@@ -2,7 +2,7 @@ import Image from "next/image";
 import Button from "@/components/Button/Button";
 import StoreButtons from "@/components/StoreButtons/StoreButtons";
 import { caps } from "@/lib/caps";
-import { BUSINESS, COMMUNITY, CONTACTS, MYCREDO, PRODUCTS, SERVICES } from "./data";
+import { BUSINESS, COMMUNITY, CONTACTS, MYCREDO, PRODUCTS, SERVICES, SERVICES_HREF } from "./data";
 import x from "./Sections.module.css";
 import l from "./ProductsList.module.css";
 import ProductIcon from "./ProductIcon";
@@ -105,9 +105,15 @@ export function BusinessAccount() {
 export function ProductsServices() {
   return (
     <section id="products" className={x.section} aria-labelledby="products-title">
-      <h2 id="products-title" className={x.title}>
-        პროდუქტები და სერვისები
-      </h2>
+      <div className={`${x.head} ${l.head}`}>
+        <h2 id="products-title" className={x.title}>
+          პროდუქტები და სერვისები
+        </h2>
+        <a className={x.more} href={SERVICES_HREF}>
+          ყველა სერვისი
+          <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
+        </a>
+      </div>
       <ul className={l.list}>
         {[...PRODUCTS, ...SERVICES].map((item) => (
           <li key={item.title}>
