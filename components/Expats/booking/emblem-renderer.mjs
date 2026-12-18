@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ARROW_BLUE, ARROW_CORAL, ICON_VIEWBOX } from '../logo-parts.mjs';
 
 // V10 · family motion. Forked from V9: the same dots and colours, with a new
 // gather (each arrow draws tail to head), a spring hover wake and seek(t).
@@ -152,25 +153,46 @@ const fragmentShader = /* glsl */`
 `;
 
 let maskPromise;
+/* The Credo EXP logo as the mask, drawn from its own shapes (../logo-parts.mjs) at 512px: the blue arrow in red, the
+   coral arrow in green, the carpet disc in blue, the roles the renderer reads. The carpet itself is drawn too, clipped to
+   its disc, so the disc's dots take its colours. */
 function logoMask() {
   if (!maskPromise) maskPromise = new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => {
-      const surface = document.createElement('canvas'); surface.width = surface.height = 512;
-      const ctx = surface.getContext('2d', { willReadFrequently: true });
-      if (!ctx) { reject(new Error('Logo mask canvas unavailable')); return; }
-      ctx.drawImage(image, 0, 0, 512, 512);
-      const pixels = ctx.getImageData(0, 0, 512, 512).data, grid = new Int8Array(512 * 512).fill(-1), found = [0, 0, 0];
-      for (let i = 0; i < pixels.length; i += 4) {
-        if (pixels[i + 3] < 200) continue;
-        const role = pixels[i] > 200 ? 0 : pixels[i + 1] > 200 ? 1 : pixels[i + 2] > 200 ? 2 : -1;
-        if (role >= 0) { grid[i / 4] = role; found[role]++; }
-      }
-      if (found.some(n => !n)) { reject(new Error('Incomplete Credo logo mask')); return; }
-      resolve(grid);
+      const [vx, vy, vw] = ICON_VIEWBOX.split(' ').map(Number), k = 512 / vw;
+      const cx = 305, cy = 540.3, r = 239.8 / 2; // the carpet's square (carpet.svg's viewBox), centred in the arrows' box
+      const draw = paint => {
+        const surface = document.createElement('canvas'); surface.width = surface.height = 512;
+        const ctx = surface.getContext('2d', { willReadFrequently: true });
+        if (!ctx) throw new Error('Logo mask canvas unavailable');
+        ctx.setTransform(k, 0, 0, k, -vx * k, -vy * k);
+        paint(ctx);
+        return ctx.getImageData(0, 0, 512, 512).data;
+      };
+      try {
+        const pixels = draw(ctx => {
+          ctx.fillStyle = '#0000ff'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ff0000'; ctx.fill(new Path2D(ARROW_BLUE));
+          ctx.fillStyle = '#00ff00'; ctx.fill(new Path2D(ARROW_CORAL));
+        });
+        const carpet = draw(ctx => {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(image, cx - r, cy - r, r * 2, r * 2);
+        });
+        const grid = new Int8Array(512 * 512).fill(-1), found = [0, 0, 0];
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i + 3] < 200) continue;
+          const role = pixels[i] > 200 ? 0 : pixels[i + 1] > 200 ? 1 : pixels[i + 2] > 200 ? 2 : -1;
+          if (role >= 0) { grid[i / 4] = role; found[role]++; }
+        }
+        if (found.some(n => !n)) { reject(new Error('Incomplete Credo EXP logo mask')); return; }
+        grid.carpet = carpet;
+        resolve(grid);
+      } catch (error) { reject(error); }
     };
     image.onerror = reject;
-    image.src = '/images/expats/credo-emblem-mask.png';
+    image.src = '/images/expats/carpet.svg';
   });
   return maskPromise;
 }
@@ -273,9 +295,10 @@ function cloudData(grid, logoSize, density = 1, texture = 'airy', withOutline = 
     // the disc, 29,000 at the 528px piece (V8's 12,000 on the home card) and scaled by area for smaller emblems.
     const pools = [[], [], []];
     for (let i = 0; i < grid.length; i++) if (grid[i] >= 0) pools[grid[i]].push(i);
-    const count = Math.max(4000, Math.round(29000 * (logoSize / 528) ** 2 * density));
+    const count = Math.max(4000, Math.round((grid.carpet ? 36000 : 29000) * (logoSize / 528) ** 2 * density));
     for (let i = 0; i < count; i++) {
-      const choice = random(), role = choice < .3 ? 0 : choice < .6 ? 1 : 2;
+      // the EXP logo's carpet gets more of the dots (25/25/50), so its pattern reads
+      const share = grid.carpet ? .25 : .3, choice = random(), role = choice < share ? 0 : choice < share * 2 ? 1 : 2;
       const pixel = pools[role][Math.floor(random() * pools[role].length)];
       samples.push({ x: pixel % M + random(), y: Math.floor(pixel / M) + random(), role, edge: false });
     }
@@ -301,7 +324,11 @@ function cloudData(grid, logoSize, density = 1, texture = 'airy', withOutline = 
     scatter.set([Math.cos(angle), Math.sin(angle)], i * 2);
     seeds.set([random(), random() + random() - 1, random(), random()], i * 4);
     color.set(role === 0 ? CREDO.blue : role === 1 ? CREDO.coral : CREDO.discLight);
-    if (role === 2) {
+    if (role === 2 && grid.carpet) {
+      // The EXP logo's carpet: each disc dot takes the colour of the carpet under it
+      const p = ((my | 0) * M + (mx | 0)) * 4, c = grid.carpet;
+      if (c[p + 3] > 0) color.setRGB(c[p] / 255, c[p + 1] / 255, c[p + 2] / 255, THREE.SRGBColorSpace);
+    } else if (role === 2) {
       // A lighter upper-left centre echoes the depth in the source emblem.
       const depth = Math.min(1, Math.hypot(x + .12, y + .13) / .43);
       color.lerp(blue, Math.pow(depth, 1.3));
