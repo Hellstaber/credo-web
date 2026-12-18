@@ -116,9 +116,8 @@
 }
 
 /* Cards: white parts on the page get the reference's fine ring and lift instead of a drawn border */
-.theme main [class*="formCard"],
-.theme main [class*="loanCard"],
-.theme main [class*="productCard"] {
+/* the cards only, not the rows that hold them (loanCards, productCards…) */
+.theme main :is([class*="formCard"], [class*="loanCard"], [class*="productCard"]):not([class*="Cards"]) {
   box-shadow: var(--shadow-border);
 }
 
