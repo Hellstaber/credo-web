@@ -105,30 +105,34 @@ export const PACKAGES: Package[] = [
 
 export const TARIFFS_HREF = "#";
 
-/* 5 · Promotions (QUERY: banking offers for expats), four cards in one row */
-export const PROMOTIONS: Offer[] = [
+/* 5 · Promotions (QUERY: banking offers for expats), four cards in one row.
+   `end` is the offer's last day (Tbilisi); the card counts the days left to it.
+   TODO: the real end dates from the offers CMS */
+export type ExpatOffer = Omit<Offer, "status"> & { end: string };
+
+export const PROMOTIONS: ExpatOffer[] = [
   {
     title: "სპეციალური შეთავაზება ექსპატებისთვის",
     image: `${IMG}/offer-anniversary.png`,
-    status: "current",
+    end: "2026-12-31",
     href: "#packages",
   },
   {
     title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად!",
     image: `${IMG}/offer-auto.png`,
-    status: "ending",
+    end: "2026-12-20",
     href: "#loans",
   },
   {
     title: "ვიდეობანკი უცხო ქვეყნის მოქალაქეებისთვის",
     image: `${IMG}/offer-videobank.png`,
-    status: "current",
+    end: "2026-12-31",
     href: "#onboarding",
   },
   {
     title: "პრემიუმ საბანკო მომსახურება",
     image: "/images/rcheuli/premium-banking.png",
-    status: "current",
+    end: "2027-01-15",
     href: "#packages",
   },
 ];

@@ -1,14 +1,9 @@
 import Image from "next/image";
 import Button from "@/components/Button/Button";
-import type { Offer } from "@/components/Emigrants/data";
+import type { ExpatOffer } from "./data";
+import DaysLeft from "./DaysLeft";
 import x from "./Sections.module.css";
 import c from "./Offers.module.css";
-
-/* What stands in the deadline line: our offers carry a status, not an end date */
-const STATUS: Record<Offer["status"], { label: string; urgent: boolean }> = {
-  current: { label: "მიმდინარე", urgent: false },
-  ending: { label: "სრულდება მალე", urgent: true },
-};
 
 /* "E-Motions" never breaks at its hyphen */
 const whole = (title: string) => title.replace(/(\w)-(?=\S)/g, "$1-\u2060");
@@ -22,9 +17,9 @@ function Clock() {
 }
 
 /* 5 · Offers, in Credo-website's offer cards (components/Cards.jsx, as on its /emigrants): open on white, a round
-   4:3 photo, the title, a clock with the status under it (red when it ends soon), a gray plate behind on hover.
+   4:3 photo, the title, a clock with the days left under it (red in the last three), a gray plate behind on hover.
    The whole card is the link. */
-export default function Offers({ offers, id, allHref }: { offers: Offer[]; id: string; allHref: string }) {
+export default function Offers({ offers, id, allHref }: { offers: ExpatOffer[]; id: string; allHref: string }) {
   return (
     <section id={id} className={x.section} aria-labelledby={`${id}-title`}>
       <div className={`${x.head} ${c.head}`}>
@@ -39,7 +34,6 @@ export default function Offers({ offers, id, allHref }: { offers: Offer[]; id: s
       <div className={c.box}>
         <ul className={c.list} data-even={offers.length % 4 === 0 || undefined}>
           {offers.map((offer) => {
-            const status = STATUS[offer.status];
             return (
               <li key={offer.title}>
                 <a className={c.card} href={offer.href}>
@@ -49,10 +43,7 @@ export default function Offers({ offers, id, allHref }: { offers: Offer[]; id: s
                   <span className={c.text}>
                     <h3 className={c.title}>{whole(offer.title)}</h3>
                     <span className={c.lines}>
-                      <span className={c.until} data-urgent={status.urgent || undefined}>
-                        <Clock />
-                        <span>{status.label}</span>
-                      </span>
+                      <DaysLeft end={offer.end} className={c.until} icon={<Clock />} />
                     </span>
                   </span>
                 </a>
