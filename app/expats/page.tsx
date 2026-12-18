@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
-import { Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
+import { DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
 import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
@@ -29,7 +29,6 @@ export default function ExpatsPage() {
         <ExpatsHero />
         {/* 2 */}
         <OpenAccount />
-        <Community />
         {/* 4 */}
         <Packages />
         {/* 5 */}

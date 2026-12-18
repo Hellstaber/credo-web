@@ -18,11 +18,8 @@ export const HERO_CAMPAIGN = {
   href: "#packages",
 };
 
-/* 2b · Community: the official channels, as two cards under onboarding (titles only) */
-export const COMMUNITY = [
-  { id: "telegram", title: "გამოიწერე ექსპატების Telegram არხი", href: "#", tone: "secondary" },
-  { id: "facebook", title: "გაწევრიანდი ექსპატების Facebook ჯგუფში", href: "#", tone: "primary" },
-] as const;
+/* The expats Facebook group, linked beside the service centers (TODO: its address) */
+export const FACEBOOK_HREF = "#";
 
 /* 4 · Expat Package & Credo Rcheuli (CURATED) */
 export type Package = {

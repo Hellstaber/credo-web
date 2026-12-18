@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Marker } from "maplibre-gl";
-import { CENTERS, COMMUNITY, CONTACTS, OPENING, appleMapsUrl, directionsUrl, type Center } from "./data";
+import { CENTERS, CONTACTS, FACEBOOK_HREF, OPENING, appleMapsUrl, directionsUrl, type Center } from "./data";
 import { createMap, type MapApi } from "./centersMap";
 import c from "./Centers.module.css";
 
@@ -117,7 +117,6 @@ function Directions({ center }: { center: Center }) {
 
 const PHONE = CONTACTS.find((x) => x.href.startsWith("tel:"))!;
 const WHATSAPP = CONTACTS.find((x) => x.title === "WhatsApp")!;
-const FACEBOOK = COMMUNITY.find((x) => x.id === "facebook")!;
 
 function Contacts() {
   return (
@@ -135,7 +134,7 @@ function Contacts() {
         </a>
       </li>
       <li>
-        <a href={FACEBOOK.href} {...external}>
+        <a href={FACEBOOK_HREF} {...external}>
           <Icon d={ICON.out} />
           ექსპატების Facebook ჯგუფი
         </a>
