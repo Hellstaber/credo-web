@@ -96,7 +96,7 @@ export const PACKAGES: Package[] = [
     name: "კრედო რჩეული",
     tagline: "პრემიუმ მომსახურება",
     includes: ["ყველაფერი Expat Package-დან", "პრემიუმ ბარათი", "განსაკუთრებული პირობები ანაბრებსა და სესხებზე", "კონსიერჟის მომსახურება", "ლაუნჯი აეროპორტებში"],
-    monthly: { standard: 60 },
+    monthly: { standard: 60, promo: 50 },
     yearly: { standard: 600, promo: 500 },
     cta: "გახდი რჩეული",
     href: "/rcheuli",
