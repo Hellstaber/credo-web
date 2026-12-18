@@ -351,81 +351,6 @@
   font-weight: 700;
 }
 
-/* ---------- 4 · Packages ---------- */
-
-.packages {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.package {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 32px;
-  border: 1px solid var(--alpha-200);
-  border-radius: 28px;
-}
-
-.package > ul {
-  flex: 1 0 auto;
-}
-
-.packageFeatured {
-  border: 2px solid var(--primary-500);
-  background: linear-gradient(180deg, rgba(252, 98, 80, 0.06), transparent 50%);
-}
-
-.packageName {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 32px;
-}
-
-.packageTagline {
-  margin: 4px 0 0;
-  color: var(--alpha-600);
-  font-size: 14px;
-}
-
-.price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-}
-
-.price strong {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 44px;
-}
-
-.price span {
-  color: var(--alpha-600);
-  font-size: 15px;
-}
-
-.price s {
-  color: var(--alpha-400);
-  font-size: 18px;
-}
-
-.promoNote {
-  margin: -12px 0 0;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--background-primary);
-  color: var(--primary-500);
-  font-size: 13px;
-  font-weight: 700;
-}
-
 /* ---------- 6 · Products & services: rules, no cards ---------- */
 
 .listGroup + .listGroup {
@@ -1265,14 +1190,12 @@
     line-height: 34px;
   }
 
-  .packages,
   .lineGrid,
   .centerContacts,
   .communityRow {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .package,
   .plainCard {
     padding: 24px;
   }
