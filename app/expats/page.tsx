@@ -13,6 +13,7 @@ import Booking from "@/components/Expats/booking/Booking";
 import Centers from "@/components/Expats/Centers";
 import Footer from "@/components/Footer/Footer";
 import theme from "@/components/Expats/Theme.module.css";
+import GridOverlays from "@/components/Expats/GridOverlays";
 
 export const metadata: Metadata = {
   title: "კრედო ექსპატებისთვის — კრედო ბანკი",
@@ -49,6 +50,7 @@ export default function ExpatsPage() {
         <Booking />
       </main>
       <Footer />
+      <GridOverlays />
     </div>
   );
 }

@@ -164,3 +164,20 @@
     transition: none;
   }
 }
+
+/* Room between sections, as on Credo-website's /emigrants (--section-gap 160, 72 on a phone): each section stands on
+   the screen on its own as you scroll to it. The hero keeps its own place at the top. */
+.theme {
+  --section-gap: 160px;
+}
+
+.theme main > section:not(:first-child) {
+  padding-top: var(--section-gap);
+  scroll-margin-top: calc(40px - var(--section-gap));
+}
+
+@media (max-width: 640px) {
+  .theme {
+    --section-gap: 72px;
+  }
+}
