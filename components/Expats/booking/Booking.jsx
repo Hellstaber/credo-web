@@ -42,7 +42,7 @@ function Form() {
 
 export default function Booking() {
   return <section className={f.booking} id="banker" tabIndex={-1} aria-labelledby="booking-heading">
-    <div className={f.heading}><h2 id="booking-heading">ვიდეოზარი პირად ბანკირთან</h2></div>
+    <div className={f.heading}><h2 id="booking-heading">პირადი ექსპატ ბანკირი</h2></div>
     <Form />
     <Emblem />
   </section>;
