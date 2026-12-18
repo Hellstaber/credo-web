@@ -101,7 +101,10 @@ export function BusinessAccount() {
   );
 }
 
-/* 6 · Products & services: one open list, three across, split by hairlines, an icon in front of each */
+const CORNERS = ["tl", "tr", "bl", "br"] as const;
+
+/* 6 · Products & services in Credo-website's Swiss grid: four across, hairlines that run past the grid, a plus on
+   every crossing; a cell is its whole link, tinted with four corner marks on hover */
 export function ProductsServices() {
   return (
     <section id="products" className={x.section} aria-labelledby="products-title">
@@ -114,20 +117,34 @@ export function ProductsServices() {
           <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
         </a>
       </div>
-      <ul className={l.list}>
-        {[...PRODUCTS, ...SERVICES].map((item) => (
-          <li key={item.title}>
-            <a className={l.item} href={item.href}>
-              <ProductIcon kind={item.icon} className={l.icon} />
-              <span>
+      <div className={l.frame}>
+        <div className={l.stubs} data-side="top" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <ul className={l.grid}>
+          {[...PRODUCTS, ...SERVICES].map((item) => (
+            <li key={item.title}>
+              <a className={l.cell} href={item.href}>
+                <ProductIcon kind={item.icon} className={l.icon} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </span>
-              <ProductIcon kind="arrow" size={18} className={l.arrow} />
-            </a>
-          </li>
-        ))}
-      </ul>
+                {CORNERS.map((at) => (
+                  <i key={at} className={l.corner} data-corner={at} aria-hidden="true" />
+                ))}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className={l.stubs} data-side="bottom" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
     </section>
   );
 }
