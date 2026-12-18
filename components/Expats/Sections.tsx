@@ -2,14 +2,10 @@ import Image from "next/image";
 import Button from "@/components/Button/Button";
 import StoreButtons from "@/components/StoreButtons/StoreButtons";
 import { caps } from "@/lib/caps";
-import { BUSINESS, COMMUNITY, CONTACTS, MYCREDO, PRODUCTS, SERVICES, SERVICES_HREF } from "./data";
+import { BUSINESS, COMMUNITY, MYCREDO, PRODUCTS, SERVICES, SERVICES_HREF } from "./data";
 import x from "./Sections.module.css";
 import l from "./ProductsList.module.css";
 import ProductIcon from "./ProductIcon";
-
-function Arrow() {
-  return <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />;
-}
 
 const BRAND_ICONS = {
   telegram: (
@@ -171,30 +167,5 @@ export function DownloadMycredo() {
         </div>
       </div>
     </section>
-  );
-}
-
-/* 11 · WhatsApp and hotline, shown prominently next to the service-centre map */
-export function CenterContacts() {
-  return (
-    <div className={x.centerContacts}>
-      {CONTACTS.map((contact) => (
-        <a
-          key={contact.title}
-          className={`${x.contact} ${contact.tone === "positive" ? x.contactPositive : x.contactSecondary}`}
-          href={contact.href}
-          {...(contact.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          <span className={x.contactIcon}>
-            <img src={contact.icon} width={24} height={24} alt="" />
-          </span>
-          <span className={x.contactText}>
-            <strong>{contact.title}</strong>
-            <span>{contact.detail}</span>
-          </span>
-          <Arrow />
-        </a>
-      ))}
-    </div>
   );
 }

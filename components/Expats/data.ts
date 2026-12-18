@@ -334,3 +334,28 @@ export const BANKER = {
   countries: ["საქართველო", "გერმანია", "აშშ", "გაერთიანებული სამეფო", "ისრაელი", "თურქეთი", "რუსეთი", "უკრაინა", "სხვა"],
   defaultDial: "+995",
 };
+
+/* 11 · Expat service centers, for the list and the map (Credo-website's expats centers, variant A).
+   Coordinates from OpenStreetMap; the Saburtalo one resolves only to the street, so its pin is
+   approximate — directions search by address, which finds the branch itself. */
+export type Center = { id: string; city: "თბილისი" | "ბათუმი"; district: string; address: string; place: string; lat: number; lng: number };
+
+export const CENTERS: Center[] = [
+  { id: "aghmashenebeli", city: "თბილისი", district: "ჩუღურეთი", address: "დავით აღმაშენებლის გამზ. 55", place: "55 Davit Aghmashenebeli Ave., Tbilisi", lat: 41.70572, lng: 44.8004 },
+  { id: "chavchavadze", city: "თბილისი", district: "ვაკე", address: "ი. ჭავჭავაძის გამზ. 16", place: "16 I. Chavchavadze Ave., Tbilisi", lat: 41.70899, lng: 44.77551 },
+  { id: "gamsakhurdia", city: "თბილისი", district: "საბურთალო", address: "კ. გამსახურდიას ქ. 6", place: "6 K. Gamsakhurdia St., Tbilisi", lat: 41.71505, lng: 44.77943 },
+  { id: "batumi", city: "ბათუმი", district: "რუსთაველი", address: "შ. ხიმშიაშვილის ქ. 1", place: "1 Sh. Khimshiashvili St., Batumi", lat: 41.64414, lng: 41.6188 },
+];
+
+/* Opening hours, Tbilisi time; day 0 is Sunday. The same at every center. */
+export const OPENING: Record<number, [string, string]> = {
+  1: ["10:00", "17:30"],
+  2: ["10:00", "17:30"],
+  3: ["10:00", "17:30"],
+  4: ["10:00", "17:30"],
+  5: ["10:00", "17:30"],
+  6: ["10:15", "12:15"],
+};
+
+export const directionsUrl = (c: Center) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Credo Bank, ${c.place}, Georgia`)}`;
+export const appleMapsUrl = (c: Center) => `https://maps.apple.com/?daddr=${c.lat},${c.lng}&q=${encodeURIComponent("Credo Bank")}`;

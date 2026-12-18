@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
-import { BusinessAccount, CenterContacts, Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
+import { BusinessAccount, Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
 import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
@@ -10,7 +10,7 @@ import Offers from "@/components/Expats/Offers";
 import { BANKER, OFFERS_HREF, ONBOARDING, PROMOTIONS, VIDEO_CALL_HREF } from "@/components/Expats/data";
 import RemoteService from "@/components/Emigrants/RemoteService";
 import BankerForm from "@/components/Emigrants/BankerForm";
-import Locations from "@/components/Locations/Locations";
+import Centers from "@/components/Expats/Centers";
 import Footer from "@/components/Footer/Footer";
 import theme from "@/components/Expats/Theme.module.css";
 
@@ -47,8 +47,7 @@ export default function ExpatsPage() {
         {/* 10 */}
         <TransfersExchange />
         {/* 11 */}
-        <Locations title="ექსპატ სერვის ცენტრები" />
-        <CenterContacts />
+        <Centers />
         {/* 12 */}
         <BankerForm
           title={BANKER.title}
