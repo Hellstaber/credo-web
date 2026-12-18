@@ -7,9 +7,9 @@ import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
 import TransfersExchange from "@/components/Expats/TransfersExchange";
 import Offers from "@/components/Expats/Offers";
-import { BANKER, OFFERS_HREF, PROMOTIONS } from "@/components/Expats/data";
+import { OFFERS_HREF, PROMOTIONS } from "@/components/Expats/data";
 import OpenAccount from "@/components/Expats/OpenAccount";
-import BankerForm from "@/components/Emigrants/BankerForm";
+import Booking from "@/components/Expats/booking/Booking";
 import Centers from "@/components/Expats/Centers";
 import Footer from "@/components/Footer/Footer";
 import theme from "@/components/Expats/Theme.module.css";
@@ -46,15 +46,7 @@ export default function ExpatsPage() {
         {/* 11 */}
         <Centers />
         {/* 12 */}
-        <BankerForm
-          title={BANKER.title}
-          description={BANKER.description}
-          topics={BANKER.topics}
-          consultationTopics={BANKER.consultationTopics}
-          countries={BANKER.countries}
-          withPersonalId={false}
-          defaultDial={BANKER.defaultDial}
-        />
+        <Booking />
       </main>
       <Footer />
     </div>

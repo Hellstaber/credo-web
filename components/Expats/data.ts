@@ -280,17 +280,6 @@ export const CONTACTS = [
   { title: "ცხელი ხაზი", detail: "+995 32 2 42 42 42", icon: "/images/emigrants/contact-phone.svg", href: "tel:+995322424242", tone: "secondary" },
 ] as const;
 
-/* 12 · Personal expat banker */
-export const BANKER = {
-  title: "პირადი ექსპატ ბანკირი",
-  description:
-    "ექსპატ ბანკირი გეხმარება ყველა საბანკო საკითხში — ანგარიშის გახსნიდან სესხის განაცხადამდე. მომსახურება ხელმისაწვდომია საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის.",
-  topics: ["ანგარიში და ბარათი", "სესხი და ბინოთეკა", "ბიზნეს ანგარიში", "ტარიფები", "საგადასახადო რეზიდენტობა"],
-  consultationTopics: ["ანგარიში და ბარათი", "სესხი", "ანაბარი", "Expat Package", "ბიზნეს ანგარიში", "სხვა"],
-  countries: ["საქართველო", "გერმანია", "აშშ", "გაერთიანებული სამეფო", "ისრაელი", "თურქეთი", "რუსეთი", "უკრაინა", "სხვა"],
-  defaultDial: "+995",
-};
-
 /* 11 · Expat service centers, for the list and the map (Credo-website's expats centers, variant A).
    Coordinates from OpenStreetMap; the Saburtalo one resolves only to the street, so its pin is
    approximate — directions search by address, which finds the branch itself. */
