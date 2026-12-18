@@ -335,13 +335,6 @@ html:has(.window[open]) {
   color: var(--ink);
 }
 
-.window .note {
-  margin: 16px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--sub);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .close:hover {
     background: var(--surface-hover);

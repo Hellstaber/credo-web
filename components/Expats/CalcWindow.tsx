@@ -127,7 +127,6 @@ function Loan({ product }: { product: LoanProduct }) {
           ["სულ დასაფარი", `${money(total, 2)} ${symbol}`, true],
         ]}
       />
-      <p className={w.note}>გაანგარიშება საილუსტრაციოა; ზუსტ პირობებს განაცხადის შემდეგ მიიღებ.</p>
     </>
   );
 }
@@ -154,7 +153,6 @@ function Deposit({ product }: { product: DepositProduct }) {
           ["ვადის ბოლოს მიიღებ", `${money(amount + interest, 2)} ${symbol}`, true],
         ]}
       />
-      <p className={w.note}>გაანგარიშება საილუსტრაციოა; ზუსტ პირობებს ანაბრის გახსნისას მიიღებ.</p>
     </>
   );
 }
