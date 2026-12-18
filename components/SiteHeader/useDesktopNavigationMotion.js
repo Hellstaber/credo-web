@@ -1,4 +1,3 @@
-// Ported from Credo-web-variants: components/useDesktopNavigationMotion.js (compact breakpoint matches the header burger).
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -6,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 const CLOSED = { value: '', visualValue: 'consumer', phase: 'closed', input: 'pointer' };
 
 /** Radix owns navigation/focus. This owns only the persistent desktop visual frame. */
-export function useDesktopNavigationMotion() {
+/** Phase lengths (ms) must match the CSS transitions they wait for; variants with slower CSS pass their own. */
+export function useDesktopNavigationMotion({ openMs = 200, switchMs = 500, closeMs = 180 } = {}) {
   const [state, setState] = useState(CLOSED);
   const current = useRef(CLOSED);
   const timer = useRef(null);
@@ -32,7 +32,7 @@ export function useDesktopNavigationMotion() {
     if (!instant) {
       timer.current = setTimeout(() => {
         publish({ ...current.current, phase: current.current.value ? 'open' : 'closed' });
-      }, value ? (opening ? 200 : 500) : 180);
+      }, value ? (opening ? openMs : switchMs) : closeMs);
     }
   };
   const close = () => changeValue('');
@@ -67,7 +67,7 @@ export function useDesktopNavigationMotion() {
     return () => { document.documentElement.style.overflow = previous; };
   }, [presented]);
   useEffect(() => {
-    const compact = window.matchMedia('(max-width:1279px)');
+    const compact = window.matchMedia('(max-width:1199px)');
     const closeOnCompact = () => {
       if (!compact.matches) return;
       clearTimeout(timer.current);
