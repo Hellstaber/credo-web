@@ -1,8 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { DEPOSITS, type DepositProduct } from "./data";
-import { Calculator } from "./ProductCalculator";
+import { Fragment, useState, type ReactNode } from "react";
+import { DEPOSITS } from "./data";
+import CalcWindow, { type CalcTarget } from "./CalcWindow";
 import x from "./Sections.module.css";
 
 /* "**…**" in a checklist line is set in bold */
@@ -48,12 +48,7 @@ const TONES = { positive: x.tonePositive, primary: x.tonePrimary, secondary: x.t
 /* 8 · Deposits: three columns split by rules — tile, name, who it's for, a checklist, "გამოთვალე" and
    "გაიგე მეტი". "გამოთვალე" opens the calculator under the row with that deposit selected. */
 export default function DepositColumns() {
-  const [open, setOpen] = useState<DepositProduct | null>(null);
-  const calcRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (open) calcRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [open]);
+  const [open, setOpen] = useState<(CalcTarget & { at: number }) | null>(null);
 
   return (
     <section id="deposits" className={x.section} aria-labelledby="deposit-title">
@@ -93,9 +88,8 @@ export default function DepositColumns() {
               <button
                 type="button"
                 className={x.calcBtn}
-                aria-expanded={open?.id === deposit.id}
-                aria-controls="deposit-calculator"
-                onClick={() => setOpen(open?.id === deposit.id ? null : deposit)}
+                aria-haspopup="dialog"
+                onClick={() => setOpen({ kind: "deposit", product: deposit, at: Date.now() })}
               >
                 გამოთვალე
               </button>
@@ -107,18 +101,7 @@ export default function DepositColumns() {
         ))}
       </div>
 
-      {open && (
-        <div ref={calcRef} id="deposit-calculator" className={x.depositCalc} role="region" aria-label={`${open.title} — კალკულატორი`}>
-          <div className={x.depositCalcHead}>
-            <h3 className={x.subTitle}>{open.title} — რამდენს მიიღებ</h3>
-            <button type="button" className={x.depositClose} onClick={() => setOpen(null)} aria-label="კალკულატორის დახურვა">
-              <img src="/icons/close.svg" width={20} height={20} alt="" />
-            </button>
-          </div>
-          <Calculator key={open.id} kind="deposit" product={open} />
-          <p className={x.note}>გაანგარიშება საილუსტრაციოა; ზუსტ პირობებს ანაბრის გახსნისას მიიღებ.</p>
-        </div>
-      )}
+      <CalcWindow target={open} onClose={() => setOpen(null)} />
     </section>
   );
 }

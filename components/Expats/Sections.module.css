@@ -136,28 +136,7 @@
   color: #fff;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.chip {
-  padding: 6px 14px;
-  border: 1px solid var(--alpha-16);
-  border-radius: 32px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.chipOn {
-  border-color: var(--secondary-500);
-  background: var(--secondary-500);
-  color: #fff;
-}
-
-.segment:focus-visible,
-.chip:focus-visible {
+.segment:focus-visible {
   outline: 2px solid var(--secondary-500);
   outline-offset: 2px;
 }
@@ -456,72 +435,6 @@
   line-height: 16px;
 }
 
-/* Always-open calculator: sliders on the left, the result on the right */
-.pickCalc {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
-  gap: 32px;
-  align-items: center;
-}
-
-.calcInputs {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.slider {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-}
-
-.slider > span:first-child {
-  display: flex;
-  justify-content: space-between;
-  color: var(--alpha-700);
-}
-
-.slider strong {
-  color: var(--grayscale-900);
-  font-size: 18px;
-}
-
-.slider input {
-  width: 100%;
-  accent-color: var(--secondary-500);
-}
-
-.pickResult {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px;
-  border-radius: 20px;
-  background: var(--background-additional);
-  color: var(--alpha-700);
-  font-size: 14px;
-}
-
-.pickResult strong {
-  color: var(--secondary-500);
-  font-size: 30px;
-  line-height: 36px;
-}
-
-.pickResultNote {
-  color: var(--alpha-600);
-  font-size: 13px;
-}
-
-
-.note {
-  margin: -8px 0 0;
-  color: var(--alpha-600);
-  font-size: 12px;
-}
-
 /* ---------- 8 · Deposits: three columns split by rules ---------- */
 
 .depositCols {
@@ -682,11 +595,6 @@
   transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.calcBtn[aria-expanded="true"] {
-  background: var(--secondary-500);
-  color: #fff;
-}
-
 .calcBtn:active {
   transform: scale(0.97);
 }
@@ -710,7 +618,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .calcBtn[aria-expanded="false"]:hover {
+  .calcBtn:hover {
     background: #e3edf1;
   }
 
@@ -718,35 +626,6 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-}
-
-.depositCalc {
-  margin-top: 40px;
-  padding: 32px;
-  border-radius: 28px;
-  background: var(--alpha-4);
-  scroll-margin: 24px;
-}
-
-.depositCalcHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.depositClose {
-  display: flex;
-  padding: 8px;
-  border-radius: 50%;
-}
-
-.depositClose:hover {
-  background: var(--alpha-8);
-}
-
-.depositCalc .note {
-  margin-top: 16px;
 }
 
 /* ---------- 9 · Mycredo banner ---------- */
@@ -1095,8 +974,6 @@
     padding: 28px 24px;
   }
 
-
-
   .loanCards {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0;
@@ -1129,7 +1006,6 @@
   .depositText {
     min-height: 0;
   }
-
 
   .mycredo {
     padding: 32px 24px 0;
@@ -1174,17 +1050,8 @@
     display: none;
   }
 
-  .depositCalc {
-    padding: 20px;
-  }
-
   .loanCard {
     padding: 20px;
-  }
-
-  .pickCalc {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
   }
 
 }
