@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import { ExpatsHero } from "@/components/Expats/Expats";
-import { BusinessAccount, Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
+import { Community, DownloadMycredo, ProductsServices } from "@/components/Expats/Sections";
 import Packages from "@/components/Expats/Packages";
 import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
 import TransfersExchange from "@/components/Expats/TransfersExchange";
 import Offers from "@/components/Expats/Offers";
-import { BANKER, OFFERS_HREF, ONBOARDING, PROMOTIONS, VIDEO_CALL_HREF } from "@/components/Expats/data";
-import RemoteService from "@/components/Emigrants/RemoteService";
+import { BANKER, OFFERS_HREF, PROMOTIONS } from "@/components/Expats/data";
+import OpenAccount from "@/components/Expats/OpenAccount";
 import BankerForm from "@/components/Emigrants/BankerForm";
 import Centers from "@/components/Expats/Centers";
 import Footer from "@/components/Footer/Footer";
@@ -28,10 +28,8 @@ export default function ExpatsPage() {
         {/* 1 · the lens hero with the wireframe's campaign strip */}
         <ExpatsHero />
         {/* 2 */}
-        <RemoteService id="onboarding" content={{ ...ONBOARDING, primaryHref: VIDEO_CALL_HREF }} toggleInHead />
+        <OpenAccount />
         <Community />
-        {/* 3 */}
-        <BusinessAccount />
         {/* 4 */}
         <Packages />
         {/* 5 */}

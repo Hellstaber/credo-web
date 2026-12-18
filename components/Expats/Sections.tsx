@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Button from "@/components/Button/Button";
 import StoreButtons from "@/components/StoreButtons/StoreButtons";
-import { caps } from "@/lib/caps";
-import { BUSINESS, COMMUNITY, MYCREDO, PRODUCTS, SERVICES, SERVICES_HREF } from "./data";
+import { COMMUNITY, MYCREDO, PRODUCTS, SERVICES, SERVICES_HREF } from "./data";
 import x from "./Sections.module.css";
 import l from "./ProductsList.module.css";
 import ProductIcon from "./ProductIcon";
@@ -39,59 +37,6 @@ export function Community() {
             </div>
           </article>
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* 3 · Business account opening, its own block under onboarding */
-export function BusinessAccount() {
-  return (
-    <section id="business" className={x.section} aria-labelledby="business-title">
-      <div className={x.business}>
-        <div className={x.businessHead}>
-          <h2 id="business-title" className={x.title}>
-            ბიზნეს ანგარიშის გახსნა
-          </h2>
-          <p className={x.lead}>გახსენი იურიდიული პირის ანგარიში საქართველოში დარეგისტრირებული კომპანიისთვის.</p>
-          <Button href={BUSINESS.href} variant="secondary" size="medium" aria-label="დაიწყე გახსნა">
-            {caps("დაიწყე გახსნა")}
-          </Button>
-        </div>
-        <div className={x.businessCol}>
-          <h3 className={x.subTitle}>ვის შეუძლია</h3>
-          <ul className={x.checks}>
-            {BUSINESS.who.map((item) => (
-              <li key={item}>
-                <img src="/icons/check.svg" width={20} height={20} alt="" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <h3 className={x.subTitle}>საჭირო დოკუმენტები</h3>
-          <ul className={x.checks}>
-            {BUSINESS.documents.map((item) => (
-              <li key={item}>
-                <img src="/icons/check.svg" width={20} height={20} alt="" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={x.businessCol}>
-          <h3 className={x.subTitle}>ეტაპები და ვადები</h3>
-          <ol className={x.timeline}>
-            {BUSINESS.steps.map((step, index) => (
-              <li key={step.title}>
-                <span className={x.timelineNumber}>{index + 1}</span>
-                <span>
-                  <strong>{step.title}</strong>
-                  <em>{step.time}</em>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
       </div>
     </section>
   );
