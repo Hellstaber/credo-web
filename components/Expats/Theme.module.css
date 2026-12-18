@@ -1,0 +1,167 @@
+/* The expats page in Credo-website's /expats design language (github.com/Tazolomtadze1992/Credo-website,
+   app/expats/sections/sections.module.css and app/globals.css). Only the look changes: the page's own
+   sections and words stay. Our components draw from the global tokens, so most of the work is giving those
+   tokens the reference's values on this page; the rest is its type scale, buttons and card treatment. */
+
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.theme {
+  /* reference palette: ink, grey that supports, a faint grey, a line, the mist surface */
+  --ink: #223946;
+  --sub: #71808a;
+  --faint: #a3b1b9;
+  --line: rgb(0 0 0 / 0.07);
+  --mist: #f3f8fa;
+  --exp-blue: #006393;
+  --exp-coral: #d94828;
+  --blue: oklch(0.508 0.092 232.09);
+  --blue-50: oklch(0.955 0.009 232.09);
+  --blue-100: oklch(0.92 0.018 232.09);
+  --blue-600: oklch(0.45 0.084 232.09);
+  --coral: oklch(0.692 0.192 29.5);
+  --coral-50: oklch(0.965 0.016 29.5);
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --shadow-border: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04);
+  --shadow-border-hover: 0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px -1px oklch(0 0 0 / 0.08), 0 2px 4px 0 oklch(0 0 0 / 0.06);
+
+  /* Inter for Latin letters and numbers, Noto Sans Georgian for Georgian, as in the reference */
+  --font-family: Inter, "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
+
+  /* our tokens, given the reference's values */
+  --grayscale-900: var(--ink);
+  --grayscale-800: var(--ink);
+  --text-96: var(--ink);
+  --alpha-900: var(--ink);
+  --grayscale-600: var(--sub);
+  --alpha-700: var(--sub);
+  --alpha-64: var(--sub);
+  --alpha-600: var(--sub);
+  --alpha-400: var(--faint);
+  --alpha-300: var(--faint);
+  --alpha-4: var(--mist);
+  --alpha-8: var(--line);
+  --alpha-16: rgb(0 0 0 / 0.12);
+  --alpha-200: rgb(0 0 0 / 0.12);
+  --background-main: var(--mist);
+  --secondary-50: var(--blue-50);
+  --secondary-500: var(--blue);
+  --primary-500: var(--coral);
+  --background-secondary: var(--blue-50);
+  --background-primary: var(--coral-50);
+  --gradient-1: linear-gradient(110deg, oklch(0.587 0.19 30), oklch(0.57 0.1 14));
+
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-family);
+  font-feature-settings: "cv11";
+}
+
+.theme :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+/* Type: the page's h1, a section's title, a card's title, the text under a title */
+.theme main h1 {
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.theme main h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.theme main h3 {
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.theme main :is(h2 + p, h2 ~ p) {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--sub);
+}
+
+.theme main :is(strong, b) {
+  font-weight: 600;
+}
+
+/* Buttons: pill, 44 tall, 14/600, the reference's coral fill and blue-50 secondary */
+.theme main a[class*="button"],
+.theme main button[class*="button"] {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.theme main :is(a, button)[class*="button"]:active {
+  transform: scale(0.97);
+}
+
+.theme main :is(a, button)[class*="secondary"][class*="button"] {
+  background-color: var(--blue-50);
+  color: var(--blue);
+}
+
+/* Cards: white parts on the page get the reference's fine ring and lift instead of a drawn border */
+.theme main [class*="formCard"],
+.theme main [class*="loanCard"],
+.theme main [class*="productCard"] {
+  box-shadow: var(--shadow-border);
+}
+
+/* Links that read as an action are blue in the reference (--color-link), coral only for buttons:
+   the text and its arrow turn blue, 14/600, and the arrow moves on hover */
+.theme main a:has(> img[src$="arrow-right-primary.svg"]):not([class*="button"]),
+.theme main a[class*="textLink"] {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.theme main a:not([class*="button"]) > img[src$="arrow-right-primary.svg"] {
+  content: url("/icons/arrow-right-secondary.svg");
+  transition: translate 300ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme main :is(a, button)[class*="primary"][class*="button"]:hover {
+    filter: brightness(0.94);
+  }
+
+  .theme main :is(a, button)[class*="secondary"][class*="button"]:hover {
+    background-color: var(--blue-100);
+    color: var(--blue-600);
+  }
+
+  .theme main a:not([class*="button"]):hover > img[src$="arrow-right-primary.svg"] {
+    transform: none;
+    translate: 4px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .theme main h2 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme main :is(a, button)[class*="button"],
+  .theme main a > img[src$="arrow-right-primary.svg"] {
+    transition: none;
+  }
+}

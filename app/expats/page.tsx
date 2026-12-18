@@ -12,6 +12,7 @@ import RemoteService from "@/components/Emigrants/RemoteService";
 import BankerForm from "@/components/Emigrants/BankerForm";
 import Locations from "@/components/Locations/Locations";
 import Footer from "@/components/Footer/Footer";
+import theme from "@/components/Expats/Theme.module.css";
 
 export const metadata: Metadata = {
   title: "კრედო ექსპატებისთვის — კრედო ბანკი",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 /* Section order follows the "სეგმენტების ჯორნი — ტაბებით" wireframe, ექსპატები tab, level 1 */
 export default function ExpatsPage() {
   return (
-    <>
+    <div className={theme.theme}>
       <Header />
       <main>
         {/* 1 · the lens hero with the wireframe's campaign strip */}
@@ -60,6 +61,6 @@ export default function ExpatsPage() {
         />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
