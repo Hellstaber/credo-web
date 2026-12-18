@@ -134,12 +134,6 @@
   transition: color 150ms ease;
 }
 
-.all {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     --color-urgent: oklch(0.51 0.152 29.5);

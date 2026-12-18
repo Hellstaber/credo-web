@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Button from "@/components/Button/Button";
 import type { ExpatOffer } from "./data";
 import DaysLeft from "./DaysLeft";
 import x from "./Sections.module.css";
@@ -51,11 +50,6 @@ export default function Offers({ offers, id, allHref }: { offers: ExpatOffer[]; 
             );
           })}
         </ul>
-      </div>
-      <div className={c.all}>
-        <Button href={allHref} size="medium" aria-label="ყველა შეთავაზება">
-          ᲧᲕᲔᲚᲐ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ
-        </Button>
       </div>
     </section>
   );
