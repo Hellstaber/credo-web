@@ -1,7 +1,7 @@
 .skip-link{z-index:80}
 .site-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Source: Stripe's current shared-frame navigation, captured at 1440 and 1280px. */
-.site-header{--page-width:1230px;height:104px;position:relative;z-index:30;--nav-font:var(--font-family);--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0;--nav-mist:#f5f9fa;--nav-ease:cubic-bezier(.45,.05,.55,.95);font-family:var(--nav-font);font-size:14px;font-weight:400;font-synthesis:none;color:var(--nav-ink)}
+.site-header{--page-width:1230px;height:104px;position:sticky;top:0;z-index:30;background:#fff;--nav-font:var(--font-family);--nav-blue:#1e6e91;--nav-ink:#193746;--nav-muted:#617580;--nav-line:#e5edf0;--nav-mist:#f5f9fa;--nav-ease:cubic-bezier(.45,.05,.55,.95);font-family:var(--nav-font);font-size:14px;font-weight:400;font-synthesis:none;color:var(--nav-ink)}
 .site-header-layout{max-width:calc(var(--page-width) + 68px);margin-inline:auto;padding:6px 18px}
 .site-nav-frame{position:relative;min-width:0;border-radius:6px;transition:background-color 100ms ease,box-shadow 300ms var(--nav-ease)}
 .site-nav-frame[data-open=true]{background:#fff;border-radius:6px 6px 0 0;box-shadow:0 30px 60px -50px #0000001a,0 30px 60px -10px #23455940}
@@ -172,3 +172,6 @@
 @keyframes site-fade-in{from{opacity:0}to{opacity:1}}
 
 .site-group-heading-link{position:relative;z-index:1;display:flex;align-items:center;min-height:40px;margin-block:-12px;border-radius:2px;cursor:pointer}
+/* The header stays at the top while the page scrolls, so a jump to a section stops under it (124 high with its blue bar, 76 below 1200) */
+html:has(.site-header){scroll-padding-top:148px}
+@media(max-width:1199px){html:has(.site-header){scroll-padding-top:100px}}

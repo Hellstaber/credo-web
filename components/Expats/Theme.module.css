@@ -173,7 +173,8 @@
 
 .theme main > section:not(:first-child) {
   padding-top: var(--section-gap);
-  scroll-margin-top: calc(40px - var(--section-gap));
+  /* a jump to a section stops at its content, under the sticky header (scroll-padding in SiteHeader/navigation.css) */
+  scroll-margin-top: calc(-1 * var(--section-gap));
 }
 
 @media (max-width: 640px) {
