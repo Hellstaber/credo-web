@@ -6,8 +6,8 @@ import Packages from "@/components/Expats/Packages";
 import LoanCards from "@/components/Expats/LoanCards";
 import DepositColumns from "@/components/Expats/DepositColumns";
 import TransfersExchange from "@/components/Expats/TransfersExchange";
+import Offers from "@/components/Expats/Offers";
 import { BANKER, OFFERS_HREF, ONBOARDING, PROMOTIONS, VIDEO_CALL_HREF } from "@/components/Expats/data";
-import { SegmentOffers } from "@/components/Emigrants/Emigrants";
 import RemoteService from "@/components/Emigrants/RemoteService";
 import BankerForm from "@/components/Emigrants/BankerForm";
 import Locations from "@/components/Locations/Locations";
@@ -35,7 +35,7 @@ export default function ExpatsPage() {
         {/* 4 */}
         <Packages />
         {/* 5 */}
-        <SegmentOffers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
+        <Offers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
         {/* 6 */}
         <ProductsServices />
         {/* 7 */}
