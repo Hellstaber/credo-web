@@ -1,28 +1,5 @@
-/* The deposits pages, in the expats page's language: its hero, columns, calculator window and app banner are reused from
+/* The deposits pages, in the expats page's language: its columns, calculator window and app banner are reused from
    components/Expats; only what differs is here. */
-
-/* ---------- 1 · Hero: the photo fills the lens (--r, --x and --y come from .lensField) ---------- */
-
-.lensPhoto {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  width: calc(var(--r) * 2);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-
-/* The person sits a little right of the photo's middle */
-.photo {
-  object-fit: cover;
-  object-position: 62% 50%;
-}
-
-.heroTitle.heroTitle {
-  margin-top: 0;
-}
 
 /* ---------- 2 · Deposit types ---------- */
 

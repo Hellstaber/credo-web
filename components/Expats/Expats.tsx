@@ -46,7 +46,7 @@ function TransferLogo({ assets, className }: LogoProps) {
 }
 
 /* The exchange arrows of the EXP logo; the SVG box is centred on the carpet, so it turns in place */
-export function Arrows({ className }: { className: string }) {
+function Arrows({ className }: { className: string }) {
   return (
     <svg className={className} viewBox={ICON_VIEWBOX} aria-hidden="true">
       <path fill={CORAL} d={ARROW_CORAL} />
