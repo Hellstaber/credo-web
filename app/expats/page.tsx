@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "სპეციალური პირობები და ექსპატ სერვისცენტრები საქართველოში მცხოვრები უცხოელებისთვის.",
 };
 
-/* Section order follows the "სეგმენტების ჯორნი — ტაბებით" wireframe, ექსპატები tab, level 1 */
+/* Section order follows the "სეგმენტების ჯორნი — ტაბებით" wireframe, ექსპატები tab, level 1, but the offers come before the packages */
 export default function ExpatsPage() {
   return (
     <div className={theme.theme}>
@@ -29,10 +29,10 @@ export default function ExpatsPage() {
         <ExpatsHero />
         {/* 2 */}
         <OpenAccount />
+        {/* 5, moved above 4 */}
+        <Offers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
         {/* 4 */}
         <Packages />
-        {/* 5 */}
-        <Offers id="offers" offers={PROMOTIONS} allHref={OFFERS_HREF} />
         {/* 6 */}
         <ProductsServices />
         {/* 7 and 8 */}
