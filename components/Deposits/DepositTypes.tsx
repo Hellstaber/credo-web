@@ -1,10 +1,11 @@
 import ProductColumn from "@/components/Expats/ProductColumn";
 import l from "@/components/Expats/LoansDeposits.module.css";
 import x from "@/components/Expats/Sections.module.css";
+import DepositRows from "./DepositRows";
 import { ALL_DEPOSITS_HREF, DEPOSITS, MYCREDO_HREF } from "./data";
 import styles from "./Deposits.module.css";
 
-/* The deposits in the expats page's columns: the first three with a link to the rest, or (`all`) every one of them
+/* The deposits in the expats page's columns: the first three, then the rest one to a row, or (`all`) every one of them in columns
    under the page's own h1. "გამოთვალე" opens the calculator on /deposits with that deposit picked. */
 export default function DepositTypes({ all = false }: { all?: boolean }) {
   const Title = all ? "h1" : "h2";
@@ -36,6 +37,7 @@ export default function DepositTypes({ all = false }: { all?: boolean }) {
           </ProductColumn>
         ))}
       </div>
+      {!all && <DepositRows items={DEPOSITS.slice(3)} />}
     </section>
   );
 }

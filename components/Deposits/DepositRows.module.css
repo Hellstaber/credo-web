@@ -1,0 +1,134 @@
+.rows {
+  display: grid;
+  gap: 72px;
+  margin-top: 96px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 64px;
+}
+
+.row[data-tone="primary"] {
+  --tone: var(--coral);
+  --tone-soft: var(--coral-50);
+}
+
+.row[data-tone="secondary"] {
+  --tone: var(--blue);
+  --tone-soft: var(--blue-50);
+}
+
+.row[data-tone="positive"] {
+  --tone: var(--positive-700);
+  --tone-soft: #eef7ed;
+}
+
+.name {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.text {
+  max-width: 440px;
+  margin: 0 0 24px;
+  color: var(--sub);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.points {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 28px;
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* A link here, as tall as the button beside it */
+.calc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--tone-soft);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 480 / 300;
+}
+
+@media (max-width: 1024px) {
+  .row {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rows {
+    gap: 56px;
+    margin-top: 56px;
+  }
+
+  /* The picture comes first, so each one opens its deposit */
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .media {
+    order: -1;
+    border-radius: 20px;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .points li {
+    line-height: 24px;
+  }
+
+  .check {
+    width: 24px;
+    height: 24px;
+  }
+}
