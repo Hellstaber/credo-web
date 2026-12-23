@@ -76,7 +76,7 @@ export const PROMOTIONS: ExpatOffer[] = [
   {
     title: "ავტო სესხი E-Motions-ში მანქანის შესაძენად!",
     image: `${IMG}/offer-auto.png`,
-    end: "2026-12-20",
+    end: "2027-01-31",
     href: "#loans",
   },
   {
