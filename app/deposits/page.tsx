@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import DepositsHero from "@/components/Deposits/DepositsHero";
 import DepositTypes from "@/components/Deposits/DepositTypes";
-import { CALCULATOR_PRODUCTS, FAQ } from "@/components/Deposits/data";
-import Calculator from "@/components/Calculator/Calculator";
-import MobileBank from "@/components/MobileBank/MobileBank";
-import Faq from "@/components/Loans/Faq";
+import DepositCalculator from "@/components/Deposits/DepositCalculator";
+import DepositFaq from "@/components/Deposits/DepositFaq";
+import { DownloadMycredo } from "@/components/Expats/Sections";
 import Footer from "@/components/Footer/Footer";
 import theme from "@/components/Expats/Theme.module.css";
 import styles from "@/components/Deposits/Deposits.module.css";
@@ -19,14 +18,12 @@ export default function DepositsPage() {
   return (
     <div className={theme.theme}>
       <Header />
-      <main>
+      <main className={styles.page}>
         <DepositsHero />
         <DepositTypes />
-        <Calculator modes={["deposit"]} products={{ deposit: CALCULATOR_PRODUCTS }} />
-        <div className={styles.app}>
-          <MobileBank />
-        </div>
-        <Faq items={FAQ} initiallyOpen={0} />
+        <DepositCalculator />
+        <DownloadMycredo text="გახსენი ანაბარი და მართე დანაზოგი ერთ აპში." />
+        <DepositFaq />
       </main>
       <Footer />
     </div>

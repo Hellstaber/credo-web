@@ -1,56 +1,27 @@
-/* ---------- 1 · Hero ---------- */
+/* The deposits pages, in the expats page's language: its hero, columns, calculator window and app banner are reused from
+   components/Expats; only what differs is here. */
 
-.heroWrap {
-  padding-top: 40px;
-}
+/* ---------- 1 · Hero: the photo fills the lens (--r, --x and --y come from .lensField) ---------- */
 
-.hero {
-  padding: 48px var(--page-inline-padding);
-  border-radius: 16px;
-  background: var(--alpha-4);
-}
-
-.heroRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-  align-items: center;
-  gap: 48px;
-}
-
-.heroCopy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.heroTitle {
-  margin: 0 0 16px;
-  color: var(--ink);
-  font-size: 48px;
-  line-height: 1.15;
-}
-
-.heroText {
-  max-width: 440px;
-  margin: 0 0 32px;
-  color: var(--sub);
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.heroCta {
-  padding-inline: 28px;
-}
-
-.heroMedia {
-  position: relative;
-  aspect-ratio: 8 / 5;
+.lensPhoto {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 50%;
+  translate: -50% -50%;
 }
 
-.heroImage {
+/* The person sits a little right of the photo's middle */
+.photo {
   object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.heroTitle.heroTitle {
+  margin-top: 0;
 }
 
 /* ---------- 2 · Deposit types ---------- */
@@ -86,31 +57,174 @@
   align-items: center;
 }
 
-/* ---------- 4 · The app block's grey band starts after the gap, not inside it ---------- */
+/* ---------- 3 · Calculator: one card, the answer on a gray half ---------- */
 
-.app {
-  margin-top: var(--section-gap);
+.calc {
+  /* the calculator window's own values */
+  --surface: oklch(0.97 0.002 232);
+  --edge-hover: oklch(0.86 0.002 232);
+  --edge-focus: oklch(0.64 0.002 232);
+  --glide: var(--ease);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-border);
 }
 
-.app > section {
+.ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0 48px 0 16px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  right: 16px;
+  color: var(--sub);
+  pointer-events: none;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.hint[data-error] {
+  color: var(--exp-coral);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.result > :first-child {
   margin-top: 0;
 }
 
-/* Room before the footer on the list page */
-.list {
-  padding-bottom: 96px;
+.open {
+  align-self: flex-start;
+  min-width: 200px;
+  margin-top: 28px;
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---------- 5 · Questions ---------- */
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px 48px;
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item summary:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.item svg {
+  flex: none;
+  color: var(--secondary-500);
+}
+
+/* The plus turns into a minus */
+.upright {
+  transform-origin: center;
+  transition: scale 200ms var(--ease);
+}
+
+.item[open] .upright {
+  scale: 1 0;
+}
+
+.item p {
+  max-width: 640px;
+  margin: 0;
+  padding: 0 44px 24px 0;
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item summary:hover {
+    color: var(--secondary-500);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upright {
+    transition: none;
+  }
+}
+
+/* Room before the footer */
+.page {
+  padding-bottom: 120px;
 }
 
 @media (max-width: 1024px) {
-  .heroRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-
-  .heroTitle {
-    font-size: 36px;
-  }
-
   .grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
@@ -119,26 +233,30 @@
   .grid.grid > * {
     padding-inline: 0;
   }
+
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
-  .heroWrap {
-    padding-top: 16px;
-  }
-
-  .hero {
-    padding-block: 32px;
-  }
-
-  .heroRow {
+  .calc {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroTitle {
-    font-size: 32px;
+  .ask {
+    padding: 20px 12px 24px;
   }
 
-  .list {
-    padding-bottom: 56px;
+  .result {
+    padding: 24px 20px;
+  }
+
+  .open {
+    align-self: stretch;
+  }
+
+  .page {
+    padding-bottom: 72px;
   }
 }

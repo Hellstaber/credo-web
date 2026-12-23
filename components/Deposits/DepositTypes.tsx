@@ -25,7 +25,7 @@ export default function DepositTypes({ all = false }: { all?: boolean }) {
         {(all ? DEPOSITS : DEPOSITS.slice(0, 3)).map((item) => (
           <ProductColumn key={item.id} item={item}>
             {item.calc ? (
-              <a className={`${l.calcBtn} ${styles.pill}`} href={`${all ? "/deposits" : ""}#calculator/deposit/${item.id}`} aria-label={`გამოთვალე - ${item.title}`}>
+              <a className={`${l.calcBtn} ${styles.pill}`} href={`${all ? "/deposits" : ""}#calculator/${item.id}`} aria-label={`გამოთვალე - ${item.title}`}>
                 გამოთვალე
               </a>
             ) : (

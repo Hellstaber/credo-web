@@ -14,7 +14,7 @@ export default function AllDepositsPage() {
   return (
     <div className={theme.theme}>
       <Header />
-      <main className={styles.list}>
+      <main className={styles.page}>
         <DepositTypes all />
       </main>
       <Footer />

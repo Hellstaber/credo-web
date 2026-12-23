@@ -54,7 +54,7 @@ export function ProductsServices() {
 }
 
 /* 9 · Download Mycredo: grey banner, QR on desktop only, phone photo on the right */
-export function DownloadMycredo() {
+export function DownloadMycredo({ text = MYCREDO.text }: { text?: string }) {
   return (
     <section id="mycredo" className={x.section} aria-labelledby="mycredo-title">
       <div className={x.mycredo}>
@@ -62,7 +62,7 @@ export function DownloadMycredo() {
           <h2 id="mycredo-title" className={x.title}>
             {MYCREDO.title}
           </h2>
-          <p className={x.lead}>{MYCREDO.text}</p>
+          <p className={x.lead}>{text}</p>
           <div className={x.mycredoGet}>
             <div className={x.qr}>
               <img src="/icons/qr-code.svg" width={88} height={88} alt="QR კოდი აპლიკაციის ჩამოსატვირთად" />

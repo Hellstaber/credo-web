@@ -2,7 +2,6 @@
 // Conditions and rates are the ones published on credobank.ge on 23.12.2026 (GEL, nominal, opened from Mycredo;
 // the rate tables there are pictures). They change: check them against the product pages before release.
 
-import type { CalculatorProduct } from "@/components/Calculator/Calculator";
 import type { ProductColumnItem } from "@/components/Expats/ProductColumn";
 
 const SITE = "https://credobank.ge";
@@ -10,8 +9,14 @@ export const MYCREDO_HREF = "https://onelink.to/mycredo";
 export const ALL_DEPOSITS_HREF = "/deposits/all";
 
 export type Deposit = ProductColumnItem & {
-  /** Its entry in the calculator; the money box has no rate of its own */
-  calc?: Omit<CalculatorProduct, "id" | "label" | "href">;
+  /** For the calculator; the money box has no rate of its own */
+  calc?: {
+    min: number;
+    /** Annual rate by term in months */
+    rates: Record<number, number>;
+    /** Interest is added every month; the others pay it once, at the end of the term */
+    monthly?: boolean;
+  };
 };
 
 export const DEPOSITS: Deposit[] = [
@@ -27,7 +32,7 @@ export const DEPOSITS: Deposit[] = [
       "სარგებელი **ყოველთვიურად ან ვადის ბოლოს**",
     ],
     tone: "positive",
-    calc: { rate: 0.106, min: 100, max: Infinity, rateByTerm: { 3: 0.0935, 6: 0.097, 9: 0.0975, 12: 0.1005, 18: 0.102, 24: 0.106 } },
+    calc: { min: 100, rates: { 3: 0.0935, 6: 0.097, 12: 0.1005, 18: 0.102, 24: 0.106 } },
   },
   {
     id: "growth",
@@ -41,7 +46,7 @@ export const DEPOSITS: Deposit[] = [
       "სარგებელი **ვადის ბოლოს**",
     ],
     tone: "primary",
-    calc: { rate: 0.1055, min: 10, max: Infinity, rateByTerm: { 3: 0.093, 6: 0.0965, 9: 0.097, 12: 0.1, 18: 0.1015, 24: 0.1055 } },
+    calc: { min: 10, rates: { 3: 0.093, 6: 0.0965, 12: 0.1, 18: 0.1015, 24: 0.1055 } },
   },
   {
     id: "demand",
@@ -55,8 +60,7 @@ export const DEPOSITS: Deposit[] = [
       "თანხის დამატება და გატანა **ნებისმიერ დროს**",
     ],
     tone: "secondary",
-    // Interest is added every month, so it compounds
-    calc: { rate: 0.075, min: 10, max: Infinity, terms: [3, 6, 12, 24] },
+    calc: { min: 10, rates: { 3: 0.075, 6: 0.075, 12: 0.075, 24: 0.075 }, monthly: true },
   },
   {
     id: "child",
@@ -70,7 +74,7 @@ export const DEPOSITS: Deposit[] = [
       "სრული სარგებელი **ყოველ შესრულებულ წელზე**",
     ],
     tone: "primary",
-    calc: { rate: 0.1115, min: 50, max: Infinity, rateByTerm: { 24: 0.1115, 36: 0.1115, 60: 0.1115, 120: 0.1115 } },
+    calc: { min: 50, rates: { 24: 0.1115, 36: 0.1115, 60: 0.1115, 120: 0.1115 } },
   },
   {
     id: "certificate",
@@ -84,7 +88,7 @@ export const DEPOSITS: Deposit[] = [
       "სხვა პირზე გასხვისება **ნებისმიერ დროს**",
     ],
     tone: "secondary",
-    calc: { rate: 0.1105, min: 1000, max: Infinity, rateByTerm: { 12: 0.1025, 24: 0.1105 } },
+    calc: { min: 1000, rates: { 12: 0.1025, 24: 0.1105 } },
   },
   {
     id: "green",
@@ -98,7 +102,7 @@ export const DEPOSITS: Deposit[] = [
       "სარგებლის ნაწილი **გარემოსდაცვით პროექტებს** ხმარდება",
     ],
     tone: "positive",
-    calc: { rate: 0.0975, min: 1000, max: Infinity, rateByTerm: { 12: 0.0975 } },
+    calc: { min: 1000, rates: { 12: 0.0975 } },
   },
   {
     id: "piggy",
@@ -114,10 +118,6 @@ export const DEPOSITS: Deposit[] = [
     tone: "primary",
   },
 ];
-
-export const CALCULATOR_PRODUCTS: CalculatorProduct[] = DEPOSITS.flatMap(({ id, title, href, calc }) =>
-  calc ? [{ id, label: title, href, ...calc }] : [],
-);
 
 /* From the questions on the bank's own deposit pages, shortened */
 export const FAQ = [

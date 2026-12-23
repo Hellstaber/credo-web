@@ -18,10 +18,6 @@ export type CalculatorProduct = {
   max?: number;
   /** Terms in months */
   terms?: number[];
-  /** Deposits paid out once, at the end: the annual rate of each term. The interest is then simple, not compounded */
-  rateByTerm?: Record<number, number>;
-  /** Where the button under the result leads */
-  href?: string;
 };
 
 const MIN_AMOUNT = 1500;
@@ -76,7 +72,7 @@ const formatMoney = (value: number, decimals = 2) =>
 const limitsOf = (p: CalculatorProduct) => ({
   min: p.min ?? MIN_AMOUNT,
   max: p.max ?? MAX_AMOUNT,
-  terms: p.terms ?? (p.rateByTerm ? Object.keys(p.rateByTerm).map(Number) : TERMS),
+  terms: p.terms ?? TERMS,
 });
 
 const defaultTerm = (terms: number[]) => (terms.includes(24) ? 24 : terms[Math.min(1, terms.length - 1)]);
@@ -137,10 +133,9 @@ export default function Calculator({
   const amount = Number(amountInput);
   const valid = mode === "exchange" ? amount > 0 : amount >= min && amount <= max;
 
-  const rate = product.rateByTerm?.[term] ?? product.rate;
-  const monthlyRate = rate / 12;
+  const monthlyRate = product.rate / 12;
   const payment = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -term));
-  const maturity = product.rateByTerm ? amount * (1 + monthlyRate * term) : amount * Math.pow(1 + monthlyRate, term);
+  const maturity = amount * Math.pow(1 + monthlyRate, term);
   const headline = mode === "loan" ? payment : maturity;
   const total = mode === "loan" ? payment * term : maturity - amount;
   const exchanged = convert(amount, fromCurrency, toCurrency);
@@ -314,9 +309,7 @@ export default function Calculator({
             )}
             {amountField(
               copy.amount,
-              Number.isFinite(max)
-                ? `მინ. ${min.toLocaleString("en-US")} და მაქს. ${max.toLocaleString("en-US")} ₾`
-                : `მინ. ${min.toLocaleString("en-US")} ₾`,
+              `მინ. ${min.toLocaleString("en-US")} და მაქს. ${max.toLocaleString("en-US")} ₾`,
             )}
             {selectField(
               "term",
@@ -349,7 +342,7 @@ export default function Calculator({
                 <div className={styles.detail}>
                   <dt>წლიური განაკვეთი (საილუსტრ.)</dt>
                   <dd>
-                    {Number((rate * 100).toFixed(2))}%{from}
+                    {Math.round(product.rate * 100)}%{from}
                   </dd>
                 </div>
                 {!startingFrom && (
@@ -363,23 +356,9 @@ export default function Calculator({
 
             {mode === "loan" && <p className={styles.note}>{note}</p>}
 
-            {product.href && valid ? (
-              <Button
-                href={product.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                size="medium"
-                className={styles.cta}
-                aria-label={copy.ctaLabel}
-              >
-                {copy.cta}
-              </Button>
-            ) : (
-              <Button variant="primary" size="medium" className={styles.cta} disabled={!valid} aria-label={copy.ctaLabel}>
-                {copy.cta}
-              </Button>
-            )}
+            <Button variant="primary" size="medium" className={styles.cta} disabled={!valid} aria-label={copy.ctaLabel}>
+              {copy.cta}
+            </Button>
           </div>
         </div>
       )}

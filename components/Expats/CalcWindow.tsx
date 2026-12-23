@@ -21,10 +21,10 @@ function loanTerms({ termMin, termMax }: LoanProduct) {
   return [...new Set(years)].filter((m) => m >= termMin && m <= termMax);
 }
 
-const termLabel = (months: number) => (months % 12 === 0 ? `${months / 12} წელი` : `${months} თვე`);
+export const termLabel = (months: number) => (months % 12 === 0 ? `${months / 12} წელი` : `${months} თვე`);
 
 /* Whole money, grouped while typing (60 000). The caret stays after the digit it was on. */
-function Amount({ label, symbol, value, onChange }: { label: string; symbol: string; value: number; onChange: (v: number) => void }) {
+export function Amount({ label, symbol, value, onChange }: { label: string; symbol: string; value: number; onChange: (v: number) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const caret = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -58,7 +58,7 @@ function Amount({ label, symbol, value, onChange }: { label: string; symbol: str
 }
 
 /* A gray track with a white pill on the picked word */
-function Pick<T extends string | number>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+export function Pick<T extends string | number>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   const name = useId();
   const index = Math.max(0, options.findIndex((o) => o.id === value));
   return (
@@ -79,7 +79,7 @@ function Pick<T extends string | number>({ label, options, value, onChange }: { 
   );
 }
 
-const Answer = ({ label, value, symbol }: { label: string; value: string; symbol: string }) => (
+export const Answer = ({ label, value, symbol }: { label: string; value: string; symbol: string }) => (
   <p className={w.answer}>
     <span>{label}</span>
     <output aria-live="polite">
@@ -89,7 +89,7 @@ const Answer = ({ label, value, symbol }: { label: string; value: string; symbol
   </p>
 );
 
-const Lines = ({ rows }: { rows: [string, string, boolean?][] }) => (
+export const Lines = ({ rows }: { rows: [string, string, boolean?][] }) => (
   <dl className={w.lines}>
     {rows.map(([dt, dd, total]) => (
       <div key={dt} data-total={total || undefined}>
