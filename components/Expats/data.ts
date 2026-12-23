@@ -117,15 +117,16 @@ export const SERVICES: ListItem[] = [
   { title: "ექსპატ სერვისცენტრები", icon: "pin", text: "თბილისსა და ბათუმში", href: "#locations" },
 ];
 
-/* 7 / 8 · Loans and deposits with an in-section calculator */
+/* 7 / 8 · Loans and deposits, one block with a switch; the calculator opens in a window */
+export const ALL_LOANS_HREF = "/loans";
+export const ALL_DEPOSITS_HREF = "https://credobank.ge/products/deposits";
+
 export type LoanProduct = {
   id: string;
   title: string;
   /** One line: what the loan is for */
   text: string;
   tag?: string;
-  /** Tint of the round illustration tile */
-  tone: "positive" | "primary" | "secondary";
   min: number;
   max: number;
   /** Term range in months */
@@ -144,7 +145,6 @@ export const LOANS: LoanProduct[] = [
     href: "/loans",
     title: "სამომხმარებლო სესხი",
     text: "თანხა ნებისმიერი მიზნისთვის.",
-    tone: "secondary",
     min: 1000,
     max: 50000,
     termMin: 6,
@@ -159,7 +159,6 @@ export const LOANS: LoanProduct[] = [
     title: "იპოთეკური სესხი",
     text: "შეიძინე ბინა საქართველოში გრძელი ვადით.",
     tag: "პოპულარული",
-    tone: "primary",
     min: 20000,
     max: 500000,
     termMin: 24,
@@ -174,7 +173,6 @@ export const LOANS: LoanProduct[] = [
     title: "ავტო სესხი",
     text: "ახალი, მეორადი ან ელექტრომობილი.",
     tag: "E-Motions",
-    tone: "positive",
     min: 5000,
     max: 100000,
     termMin: 12,
@@ -192,13 +190,13 @@ export type DepositProduct = {
   text: string;
   /** Checklist lines; **…** is set in bold */
   points: string[];
-  /** Tint of the illustration tile */
-  tone: "positive" | "primary" | "secondary";
   min: number;
   currencies: string[];
   termMin: number;
   termMax: number;
   rate: number;
+  /** The rate is the most it can be ("11%-მდე"), not the same for everyone */
+  rateUpTo?: boolean;
   payout: string;
   /** "გაიგე მეტი": the deposit's own page */
   href: string;
@@ -209,19 +207,18 @@ export const DEPOSITS: DepositProduct[] = [
     id: "term",
     href: "#",
     title: "ვადიანი ანაბარი",
-    text: "შეინახე თანხა და მიიღე ფიქსირებული სარგებელი.",
+    text: "შეინახე თანხა ფიქსირებული სარგებლით.",
     points: [
       "საწყისი თანხა **300 ₾** ან სხვა ვალუტა",
-      "**11%**-მდე სარგებელი წლიურად",
       "მაქსიმუმ **24 თვის** ვადით",
-      "სარგებლის მიღება **ყოველთვიურად ან ვადის ბოლოს**",
+      "სარგებელი **ყოველთვიურად ან ვადის ბოლოს**",
     ],
-    tone: "positive",
     min: 300,
     currencies: ["GEL", "USD", "EUR"],
     termMin: 3,
     termMax: 24,
     rate: 0.11,
+    rateUpTo: true,
     payout: "ყოველთვიურად ან ვადის ბოლოს",
   },
   {
@@ -231,16 +228,15 @@ export const DEPOSITS: DepositProduct[] = [
     text: "რაც უფრო დიდხანს ინახავ, მით მეტს იღებ.",
     points: [
       "საწყისი თანხა **1 000 ₾** ან სხვა ვალუტა",
-      "**12%**-მდე სარგებელი წლიურად",
       "მაქსიმუმ **36 თვის** ვადით",
-      "სარგებლის მიღება **ვადის ბოლოს**",
+      "სარგებელი **ვადის ბოლოს**",
     ],
-    tone: "primary",
     min: 1000,
     currencies: ["GEL", "USD"],
     termMin: 12,
     termMax: 36,
     rate: 0.12,
+    rateUpTo: true,
     payout: "ვადის ბოლოს",
   },
   {
@@ -248,8 +244,7 @@ export const DEPOSITS: DepositProduct[] = [
     href: "#",
     title: "მოთხოვნამდე ანაბარი",
     text: "დააგროვე შეზღუდვების გარეშე.",
-    points: ["საწყისი თანხა **0 ₾**", "**6%** სარგებელი წლიურად", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],
-    tone: "secondary",
+    points: ["საწყისი თანხა **0 ₾**", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],
     min: 0,
     currencies: ["GEL", "USD", "EUR", "GBP"],
     termMin: 1,

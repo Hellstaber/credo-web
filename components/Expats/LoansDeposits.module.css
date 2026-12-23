@@ -1,0 +1,319 @@
+/* 7 / 8 · Loans and deposits: one block, a switch, three columns split by rules */
+
+.head {
+  margin-bottom: 36px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+/* A gray track with a white pill that slides to the picked tab */
+.tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: oklch(0.97 0.002 232);
+}
+
+.thumb {
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-border);
+  transition: translate 280ms var(--ease);
+}
+
+.tabs button {
+  min-height: 36px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+}
+
+/* Both panels stand in one cell; the one that is off keeps its room but can't be seen, read or reached */
+.panels {
+  display: grid;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  visibility: hidden;
+}
+
+.panel[data-on] {
+  visibility: visible;
+  animation: show 300ms var(--ease);
+}
+
+@keyframes show {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+/* The two never look alike: coral and round for what you borrow, green and square for what you save */
+.panel[data-kind="loan"] {
+  --tone: var(--primary-500);
+  --tone-soft: var(--background-primary);
+  --tone-text: oklch(0.58 0.175 29.5);
+  --round: 50%;
+}
+
+.panel[data-kind="deposit"] {
+  --tone: var(--positive-700);
+  --tone-soft: var(--background-positive);
+  --tone-text: oklch(0.5 0.11 150);
+  --round: 18px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 28px;
+}
+
+.col:first-child {
+  padding-left: 0;
+}
+
+.col:last-child {
+  padding-right: 0;
+}
+
+.col + .col {
+  border-left: 1px solid var(--alpha-8);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* The tile, and the same shape in full colour peeking out behind it */
+.tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-left: 8px;
+  border-radius: var(--round);
+  /* The tint can be translucent: laid on white, the shape behind doesn't show through */
+  background: linear-gradient(var(--tone-soft), var(--tone-soft)), #fff;
+  box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.25);
+  color: var(--tone-text);
+}
+
+.top {
+  isolation: isolate;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -2px;
+  left: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: calc(var(--round) / 2);
+  background: var(--tone);
+  opacity: 0.45;
+}
+
+.panel[data-kind="loan"] .tile::before {
+  border-radius: 50%;
+}
+
+.tile svg {
+  width: 36px;
+  height: 36px;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.figure strong {
+  color: var(--tone-text);
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.figure span {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.name {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.text {
+  margin: 0 0 16px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.points {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.points svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--tone-text);
+}
+
+/* Under a loan or a deposit: "გამოთვალე" as a light blue pill, "გაიგე მეტი" as a link beside it */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.calcBtn {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--secondary-50);
+  color: var(--secondary-500);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.calcBtn:active {
+  transform: scale(0.97);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--secondary-500);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.calcBtn:focus-visible,
+.moreLink:focus-visible {
+  outline: 2px solid var(--secondary-500);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calcBtn:hover {
+    background: #e3edf1;
+  }
+
+  .moreLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+
+  .panel[data-on] {
+    animation: none;
+  }
+}
+
+/* Columns stack, split by rules across instead of down */
+@media (max-width: 1024px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col,
+  .col:first-child,
+  .col:last-child {
+    padding: 28px 0;
+  }
+
+  .col:first-child {
+    padding-top: 0;
+  }
+
+  .col + .col {
+    border-top: 1px solid var(--alpha-8);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .head {
+    margin-bottom: 28px;
+  }
+
+  .bar {
+    margin-top: 20px;
+  }
+
+  .tabs button {
+    padding: 0 16px;
+  }
+}
