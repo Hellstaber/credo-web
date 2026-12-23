@@ -23,8 +23,8 @@ const PANEL_IDS = ['products', 'packages'];
 const bankHref = 'https://onelink.to/mycredo';
 // "ყველა - …" goes to the existing category page where Menu-v2 has one.
 const CATEGORY_URL = { coins: '/products/loans', percent: '/products/installments', card: '/products/cards', shield: '/products/insurance', piggy: '/products/deposits', swap: '/products/transfers', globe: '/products/remittances', doc: '/products/accounts' };
-// The personal deposits have their own page here; the other segments keep the bank's.
-const categoryHref = c => (c.url === '/personal/deposits' ? '/deposits' : href(c.name === 'საკრედიტო ბარათები' ? '/products/cards?type=credit' : CATEGORY_URL[c.icon] ?? ''));
+// Every segment's deposits lead to the deposits page here, except the business ones: that page has personal deposits only.
+const categoryHref = c => (c.icon === 'piggy' && c.url !== '/business/deposits' ? '/deposits' : href(c.name === 'საკრედიტო ბარათები' ? '/products/cards?type=credit' : CATEGORY_URL[c.icon] ?? ''));
 
 function Icon({ name, className }) {
   return <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: J.icons[name] }} />;

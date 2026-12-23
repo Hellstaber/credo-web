@@ -22,7 +22,7 @@ const PRODUCTS = [
   product("ბინოთეკა", AMOUNT_TEXT, "product-binoteka"),
   product("სესხები", LIMITS_TEXT, "product-loans", "/loans"),
   product("ბარათები", DEPOSIT_TEXT, "product-cards"),
-  product("ანაბრები", AMOUNT_TEXT, "product-deposits"),
+  product("ანაბრები", AMOUNT_TEXT, "product-deposits", "/deposits"),
   product("დაზღვევები", LIMITS_TEXT, "product-insurance"),
   product("გზავნილები", DEPOSIT_TEXT, "product-remittances"),
   product("სერვისები", AMOUNT_TEXT, "product-services"),

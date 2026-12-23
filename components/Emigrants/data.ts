@@ -9,7 +9,8 @@ const IMG = "/images/emigrants";
 export const EMIGRANT_URLS = {
   loans: "/emigrants/loans",
   cards: "/emigrants/cards",
-  deposits: "/emigrants/deposits",
+  /** The site's shared deposits page; the segment's own is still at /emigrants/deposits */
+  deposits: "/deposits",
   transfers: "/emigrants/transfers",
   payments: "/emigrants/payments",
   remittances: "/emigrants/remittances",

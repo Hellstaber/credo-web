@@ -102,7 +102,7 @@ export const SERVICES_HREF = "#";
 export const PRODUCTS: ListItem[] = [
   { title: "ანგარიშები და ბარათები", icon: "card", text: "მრავალვალუტიანი ანგარიში და ბარათი", href: "#" },
   { title: "სესხები", icon: "loan", text: "სამომხმარებლო, ავტო და იპოთეკური", href: "/loans" },
-  { title: "ანაბრები", icon: "deposit", text: "ვადიანი და მოთხოვნამდე ანაბრები", href: "#" },
+  { title: "ანაბრები", icon: "deposit", text: "ვადიანი და მოთხოვნამდე ანაბრები", href: "/deposits" },
   { title: "ბინოთეკა", icon: "home", text: "ბინის შეძენა საქართველოში", href: "#" },
   { title: "დაზღვევა", icon: "shield", text: "ჯანმრთელობის, ქონების და მოგზაურობის", href: "#" },
   { title: "და-ყა-ვი", icon: "split", text: "განვადება პარტნიორ მაღაზიებში", href: "#" },
@@ -119,7 +119,7 @@ export const SERVICES: ListItem[] = [
 
 /* 7 / 8 · Loans and deposits, one block with a switch; the calculator opens in a window */
 export const ALL_LOANS_HREF = "/loans";
-export const ALL_DEPOSITS_HREF = "https://credobank.ge/products/deposits";
+export const ALL_DEPOSITS_HREF = "/deposits";
 
 export type LoanProduct = {
   id: string;

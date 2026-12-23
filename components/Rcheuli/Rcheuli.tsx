@@ -46,7 +46,7 @@ export function RcheuliHero() {
 const PRODUCTS = [
   { title: "სესხები", text: "მიიღე შენზე მორგებული პირობებით საჭირო თანხა", image: "/images/rcheuli/loans.png", href: "/loans", crop: true },
   { title: "ბარათები", text: "ისარგებლე მაღალი კლასის სერვისებითა და ინდივიდუალური საკრედიტო ლიმიტებით", image: "/images/rcheuli/cards.png", href: "#" },
-  { title: "ანაბრები", text: "გახსენი მაღალსარგებლიანი ანაბარი და დააგროვე უსაფრთხოდ", image: "/images/rcheuli/deposits.png", href: "#" },
+  { title: "ანაბრები", text: "გახსენი მაღალსარგებლიანი ანაბარი და დააგროვე უსაფრთხოდ", image: "/images/rcheuli/deposits.png", href: "/deposits" },
 ];
 
 /* რჩეულის საბანკო პროდუქტები (1013:1928) */

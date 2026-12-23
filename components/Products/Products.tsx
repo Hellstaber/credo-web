@@ -102,7 +102,7 @@ export default function Products() {
           {/* Savings */}
           <HoverMotionCard className={`${styles.card} ${styles.savings}`}>
             <h3 className={styles.title}>ანაბარი შენი მიზნებისთვის</h3>
-            <MoreLink tone="notice" />
+            <MoreLink tone="notice" href="/deposits" />
             <ul className={styles.categories} aria-label="ანაბრის მიზნები" data-motion="bounce">
               <li>
                 <img src="/icons/plane-outline.svg" width={24} height={24} alt="" />
