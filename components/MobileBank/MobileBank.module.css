@@ -347,3 +347,109 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Card variant: the deposits page's own surfaces, type and checks (its tokens come from Theme.module.css) ---------- */
+
+.cardSection {
+  padding: 0 var(--page-inline-padding);
+}
+
+.cardSection .inner {
+  align-items: stretch;
+  gap: 32px;
+  overflow: hidden;
+  padding: 48px 48px 0;
+  border-radius: 28px;
+  background: var(--mist);
+}
+
+.cardSection .content {
+  gap: 32px;
+  padding-bottom: 48px;
+}
+
+.cardSection .lead {
+  max-width: 460px;
+  letter-spacing: 0;
+}
+
+.cardSection .features {
+  gap: 10px;
+}
+
+.cardSection .features li {
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.cardSection .features img {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.cardSection .qr {
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-border);
+}
+
+.cardSection .downloadText {
+  width: auto;
+}
+
+.cardSection .downloadTitle {
+  font-weight: 600;
+}
+
+.cardSection .downloadSub {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.cardSection .download a {
+  background: #fff;
+  box-shadow: var(--shadow-border);
+}
+
+/* The phones stand on the card's lower edge */
+.cardSection .phones {
+  align-self: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .cardSection .inner {
+    padding: 32px 24px 0;
+  }
+
+  .cardSection .content {
+    padding-bottom: 0;
+  }
+
+  .cardSection .phones {
+    align-self: center;
+  }
+}
+
+/* The mockup keeps its size and is scaled from its foot, so it still meets the edge */
+@media (max-width: 540px) {
+  .cardSection .inner {
+    padding-inline: 20px;
+  }
+
+  .cardSection .phones {
+    margin: -109px 0 0;
+    transform-origin: bottom center;
+  }
+
+  /* on a phone the store buttons open the store */
+  .cardSection :is(.qr, .downloadTitle) {
+    display: none;
+  }
+}

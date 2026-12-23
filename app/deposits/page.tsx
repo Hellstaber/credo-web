@@ -4,7 +4,7 @@ import DepositsHero from "@/components/Deposits/DepositsHero";
 import DepositTypes from "@/components/Deposits/DepositTypes";
 import DepositCalculator from "@/components/Deposits/DepositCalculator";
 import DepositFaq from "@/components/Deposits/DepositFaq";
-import { DownloadMycredo } from "@/components/Expats/Sections";
+import MobileBank from "@/components/MobileBank/MobileBank";
 import Footer from "@/components/Footer/Footer";
 import theme from "@/components/Expats/Theme.module.css";
 import styles from "@/components/Deposits/Deposits.module.css";
@@ -22,7 +22,7 @@ export default function DepositsPage() {
         <DepositsHero />
         <DepositTypes />
         <DepositCalculator />
-        <DownloadMycredo text="გახსენი ანაბარი და მართე დანაზოგი ერთ აპში." />
+        <MobileBank card />
         <DepositFaq />
       </main>
       <Footer />

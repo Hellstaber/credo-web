@@ -18,11 +18,13 @@ type MobileBankProps = {
   movingLetters?: boolean;
   /** Replaces the default checklist */
   features?: string[];
+  /** A rounded card in the Theme.module.css look (deposits page) instead of the full-width band */
+  card?: boolean;
 };
 
-export default function MobileBank({ phoneImage, movingLetters = false, features = FEATURES }: MobileBankProps) {
+export default function MobileBank({ phoneImage, movingLetters = false, features = FEATURES, card = false }: MobileBankProps) {
   return (
-    <section className={styles.section} aria-labelledby="mobile-bank-title">
+    <section className={card ? styles.cardSection : styles.section} aria-labelledby="mobile-bank-title">
       {movingLetters && (
         <div className={styles.letters} aria-hidden="true">
           <div className={styles.lettersTrack}>
@@ -40,7 +42,7 @@ export default function MobileBank({ phoneImage, movingLetters = false, features
           <div className={styles.copy}>
             <div className={styles.intro}>
               <h2 id="mobile-bank-title" className={styles.title}>
-                მართე ფინანსები მარტივად,
+                მართე ფინანსები მარტივად,{" "}
                 <br />
                 პირდაპირ მობაილბანკით
               </h2>
