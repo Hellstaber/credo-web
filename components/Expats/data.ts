@@ -127,6 +127,8 @@ export type LoanProduct = {
   /** One line: what the loan is for */
   text: string;
   tag?: string;
+  /** Tint of the illustration tile */
+  tone: "positive" | "primary" | "secondary";
   min: number;
   max: number;
   /** Term range in months */
@@ -145,6 +147,7 @@ export const LOANS: LoanProduct[] = [
     href: "/loans",
     title: "სამომხმარებლო სესხი",
     text: "თანხა ნებისმიერი მიზნისთვის.",
+    tone: "secondary",
     min: 1000,
     max: 50000,
     termMin: 6,
@@ -159,6 +162,7 @@ export const LOANS: LoanProduct[] = [
     title: "იპოთეკური სესხი",
     text: "შეიძინე ბინა საქართველოში გრძელი ვადით.",
     tag: "პოპულარული",
+    tone: "primary",
     min: 20000,
     max: 500000,
     termMin: 24,
@@ -173,6 +177,7 @@ export const LOANS: LoanProduct[] = [
     title: "ავტო სესხი",
     text: "ახალი, მეორადი ან ელექტრომობილი.",
     tag: "E-Motions",
+    tone: "positive",
     min: 5000,
     max: 100000,
     termMin: 12,

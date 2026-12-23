@@ -76,14 +76,8 @@
   from { opacity: 0; translate: 0 8px; }
 }
 
-/* Loans: coral, round tiles */
-.panel[data-kind="loan"] {
-  --tone: var(--primary-500);
-  --tone-soft: var(--background-primary);
-  --tone-text: oklch(0.58 0.175 29.5);
-}
-
 .col {
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -102,66 +96,37 @@
   border-left: 1px solid var(--alpha-8);
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-/* The tile, and the same shape in full colour peeking out behind it */
+/* The tile: a tinted square with line art, and a square in full colour turned behind it */
 .tile {
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-left: 8px;
-  border-radius: 50%;
-  /* The tint can be translucent: laid on white, the shape behind doesn't show through */
+  width: 80px;
+  height: 80px;
+  margin: 0 0 22px 16px;
+  border-radius: 18px;
+  /* The tint is translucent: laid on white, the square behind doesn't show through */
   background: linear-gradient(var(--tone-soft), var(--tone-soft)), #fff;
   box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.25);
-  color: var(--tone-text);
-}
-
-.top {
-  isolation: isolate;
+  color: var(--tone);
 }
 
 .tile::before {
   content: "";
   position: absolute;
   z-index: -1;
-  bottom: -2px;
-  left: -8px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--tone);
-  opacity: 0.45;
-}
-
-/* Deposits: bigger square tiles, each in its own colour, with a square turned behind */
-.panel[data-kind="deposit"] .tile {
-  width: 80px;
-  height: 80px;
-  margin-left: 16px;
-  border-radius: 18px;
-  color: var(--tone);
-}
-
-.panel[data-kind="deposit"] .tile::before {
   bottom: 0;
   left: -14px;
   width: 40px;
   height: 40px;
   border-radius: 10px;
   background: var(--tone-back);
+  opacity: 0.45;
   rotate: 45deg;
 }
 
-.panel[data-kind="deposit"] .tile svg {
+.tile svg {
   width: 40px;
   height: 40px;
 }
@@ -187,27 +152,6 @@
 .tile svg {
   width: 36px;
   height: 36px;
-}
-
-.figure {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-}
-
-.figure strong {
-  color: var(--tone-text);
-  font-size: 28px;
-  line-height: 34px;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.figure span {
-  color: var(--sub);
-  font-size: 13px;
-  line-height: 18px;
 }
 
 .name {
@@ -246,7 +190,6 @@
 .points svg {
   flex: none;
   margin-top: 1px;
-  color: var(--tone-text, var(--ink));
 }
 
 /* Under a loan or a deposit: "გამოთვალე" as a light blue pill, "გაიგე მეტი" as a link beside it */

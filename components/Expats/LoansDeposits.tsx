@@ -60,14 +60,14 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-type Column = { id: string; title: string; text: string; figure?: string; tone?: string; points: string[]; href: string; target: CalcTarget };
+type Column = { id: string; title: string; text: string; tone: string; points: string[]; href: string; target: CalcTarget };
 
 const COLUMNS: Record<Kind, Column[]> = {
   loan: LOANS.map((loan) => ({
     ...loan,
-    figure: `${percent(loan.nominal)}-დან`,
     points: [
       `თანხა **${money(loan.min)} – ${money(loan.max)} ₾**`,
+      `**${percent(loan.nominal)}**-დან წლიური განაკვეთი`,
       `ვადა **${loan.termMax} თვემდე**`,
       `ეფექტური განაკვეთი **${percent(loan.effective)}-დან**`,
     ],
@@ -89,9 +89,8 @@ function Rich({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
 }
 
-/* 7 / 8 · Loans and deposits in one block, a switch between them. Both are three columns split by rules: a tile, name,
-   one line, a checklist and two actions. Loans have round coral tiles with the rate beside them; deposits have square tiles,
-   each in its own colour, and their rate in the checklist. Both panels share one grid cell, so the page keeps its height when they change. */
+/* 7 / 8 · Loans and deposits in one block, a switch between them. Both are three columns split by rules: a tile in the
+   product's own colour, name, one line, a checklist and two actions. Both panels share one grid cell, so the page keeps its height when they change. */
 export default function LoansDeposits() {
   const [kind, setKind] = useState<Kind>("loan");
   const [open, setOpen] = useState<(CalcTarget & { at: number }) | null>(null);
@@ -156,24 +155,15 @@ export default function LoansDeposits() {
             className={l.panel}
             role="tabpanel"
             aria-labelledby={`tab-${tab.kind}`}
-            data-kind={tab.kind}
             data-on={tab.kind === kind || undefined}
           >
             {COLUMNS[tab.kind].map((item) => (
               <article key={item.id} className={l.col}>
-                <div className={l.top}>
-                  <span className={l.tile} data-tone={item.tone} aria-hidden="true">
-                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      {ICONS[item.id]}
-                    </svg>
-                  </span>
-                  {item.figure && (
-                    <p className={l.figure}>
-                      <strong>{item.figure}</strong>
-                      <span>წლიური განაკვეთი</span>
-                    </p>
-                  )}
-                </div>
+                <span className={l.tile} data-tone={item.tone} aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    {ICONS[item.id]}
+                  </svg>
+                </span>
                 <h3 className={l.name}>{item.title}</h3>
                 <p className={l.text}>{item.text}</p>
                 <ul className={l.points}>
