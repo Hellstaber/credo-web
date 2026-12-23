@@ -71,7 +71,7 @@ export default function LoanCards() {
               >
                 გამოთვალე
               </button>
-              <a className={x.moreLink} href={loan.href} aria-label={`გაიგე მეტი — ${loan.title}`}>
+              <a className={x.moreLink} href={loan.href} aria-label={`გაიგე მეტი - ${loan.title}`}>
                 გაიგე მეტი
               </a>
             </div>

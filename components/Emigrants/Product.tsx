@@ -144,7 +144,7 @@ export function RelatedProducts({ category, current }: { category: Category; cur
           დაკავშირებული პროდუქტები
         </h2>
         <a className={styles.more} href={`/emigrants/${category.slug}`}>
-          ყველა — {category.name}
+          ყველა - {category.name}
           <img src="/icons/arrow-right-primary.svg" width={20} height={20} alt="" />
         </a>
       </div>

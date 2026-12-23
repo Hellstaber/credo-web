@@ -58,7 +58,7 @@ export const aboutLinks = [
   { label: 'კარიერა', detail: 'შემოუერთდი ჩვენს გუნდს', href: 'https://credobank.ge/vacancy' },
 ];
 export const bankingLinks = [
-  { label: 'ფიზიკური პირისთვის', detail: 'MyCredo — შენი ციფრული ბანკი', href: 'https://onelink.to/mycredo' },
+  { label: 'ფიზიკური პირისთვის', detail: 'MyCredo - შენი ციფრული ბანკი', href: 'https://onelink.to/mycredo' },
   { label: 'ბიზნესისთვის', detail: 'Business MyCredo', href: 'https://onelink.to/business-mycredo' },
 ];
 export const spaceLinks = [

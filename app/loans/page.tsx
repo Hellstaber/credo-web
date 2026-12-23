@@ -7,7 +7,7 @@ import OtherLoans from "@/components/Loans/OtherLoans";
 import Footer from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
-  title: "სესხები — კრედო ბანკი",
+  title: "სესხები - კრედო ბანკი",
   description: "სამომხმარებლო, ავტო, იპოთეკური და სხვა სესხები კრედო ბანკში",
 };
 
@@ -20,7 +20,7 @@ export default function LoansPage() {
         <Mortgage />
         <Calculator
           loanOnly
-          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
+          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს - მათ შორის ეფექტურ საპროცენტო განაკვეთს - განაცხადის შემდეგ მიიღებ."
         />
         <OtherLoans />
       </main>

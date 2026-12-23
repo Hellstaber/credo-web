@@ -22,7 +22,7 @@ import MobileBank from "@/components/MobileBank/MobileBank";
 import Footer from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
-  title: "კრედო ემიგრანტებისთვის — კრედო ბანკი",
+  title: "კრედო ემიგრანტებისთვის - კრედო ბანკი",
   description: "საბანკო მომსახურება ემიგრანტებისთვის დისტანციურად: ანგარიში, ბარათი, გზავნილები, სესხები, ანაბრები და პირადი ბანკირი.",
 };
 
@@ -51,7 +51,7 @@ export default function EmigrantsPage() {
           modes={["loan", "deposit", "exchange"]}
           products={CALCULATOR_PRODUCTS}
           smallHeading
-          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
+          note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს - მათ შორის ეფექტურ საპროცენტო განაკვეთს - განაცხადის შემდეგ მიიღებ."
         />
         {/* 9 */}
         <EmigrantProductsServices />

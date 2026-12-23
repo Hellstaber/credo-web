@@ -33,7 +33,7 @@ export type RemoteContent = {
 
 const EMIGRANT_CONTENT: RemoteContent = {
   title: "მიიღე მომსახურება დისტანციურად",
-  lead: "რეგისტრაცია, იდენტიფიკაცია და მომსახურება — ვიდეოზარით, სახლიდან გაუსვლელად.",
+  lead: "რეგისტრაცია, იდენტიფიკაცია და მომსახურება - ვიდეოზარით, სახლიდან გაუსვლელად.",
   steps: NEW_CUSTOMER_STEPS,
   documents: REQUIRED_DOCUMENTS,
   videos: VIDEO_GUIDES,

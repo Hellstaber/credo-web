@@ -8,7 +8,7 @@ import Locations from "@/components/Locations/Locations";
 import Footer from "@/components/Footer/Footer";
 
 export const metadata: Metadata = {
-  title: "კრედო რჩეული — კრედო ბანკი",
+  title: "კრედო რჩეული - კრედო ბანკი",
   description: "გახდი რჩეული და ისარგებლე პრივილეგირებული სერვისებითა და მომსახურებით.",
 };
 

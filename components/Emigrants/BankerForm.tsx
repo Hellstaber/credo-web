@@ -61,7 +61,7 @@ type BankerFormProps = {
 /* Personal banker and the consultation request form (emigrants block 13, expats block 12) */
 export default function BankerForm({
   title = "პირადი ემიგრანტ ბანკირი",
-  description = "ემიგრანტ ბანკირი გეხმარება ყველა საბანკო საკითხში დისტანციურად — პროდუქტის შერჩევიდან განაცხადის დამტკიცებამდე. მომსახურება ხელმისაწვდომია საზღვარგარეთ მცხოვრები საქართველოს მოქალაქეებისთვის.",
+  description = "ემიგრანტ ბანკირი გეხმარება ყველა საბანკო საკითხში დისტანციურად - პროდუქტის შერჩევიდან განაცხადის დამტკიცებამდე. მომსახურება ხელმისაწვდომია საზღვარგარეთ მცხოვრები საქართველოს მოქალაქეებისთვის.",
   topics = BANKER_TOPICS,
   consultationTopics = CONSULTATION_TOPICS,
   countries = RESIDENCE_COUNTRIES,

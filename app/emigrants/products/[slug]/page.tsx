@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getProductPage((await params).slug);
   if (!page) return {};
-  return { title: `${page.product.name} — ემიგრანტებისთვის — კრედო ბანკი`, description: page.product.text };
+  return { title: `${page.product.name} - ემიგრანტებისთვის - კრედო ბანკი`, description: page.product.text };
 }
 
 /* Level 3 of the "სეგმენტების ჯორნი" wireframe (ემიგრანტები tab), in the order of its loan product page */

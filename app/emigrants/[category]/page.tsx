@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategory((await params).category);
   if (!category) return {};
-  return { title: `${category.title} — კრედო ბანკი`, description: category.lead };
+  return { title: `${category.title} - კრედო ბანკი`, description: category.lead };
 }
 
 /* Level 2 of the "სეგმენტების ჯორნი" wireframe (ემიგრანტები tab): one template for every category */

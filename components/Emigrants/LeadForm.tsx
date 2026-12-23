@@ -36,7 +36,7 @@ export default function LeadForm({ product, productName, cta, withAmount = false
             {cta}
           </h2>
           <p className={s.lead}>
-            {productName} — დატოვე მონაცემები და ბანკირი დაგიკავშირდება, დააზუსტებს დეტალებს და დაგეხმარება განაცხადში.
+            {productName} - დატოვე მონაცემები და ბანკირი დაგიკავშირდება, დააზუსტებს დეტალებს და დაგეხმარება განაცხადში.
           </p>
         </div>
 

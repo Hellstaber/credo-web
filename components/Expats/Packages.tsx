@@ -56,7 +56,7 @@ export default function Packages() {
       <div className={p.head}>
         <div>
           <h2 id="packages-title">Expat Package და კრედო რჩეული</h2>
-          <p>შეადარე პაკეტები: რა შედის თითოეულში და რა ღირს.</p>
+          <p>შეადარე და აირჩიე შენი.</p>
         </div>
         <div className={p.segment} role="radiogroup" aria-label="გადახდის პერიოდი">
           <i className={p.thumb} style={{ translate: period === "yearly" ? "100% 0" : "0 0" }} aria-hidden="true" />

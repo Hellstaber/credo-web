@@ -115,7 +115,7 @@ export default function News() {
         className={styles.carousel}
         role="group"
         aria-roledescription="კარუსელი"
-        aria-label="კრედოს სიახლეები — ისრებით გადართე"
+        aria-label="კრედოს სიახლეები - ისრებით გადართე"
         tabIndex={0}
         onKeyDown={onKeyDown}
       >

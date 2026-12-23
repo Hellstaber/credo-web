@@ -16,8 +16,8 @@ import theme from "@/components/Expats/Theme.module.css";
 import GridOverlays from "@/components/Expats/GridOverlays";
 
 export const metadata: Metadata = {
-  title: "კრედო ექსპატებისთვის — კრედო ბანკი",
-  description: "სპეციალური სერვისები და ექსპატ სერვისცენტრები საქართველოში მცხოვრები უცხო ქვეყნის მოქალაქეებისთვის.",
+  title: "კრედო ექსპატებისთვის - კრედო ბანკი",
+  description: "სპეციალური პირობები და ექსპატ სერვისცენტრები საქართველოში მცხოვრები უცხოელებისთვის.",
 };
 
 /* Section order follows the "სეგმენტების ჯორნი — ტაბებით" wireframe, ექსპატები tab, level 1 */

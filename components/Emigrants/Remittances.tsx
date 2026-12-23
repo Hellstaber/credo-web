@@ -70,7 +70,7 @@ export default function Remittances() {
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className={s.visuallyHidden}>
-              {country.name} — ხელმისაწვდომი გზავნილის სისტემები
+              {country.name} - ხელმისაწვდომი გზავნილის სისტემები
             </caption>
             <thead>
               <tr>
@@ -94,7 +94,7 @@ export default function Remittances() {
                     </span>
                   </td>
                   <td>{system.methods.join(", ")}</td>
-                  <td>{system.app ? <span className={`${s.badge} ${s.badgePositive}`}>აპში</span> : "—"}</td>
+                  <td>{system.app ? <span className={`${s.badge} ${s.badgePositive}`}>აპში</span> : "-"}</td>
                 </tr>
               ))}
             </tbody>

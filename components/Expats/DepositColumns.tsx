@@ -57,7 +57,7 @@ export default function DepositColumns() {
           <h2 id="deposit-title" className={x.title}>
             ანაბრები
           </h2>
-          <p className={x.lead}>აირჩიე, როგორ გინდა დაგროვება — ფიქსირებული ვადით, მზარდი განაკვეთით თუ თავისუფლად.</p>
+          <p className={x.lead}>აირჩიე, როგორ გინდა დაგროვება.</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export default function DepositColumns() {
               >
                 გამოთვალე
               </button>
-              <a className={x.moreLink} href={deposit.href} aria-label={`გაიგე მეტი — ${deposit.title}`}>
+              <a className={x.moreLink} href={deposit.href} aria-label={`გაიგე მეტი - ${deposit.title}`}>
                 გაიგე მეტი
               </a>
             </div>

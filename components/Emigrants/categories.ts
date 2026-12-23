@@ -65,20 +65,20 @@ export const CATEGORIES: Category[] = [
     slug: "loans",
     name: "სესხები",
     title: "სესხები ემიგრანტებისთვის",
-    lead: "განაცხადი და დამტკიცება დისტანციურად — საზღვარგარეთ მიღებული შემოსავლის გათვალისწინებით.",
+    lead: "განაცხადი და დამტკიცება დისტანციურად - საზღვარგარეთ მიღებული შემოსავლის გათვალისწინებით.",
     image: `${IMG}/product-loans.png`,
     products: [
       {
         slug: "credit-builder",
         name: "სესხი საკრედიტო ისტორიისთვის",
-        text: "მცირე თანხა მოკლე ვადით — გააუმჯობესე საკრედიტო ისტორია დროული გადახდით.",
+        text: "მცირე თანხა მოკლე ვადით - გააუმჯობესე საკრედიტო ისტორია დროული გადახდით.",
         channels: ["online"],
         attrs: loanAttrs("credit-builder"),
       },
       {
         slug: "mortgage",
         name: "იპოთეკური სესხი",
-        text: "შეიძინე ბინა საქართველოში — ხელშეკრულება მინდობილობით, ჩამოსვლის გარეშე.",
+        text: "შეიძინე ბინა საქართველოში - ხელშეკრულება მინდობილობით, ჩამოსვლის გარეშე.",
         channels: ["online", "branch"],
         attrs: loanAttrs("mortgage"),
       },
@@ -92,7 +92,7 @@ export const CATEGORIES: Category[] = [
       {
         slug: "deposit-backed-loan",
         name: "ანაბრით უზრუნველყოფილი სესხი",
-        text: "ისესხე შენი ანაბრის უზრუნველყოფით — ანაბარი სარგებელს ისევ გამოიმუშავებს.",
+        text: "ისესხე შენი ანაბრის უზრუნველყოფით - ანაბარი სარგებელს ისევ გამოიმუშავებს.",
         channels: ["online"],
         attrs: [
           ["თანხა", "ანაბრის 90%-მდე"],
@@ -106,13 +106,13 @@ export const CATEGORIES: Category[] = [
     slug: "cards",
     name: "ანგარიშები და ბარათები",
     title: "ანგარიშები და ბარათები ემიგრანტებისთვის",
-    lead: "გახსენი ანგარიში ვიდეოზარით და შეუკვეთე ბარათი მიწოდებით — საქართველოში ან საზღვარგარეთ.",
+    lead: "გახსენი ანგარიში ვიდეოზარით და შეუკვეთე ბარათი მიწოდებით - საქართველოში ან საზღვარგარეთ.",
     image: `${IMG}/product-cards.png`,
     facet: { key: "type", label: "ბარათის ტიპი", options: [["debit", "სადებეტო ბარათები"]] },
     products: [
       {
         slug: "mastercard-debit-emigrants",
-        name: "Mastercard სადებეტო — ემიგრანტებს",
+        name: "Mastercard სადებეტო - ემიგრანტებს",
         text: "შეუკვეთე Mycredo-ში; ციფრული ბარათი მაშინვე აქტიურდება.",
         group: "debit",
         channels: ["online"],
@@ -128,7 +128,7 @@ export const CATEGORIES: Category[] = [
     slug: "deposits",
     name: "ანაბრები",
     title: "ანაბრები ემიგრანტებისთვის",
-    lead: "დააგროვე საქართველოში — გახსენი და შეავსე ანაბარი Mycredo-დან, ნებისმიერი ქვეყნიდან.",
+    lead: "დააგროვე საქართველოში - გახსენი და შეავსე ანაბარი Mycredo-დან, ნებისმიერი ქვეყნიდან.",
     image: `${IMG}/product-deposits.png`,
     products: [
       {
@@ -148,7 +148,7 @@ export const CATEGORIES: Category[] = [
       {
         slug: "demand-deposit",
         name: "მოთხოვნამდე ანაბარი",
-        text: "თანხა ნებისმიერ დროს ხელმისაწვდომია — სარგებელი ყოველთვიურად.",
+        text: "თანხა ნებისმიერ დროს ხელმისაწვდომია - სარგებელი ყოველთვიურად.",
         channels: ["app"],
         attrs: depositAttrs("demand-deposit"),
       },
@@ -169,7 +169,7 @@ export const CATEGORIES: Category[] = [
     slug: "transfers",
     name: "გადარიცხვები",
     title: "გადარიცხვები",
-    lead: "გადარიცხე თანხა საქართველოში და საზღვარგარეთ — Mycredo-დან ან ფილიალში.",
+    lead: "გადარიცხე თანხა საქართველოში და საზღვარგარეთ - Mycredo-დან ან ფილიალში.",
     image: `${IMG}/product-transfers.png`,
     facet: {
       key: "dir",
@@ -193,7 +193,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         slug: "international-account",
-        name: "საერთაშორისო — მიმდინარე ანგარიშზე",
+        name: "საერთაშორისო - მიმდინარე ანგარიშზე",
         text: "გადარიცხე უცხოურ ბანკში არსებულ ანგარიშზე IBAN-ით.",
         group: "intl",
         channels: ["app", "branch"],
@@ -241,13 +241,13 @@ export const CATEGORIES: Category[] = [
     slug: "payments",
     name: "გადახდები",
     title: "გადახდები",
-    lead: "გადაიხადე ტელეფონით ან მიიღე გადახდები QR-ით — მარტივად და უსაფრთხოდ.",
+    lead: "გადაიხადე ტელეფონით ან მიიღე გადახდები QR-ით - მარტივად და უსაფრთხოდ.",
     image: `${IMG}/product-keepz.png`,
     products: [
       {
         slug: "keepz-terminal",
         name: "Keepz QR ტერმინალი",
-        text: "მიიღე გადახდები QR კოდით — ტერმინალის გარეშე, მხოლოდ ტელეფონით.",
+        text: "მიიღე გადახდები QR კოდით - ტერმინალის გარეშე, მხოლოდ ტელეფონით.",
         channels: ["call"],
         attrs: [["საკომისიო", "ტარიფის მიხედვით"]],
       },
@@ -277,7 +277,7 @@ export const CATEGORIES: Category[] = [
       {
         slug: "money-transfers",
         name: "საერთაშორისო ფულადი გზავნილები",
-        text: "Western Union, MoneyGram, Intel Express და სხვა სისტემები — ერთ ადგილას.",
+        text: "Western Union, MoneyGram, Intel Express და სხვა სისტემები - ერთ ადგილას.",
         channels: ["branch", "app"],
         attrs: [
           ["ვალუტა", "USD · EUR"],
@@ -300,13 +300,13 @@ export const CATEGORIES: Category[] = [
     slug: "mycredo",
     name: "Mycredo",
     title: "Mycredo ემიგრანტებისთვის",
-    lead: "ბანკი ტელეფონში: ბალანსი, გადარიცხვები, გზავნილები და დაგროვება — ნებისმიერი ქვეყნიდან.",
+    lead: "ბანკი ტელეფონში: ბალანსი, გადარიცხვები, გზავნილები და დაგროვება - ნებისმიერი ქვეყნიდან.",
     image: `${IMG}/product-services.png`,
     products: [
       {
         slug: "finance-journal",
         name: "ფინანსების ჟურნალი",
-        text: "ნახე, რაზე ხარჯავ — ხარჯები ავტომატურად დალაგდება კატეგორიებად.",
+        text: "ნახე, რაზე ხარჯავ - ხარჯები ავტომატურად დალაგდება კატეგორიებად.",
         channels: ["app"],
         attrs: [["ფასი", "უფასო"]],
       },

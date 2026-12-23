@@ -10,7 +10,7 @@ export const NEWS = [
   },
   {
     "id": "ebrd-financing-agreement",
-    "title": "კრედო ბანკი და EBRD — მეტი შესაძლებლობა ბიზნესისთვის",
+    "title": "კრედო ბანკი და EBRD - მეტი შესაძლებლობა ბიზნესისთვის",
     "description": "კრედო ბანკსა და EBRD-ს შორის 40 მილიონი დოლარის მოცულობის, ეროვნულ ვალუტაში დენომინირებული ხელშეკრულება გაფორმდა მიკრო, მცირე და საშუალო ბიზნესების მხარდასაჭერად.",
     "url": "https://credobank.ge/media-and-blog/media/ebrd-financing-agreement",
     "image": "/images/news/ebrd-financing-agreement.png"
@@ -25,7 +25,7 @@ export const NEWS = [
   {
     "id": "rcheuli-lounge-saburtalo",
     "title": "ახალი რჩეული ლაუნჯი საბურთალოზე",
-    "description": "თბილისში, ვაჟა-ფშაველას №35-ში ახალი „რჩეული ლაუნჯი“ გაიხსნა — პერსონალიზებული საბანკო მომსახურებისა და კომფორტული ციფრული სივრცის მისაღებად.",
+    "description": "თბილისში, ვაჟა-ფშაველას №35-ში ახალი „რჩეული ლაუნჯი“ გაიხსნა - პერსონალიზებული საბანკო მომსახურებისა და კომფორტული ციფრული სივრცის მისაღებად.",
     "url": "https://credobank.ge/media-and-blog/media/rcheuli-lounge-saburtalo",
     "image": "/images/news/rcheuli-lounge-saburtalo.webp"
   },
@@ -38,7 +38,7 @@ export const NEWS = [
   },
   {
     "id": "adb-msme-support",
-    "title": "კრედო ბანკი და ADB — 120 მილიონი ლარი ბიზნესისთვის",
+    "title": "კრედო ბანკი და ADB - 120 მილიონი ლარი ბიზნესისთვის",
     "description": "კრედო ბანკსა და აზიის განვითარების ბანკს შორის 120 მილიონი ლარის მოცულობის ხელშეკრულება გაფორმდა მიკრო, მცირე და საშუალო საწარმოების მხარდასაჭერად.",
     "url": "https://credobank.ge/media-and-blog/media/adb-msme-support",
     "image": "/images/news/adb-msme-support.webp"
@@ -52,7 +52,7 @@ export const NEWS = [
   },
   {
     "id": "zugdidi-botanical-garden-landscaping",
-    "title": "მწვანე ანაბარი — ზუგდიდის ბოტანიკური ბაღისთვის",
+    "title": "მწვანე ანაბარი - ზუგდიდის ბოტანიკური ბაღისთვის",
     "description": "„მწვანე ანაბრის“ პროექტის ფარგლებში ზუგდიდის ბოტანიკურ ბაღში 17 ჯიშის 45 ხე დაირგო. ინიციატივა მომხმარებლების, პარტნიორებისა და კრედო ბანკის მხარდაჭერით განხორციელდა.",
     "url": "https://credobank.ge/media-and-blog/media/zugdidi-botanical-garden-landscaping",
     "image": "/images/news/zugdidi-botanical-garden-landscaping.webp"

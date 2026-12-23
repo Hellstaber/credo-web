@@ -230,7 +230,7 @@ function MobileResults({ seg, vert, query, onQuery, onPick, onChoose }) {
 
 function NoResults({ query, scope, others, onPick, onClear }) {
   return <div className="nvj-list-body nvj-empty">
-    <p className="nvj-list-head">„{query}“<span>{scope} — ვერ მოიძებნა</span></p>
+    <p className="nvj-list-head">„{query}“<span>{scope} - ვერ მოიძებნა</span></p>
     {others.length > 0
       ? <><p className="nvj-empty-text">ეს პროდუქტი სხვა სეგმენტებშია:</p>
           <ul className="nvj-empty-list">{others.map(x => <li key={x.key}><button type="button" className="site-footer-link" onClick={() => onPick(x)}>{x.label} <span>({x.found})</span><Arrow /></button></li>)}</ul></>

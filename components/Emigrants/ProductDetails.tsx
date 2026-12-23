@@ -53,7 +53,7 @@ export default function ProductDetails({ calculator, conditions, steps, termsHre
               modes={[calculator.mode]}
               products={calculatorProducts}
               smallHeading
-              note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს — მათ შორის ეფექტურ საპროცენტო განაკვეთს — განაცხადის შემდეგ მიიღებ."
+              note="გაანგარიშება საილუსტრაციოა. ზუსტ პირობებს - მათ შორის ეფექტურ საპროცენტო განაკვეთს - განაცხადის შემდეგ მიიღებ."
             />
           </div>
         )}

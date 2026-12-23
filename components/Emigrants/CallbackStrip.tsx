@@ -26,7 +26,7 @@ export default function CallbackStrip({ category }: { category: string }) {
         <h2 id={`${ids}-title`} className={c.stripTitle}>
           ვერ გადაწყვიტე, რომელი აგირჩევია?
         </h2>
-        <p className={styles.cardText}>დატოვე ნომერი და ბანკირი დაგირეკავს — ან მოგვწერე, როგორც გირჩევნია.</p>
+        <p className={styles.cardText}>დატოვე ნომერი და ბანკირი დაგირეკავს - ან მოგვწერე, როგორც გირჩევნია.</p>
         <div className={c.stripLinks}>
           <a className={styles.more} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
             WhatsApp-ით მოგვწერე

@@ -346,9 +346,9 @@
   line-height: 26px;
 }
 
-/* Room for four lines, so the checklists start level across the columns */
+/* Room for two lines, so the checklists start level across the columns */
 .depositText {
-  min-height: 84px;
+  min-height: 42px;
   margin: 0 0 16px;
   color: var(--grayscale-600);
   font-size: 14px;

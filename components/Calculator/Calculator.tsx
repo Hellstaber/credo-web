@@ -236,7 +236,7 @@ export default function Calculator({
   const currencyOptions = CURRENCIES.map((code): [string, string] => [code, `${code} ${SYMBOLS[code]}`]);
   const unitRate = (() => {
     const foreign = fromCurrency === "GEL" ? toCurrency : fromCurrency;
-    if (foreign === "GEL") return "—";
+    if (foreign === "GEL") return "-";
     const rate = EXCHANGE_RATES.find((r) => r.code === foreign)!.mycredo;
     return `1 ${foreign} = ${(fromCurrency === "GEL" ? rate.sell : rate.buy).toFixed(4)} ₾`;
   })();
@@ -276,14 +276,14 @@ export default function Calculator({
             <div className={styles.headline}>
               <p className={styles.headlineLabel}>მიიღებ</p>
               <p className={styles.headlineValue}>
-                {valid ? `${formatMoney(exchanged)} ${SYMBOLS[toCurrency]}` : `— ${SYMBOLS[toCurrency]}`}
+                {valid ? `${formatMoney(exchanged)} ${SYMBOLS[toCurrency]}` : `- ${SYMBOLS[toCurrency]}`}
               </p>
             </div>
             <dl className={styles.details}>
               <div className={styles.detailsRow}>
                 <div className={styles.detail}>
                   <dt>გადასაცვლელი თანხა</dt>
-                  <dd>{valid ? `${formatMoney(amount, 0)} ${SYMBOLS[fromCurrency]}` : "—"}</dd>
+                  <dd>{valid ? `${formatMoney(amount, 0)} ${SYMBOLS[fromCurrency]}` : "-"}</dd>
                 </div>
                 <div className={styles.detail}>
                   <dt>კურსი (Mycredo)</dt>
@@ -324,14 +324,14 @@ export default function Calculator({
           <div className={styles.results} aria-live="polite">
             <div className={styles.headline}>
               <p className={styles.headlineLabel}>{copy.result}</p>
-              <p className={styles.headlineValue}>{valid ? `${formatMoney(headline)} ₾${from}` : "— ₾"}</p>
+              <p className={styles.headlineValue}>{valid ? `${formatMoney(headline)} ₾${from}` : "- ₾"}</p>
             </div>
 
             <dl className={styles.details}>
               <div className={styles.detailsRow}>
                 <div className={styles.detail}>
                   <dt>{copy.amount}</dt>
-                  <dd>{valid ? `${formatMoney(amount, 0)} ₾${from}` : "—"}</dd>
+                  <dd>{valid ? `${formatMoney(amount, 0)} ₾${from}` : "-"}</dd>
                 </div>
                 <div className={styles.detail}>
                   <dt>{copy.term}</dt>
@@ -348,7 +348,7 @@ export default function Calculator({
                 {!startingFrom && (
                   <div className={styles.detail}>
                     <dt>{copy.total}</dt>
-                    <dd>{valid ? `${formatMoney(total)} ₾` : "—"}</dd>
+                    <dd>{valid ? `${formatMoney(total)} ₾` : "-"}</dd>
                   </div>
                 )}
               </div>
