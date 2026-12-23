@@ -60,7 +60,7 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
-type Column = { id: string; title: string; text: string; figure: string; points: string[]; href: string; target: CalcTarget };
+type Column = { id: string; title: string; text: string; figure?: string; tone?: string; points: string[]; href: string; target: CalcTarget };
 
 const COLUMNS: Record<Kind, Column[]> = {
   loan: LOANS.map((loan) => ({
@@ -75,15 +75,13 @@ const COLUMNS: Record<Kind, Column[]> = {
   })),
   deposit: DEPOSITS.map((deposit) => ({
     ...deposit,
-    figure: `${percent(deposit.rate)}${deposit.rateUpTo ? "-მდე" : ""}`,
     target: { kind: "deposit", product: deposit },
   })),
 };
 
-/* What tells the two apart besides colour: the word on the tab, on the link, and under each big number */
-const TABS: { kind: Kind; label: string; all: string; allHref: string; caption: string }[] = [
-  { kind: "loan", label: "სესხები", all: "ყველა სესხი", allHref: ALL_LOANS_HREF, caption: "წლიური განაკვეთი" },
-  { kind: "deposit", label: "ანაბრები", all: "ყველა ანაბარი", allHref: ALL_DEPOSITS_HREF, caption: "წლიური სარგებელი" },
+const TABS: { kind: Kind; label: string; all: string; allHref: string }[] = [
+  { kind: "loan", label: "სესხები", all: "ყველა სესხი", allHref: ALL_LOANS_HREF },
+  { kind: "deposit", label: "ანაბრები", all: "ყველა ანაბარი", allHref: ALL_DEPOSITS_HREF },
 ];
 
 /* "**…**" in a checklist line is set in bold */
@@ -91,9 +89,9 @@ function Rich({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
 }
 
-/* 7 / 8 · Loans and deposits in one block, a switch between them. Both are three columns split by rules: a tile with the
-   rate beside it, name, one line, a checklist and two actions. Loans are coral with round tiles, deposits green with square
-   ones. Both panels share one grid cell, so the page keeps its height when they change. */
+/* 7 / 8 · Loans and deposits in one block, a switch between them. Both are three columns split by rules: a tile, name,
+   one line, a checklist and two actions. Loans have round coral tiles with the rate beside them; deposits have square tiles,
+   each in its own colour, and their rate in the checklist. Both panels share one grid cell, so the page keeps its height when they change. */
 export default function LoansDeposits() {
   const [kind, setKind] = useState<Kind>("loan");
   const [open, setOpen] = useState<(CalcTarget & { at: number }) | null>(null);
@@ -164,15 +162,17 @@ export default function LoansDeposits() {
             {COLUMNS[tab.kind].map((item) => (
               <article key={item.id} className={l.col}>
                 <div className={l.top}>
-                  <span className={l.tile} aria-hidden="true">
+                  <span className={l.tile} data-tone={item.tone} aria-hidden="true">
                     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       {ICONS[item.id]}
                     </svg>
                   </span>
-                  <p className={l.figure}>
-                    <strong>{item.figure}</strong>
-                    <span>{tab.caption}</span>
-                  </p>
+                  {item.figure && (
+                    <p className={l.figure}>
+                      <strong>{item.figure}</strong>
+                      <span>წლიური განაკვეთი</span>
+                    </p>
+                  )}
                 </div>
                 <h3 className={l.name}>{item.title}</h3>
                 <p className={l.text}>{item.text}</p>

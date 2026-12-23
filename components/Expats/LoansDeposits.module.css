@@ -76,19 +76,11 @@
   from { opacity: 0; translate: 0 8px; }
 }
 
-/* The two never look alike: coral and round for what you borrow, green and square for what you save */
+/* Loans: coral, round tiles */
 .panel[data-kind="loan"] {
   --tone: var(--primary-500);
   --tone-soft: var(--background-primary);
   --tone-text: oklch(0.58 0.175 29.5);
-  --round: 50%;
-}
-
-.panel[data-kind="deposit"] {
-  --tone: var(--positive-700);
-  --tone-soft: var(--background-positive);
-  --tone-text: oklch(0.5 0.11 150);
-  --round: 18px;
 }
 
 .col {
@@ -126,7 +118,7 @@
   width: 72px;
   height: 72px;
   margin-left: 8px;
-  border-radius: var(--round);
+  border-radius: 50%;
   /* The tint can be translucent: laid on white, the shape behind doesn't show through */
   background: linear-gradient(var(--tone-soft), var(--tone-soft)), #fff;
   box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.25);
@@ -145,13 +137,51 @@
   left: -8px;
   width: 36px;
   height: 36px;
-  border-radius: calc(var(--round) / 2);
+  border-radius: 50%;
   background: var(--tone);
   opacity: 0.45;
 }
 
-.panel[data-kind="loan"] .tile::before {
-  border-radius: 50%;
+/* Deposits: bigger square tiles, each in its own colour, with a square turned behind */
+.panel[data-kind="deposit"] .tile {
+  width: 80px;
+  height: 80px;
+  margin-left: 16px;
+  border-radius: 18px;
+  color: var(--tone);
+}
+
+.panel[data-kind="deposit"] .tile::before {
+  bottom: 0;
+  left: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tone-back);
+  rotate: 45deg;
+}
+
+.panel[data-kind="deposit"] .tile svg {
+  width: 40px;
+  height: 40px;
+}
+
+.tile[data-tone="positive"] {
+  --tone: var(--positive-700);
+  --tone-back: var(--positive-600);
+  --tone-soft: var(--background-positive);
+}
+
+.tile[data-tone="primary"] {
+  --tone: var(--primary-500);
+  --tone-back: var(--primary-500);
+  --tone-soft: var(--background-primary);
+}
+
+.tile[data-tone="secondary"] {
+  --tone: var(--secondary-500);
+  --tone-back: var(--informative-500);
+  --tone-soft: var(--background-secondary);
 }
 
 .tile svg {
@@ -216,7 +246,7 @@
 .points svg {
   flex: none;
   margin-top: 1px;
-  color: var(--tone-text);
+  color: var(--tone-text, var(--ink));
 }
 
 /* Under a loan or a deposit: "გამოთვალე" as a light blue pill, "გაიგე მეტი" as a link beside it */

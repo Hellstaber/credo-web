@@ -195,8 +195,8 @@ export type DepositProduct = {
   termMin: number;
   termMax: number;
   rate: number;
-  /** The rate is the most it can be ("11%-მდე"), not the same for everyone */
-  rateUpTo?: boolean;
+  /** Tint of the illustration tile */
+  tone: "positive" | "primary" | "secondary";
   payout: string;
   /** "გაიგე მეტი": the deposit's own page */
   href: string;
@@ -210,6 +210,7 @@ export const DEPOSITS: DepositProduct[] = [
     text: "შეინახე თანხა ფიქსირებული სარგებლით.",
     points: [
       "საწყისი თანხა **300 ₾** ან სხვა ვალუტა",
+      "**11%**-მდე სარგებელი წლიურად",
       "მაქსიმუმ **24 თვის** ვადით",
       "სარგებელი **ყოველთვიურად ან ვადის ბოლოს**",
     ],
@@ -218,7 +219,7 @@ export const DEPOSITS: DepositProduct[] = [
     termMin: 3,
     termMax: 24,
     rate: 0.11,
-    rateUpTo: true,
+    tone: "positive",
     payout: "ყოველთვიურად ან ვადის ბოლოს",
   },
   {
@@ -228,6 +229,7 @@ export const DEPOSITS: DepositProduct[] = [
     text: "რაც უფრო დიდხანს ინახავ, მით მეტს იღებ.",
     points: [
       "საწყისი თანხა **1 000 ₾** ან სხვა ვალუტა",
+      "**12%**-მდე სარგებელი წლიურად",
       "მაქსიმუმ **36 თვის** ვადით",
       "სარგებელი **ვადის ბოლოს**",
     ],
@@ -236,7 +238,7 @@ export const DEPOSITS: DepositProduct[] = [
     termMin: 12,
     termMax: 36,
     rate: 0.12,
-    rateUpTo: true,
+    tone: "primary",
     payout: "ვადის ბოლოს",
   },
   {
@@ -244,12 +246,13 @@ export const DEPOSITS: DepositProduct[] = [
     href: "#",
     title: "მოთხოვნამდე ანაბარი",
     text: "დააგროვე შეზღუდვების გარეშე.",
-    points: ["საწყისი თანხა **0 ₾**", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],
+    points: ["საწყისი თანხა **0 ₾**", "**6%** სარგებელი წლიურად", "**უვადო**", "თანხის დამატება და გატანა **ნებისმიერ დროს**"],
     min: 0,
     currencies: ["GEL", "USD", "EUR", "GBP"],
     termMin: 1,
     termMax: 24,
     rate: 0.06,
+    tone: "secondary",
     payout: "ყოველთვიურად",
   },
 ];
