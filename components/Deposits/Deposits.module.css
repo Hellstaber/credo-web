@@ -1,16 +1,7 @@
-/* The deposits pages, in the expats page's language: its columns and calculator window are reused from
+/* The deposits page, in the expats page's language: its columns and calculator window are reused from
    components/Expats; only what differs is here. */
 
 /* ---------- 2 · Deposit types ---------- */
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 36px;
-}
 
 .grid {
   display: grid;

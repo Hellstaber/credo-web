@@ -1,5 +1,4 @@
-// The seven personal deposits, in the bank's order; on /deposits the first three stand in columns, the rest in rows
-// with a picture (lib/create-dot-art.mjs, by id); /deposits/all has all of them in columns.
+// The seven personal deposits, in the bank's order.
 // Conditions and rates are the ones published on credobank.ge on 23.12.2026 (GEL, nominal, opened from Mycredo;
 // the rate tables there are pictures). They change: check them against the product pages before release.
 
@@ -7,7 +6,6 @@ import type { ProductColumnItem } from "@/components/Expats/ProductColumn";
 
 const SITE = "https://credobank.ge";
 export const MYCREDO_HREF = "https://onelink.to/mycredo";
-export const ALL_DEPOSITS_HREF = "/deposits/all";
 
 export type Deposit = ProductColumnItem & {
   /** For the calculator; the money box has no rate of its own */

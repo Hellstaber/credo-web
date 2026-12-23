@@ -97,7 +97,7 @@ export type ProductColumnItem = {
 };
 
 /* "**…**" in a checklist line is set in bold */
-export function Rich({ text }: { text: string }) {
+function Rich({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
 }
 
